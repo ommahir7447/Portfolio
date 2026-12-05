@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om Ahir — Developer & AI Builder</title>
+<meta name="description" content="Om Ahir — final-year CSE student at Karnavati University building AI agents, full-stack apps and data science projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EC; --panel:#FBFAF5; --line:#E1DED2; --text:#1F3A2E; --muted:#5E6E64;
+  --accent:#A87B2A; --cream:#F5F3EC; --ink:#1F3A2E; --ink-muted:#7C8A81;
+  --brass:#d6a64a; --lamp:#D4A24C; --warm:#ffd59a;
+  --navy:#1f2d52; --lav:#5d4a7e; --sage:#5f7f69; --rust:#b2552a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Lora',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:'Lora',serif;font-weight:500}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+.view{position:relative;z-index:1}
+.hidden{display:none!important}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);transition:background .35s,color .35s,border-color .35s;
+  background:rgba(245,243,236,.82);border-bottom:1px solid var(--line)}
+nav.light{background:rgba(245,243,236,.82);color:var(--ink);border-color:rgba(0,0,0,.07)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.logo{font-weight:700;letter-spacing:1.5px;font-size:15px;white-space:nowrap}
+.logo span{color:var(--accent)} nav.light .logo span{color:var(--lamp)}
+.links{display:flex;gap:2px;flex-wrap:nowrap;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-family:'Lora',serif;font-weight:500;font-size:11px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;opacity:.6;padding:6px 7px;border-radius:999px;transition:.2s}
+.links a.on{background:rgba(31,58,46,.08)}
+.links a:hover,.links a.on{opacity:1}
+.clock{margin-left:auto;font-size:11px;border:1px solid currentColor;border-color:rgba(127,127,127,.35);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.clock b{font-weight:500}
+.burger{display:none;font-size:20px}
+
+/* ---------- HERO (light) ---------- */
+.hero{position:relative;background:var(--cream);color:var(--ink);min-height:100vh;overflow:hidden;z-index:2}
+.hero .wrap{z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;min-height:100vh;padding-top:96px;padding-bottom:80px}
+.hero .tag{font-size:12px;color:var(--ink-muted);letter-spacing:1px}
+.hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:800;letter-spacing:-3px;line-height:1;margin-top:18px}
+.iam{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:20px;margin-top:10px;font-size:clamp(36px,5.6vw,72px);font-weight:700;letter-spacing:-2px;line-height:1.1}
+.iam > span{color:#b4b0a8;display:inline-block;white-space:nowrap;flex:0 0 auto;transition:opacity .25s,transform .25s}
+.iam > span.swap{opacity:0;transform:translateY(-8px)}
+/* role card: one fixed size (the longest role), sits on its own line under "I am a" */
+.pad{position:relative;box-sizing:border-box;max-width:100%;background:#fff;border-radius:12px;padding:20px 24px 10px;color:var(--ink);text-align:center;
+  font-family:'Caveat',cursive;font-weight:700;font-size:clamp(28px,3.2vw,44px);letter-spacing:0;line-height:1.05;cursor:pointer;flex:0 0 auto;perspective:1000px;
+  box-shadow:0 20px 40px -18px rgba(0,0,0,.35),0 3px 0 #fff,0 5px 0 #e7e4de,0 8px 0 #fff,0 10px 0 #dedad3}
+.pad .rings{position:absolute;top:-7px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:3}
+.pad .rings i{width:9px;height:16px;border:2px solid #9a968f;border-radius:6px;background:var(--cream)}
+.pad .word{display:block;white-space:nowrap}
+.pad .word.in{animation:wordIn .45s .18s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad small{position:absolute;right:12px;bottom:7px;font-size:10px;color:#b8b4ad;letter-spacing:0}
+/* shadow cast on the next page while the top page lifts away */
+.pad.flipping::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(31,58,46,.18),rgba(31,58,46,0) 70%);animation:shadeOut .7s ease-out forwards}
+@keyframes shadeOut{to{opacity:0}}
+/* calendar page that flips up and over the rings */
+.page-out{position:absolute;left:0;top:0;box-sizing:border-box;background:#fff;border-radius:12px;padding:20px 24px 10px;text-align:center;white-space:nowrap;overflow:hidden;
+  transform-origin:50% 0;z-index:2;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 1px 0 #e7e4de;animation:calflip .7s cubic-bezier(.5,.05,.25,1) forwards}
+.page-out .word{display:block}
+@keyframes calflip{
+  0%{transform:rotateX(0);box-shadow:0 1px 0 #e7e4de}
+  40%{box-shadow:0 22px 30px -14px rgba(0,0,0,.35)}
+  100%{transform:rotateX(-180deg);box-shadow:0 1px 0 #e7e4de}}
+.pad-hint{display:block;font-size:10px;letter-spacing:1.5px;color:var(--ink-muted);margin-top:22px;width:100%}
+.hero-cta{display:flex;align-items:center;gap:26px;margin-top:42px;flex-wrap:wrap}
+.btn-dark{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--cream);padding:8px 8px 8px 22px;border-radius:999px;font-weight:500;font-size:15px;transition:.25s}
+.btn-dark i{width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;font-style:normal;transition:.25s}
+.btn-dark:hover i{transform:rotate(-45deg)}
+.facts{display:flex;gap:44px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(20,21,24,.1);flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column;gap:6px}
+.facts b{display:flex;align-items:baseline;gap:5px;font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--ink);
+  letter-spacing:.5px;line-height:.9}
+.facts b small{font-family:'Lora',serif;font-style:italic;font-size:16px;color:var(--ink-muted);letter-spacing:0}
+.facts span{font-family:'Lora',sans-serif;font-size:11px;font-weight:500;text-transform:uppercase;color:var(--ink-muted);letter-spacing:1.2px}
+.say{font-size:15px;border-bottom:1px solid currentColor;padding-bottom:1px}
+.portrait{position:relative;justify-self:center;width:100%;max-width:400px}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 30%;border-radius:22px;display:block;
+  filter:saturate(.62) sepia(.18) contrast(1.06) brightness(1.02);box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.portrait .chip{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--cream);font-size:11px;padding:6px 12px;border-radius:999px}
+.portrait .meta{position:absolute;left:-22px;top:28px;background:#fff;color:var(--ink);font-size:11px;padding:8px 12px;border-radius:10px;box-shadow:0 10px 30px -12px rgba(0,0,0,.3)}
+.portrait .meta b{display:block;font-size:18px;font-family:'Lora';letter-spacing:-.5px}
+.lamp{position:absolute;top:0;right:3%;transform-origin:top center;animation:sway 5s ease-in-out infinite;z-index:4;
+  background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lamp:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.lamp-body{display:flex;flex-direction:column;align-items:center;position:relative}
+.lamp .cord{width:1.5px;height:150px;background:#2a2a2a}
+.lamp .shade{width:64px;height:30px;background:linear-gradient(#E0B565,#B8862F);border-radius:40px 40px 6px 6px;transition:filter .3s}
+.lamp:hover .shade{filter:brightness(1.08)}
+.lamp .bulb{width:16px;height:9px;border-radius:0 0 16px 16px;background:var(--warm);box-shadow:0 10px 60px 22px rgba(255,200,120,.45);transition:background .35s,box-shadow .35s}
+/* soft cone of light falling from the lamp onto the page */
+.lamp .cone{position:absolute;top:188px;left:50%;width:460px;height:620px;transform:translateX(-50%);pointer-events:none;
+  clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);background:radial-gradient(ellipse at 50% 0%,rgba(255,206,130,.34),rgba(255,206,130,.08) 45%,transparent 72%);
+  transition:opacity .45s}
+.lamp-tip{position:absolute;top:196px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink-muted);opacity:0;transition:opacity .25s;pointer-events:none}
+.lamp:hover .lamp-tip,.lamp:focus-visible .lamp-tip{opacity:1}
+/* switched off */
+.lamp.off .bulb{background:#8a8172;box-shadow:none}
+.lamp.off .cone{opacity:0}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(20,38,30,.22);opacity:0;pointer-events:none;z-index:3;transition:opacity .5s}
+.hero.lights-off::after{opacity:0}
+/* little tug when the cord is pulled */
+.lamp.tug .lamp-body{animation:tug .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tug{0%{transform:translateY(0)}35%{transform:translateY(12px)}100%{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+.hero .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:var(--ink-muted)}
+.hero .avail{position:absolute;bottom:22px;left:24px;font-size:11px;letter-spacing:2px;color:var(--ink-muted);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);display:inline-block}
+.hero .dot{background:#28b467;box-shadow:0 0 10px #28b467}
+
+/* ---------- SECTIONS ---------- */
+section.dark{padding:120px 0;position:relative}
+.label{font-size:12px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.h2{font-size:clamp(36px,5.6vw,72px);font-weight:700;letter-spacing:-2px;line-height:1.05;margin-top:14px}
+.sub{color:var(--muted);max-width:520px;margin-top:14px}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:64px}
+.door.art{background:radial-gradient(ellipse at 30% 50%,#fffdf6,#f1e3c2 45%,#6b5a3a 100%)}
+.leaf.paper{background:#e9e4d8;color:#2a2925;box-shadow:inset -8px 0 18px rgba(0,0,0,.18)}
+.leaf.paper::before{background:repeating-linear-gradient(-35deg,rgba(40,38,34,.07) 0 1px,transparent 1px 7px)}
+.leaf.paper .panel{box-shadow:inset 0 0 0 1.5px rgba(40,38,34,.45)}
+.leaf.paper .sketch{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:58%;opacity:.75}
+.door-cap .heart{color:#ffb86b}
+
+/* doors section — warm light theme, 60-30-10 rule
+   60% --sand (walls/background) · 30% --espresso (text, frames, wood doors) · 10% --terra (accents) */
+#doors{--sand:#F5F3EC;--espresso:#1F3A2E;--espresso-soft:#5E6E64;--terra:#A87B2A;
+  background:var(--sand);color:var(--espresso);
+  background-image:radial-gradient(ellipse at 50% 0%,rgba(255,250,240,.9),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(31,58,46,.025) 0 1px,transparent 1px 120px)}
+#doors .label{color:var(--terra)}
+#doors .label .dot{background:var(--terra);box-shadow:0 0 10px rgba(212,162,76,.6)}
+#doors .h2{color:var(--espresso)}
+#doors .h2 em{font-style:normal;color:var(--terra)}
+#doors .sub{color:var(--espresso-soft)}
+#doors .door{box-shadow:inset 0 0 0 6px var(--espresso),0 30px 50px -30px rgba(31,58,46,.55)}
+#doors .door::after{background:var(--espresso)}
+#doors .door:hover{box-shadow:inset 0 0 0 6px var(--espresso),0 30px 70px -20px rgba(212,162,76,.55)}
+#doors .leaf{box-shadow:inset -8px 0 18px rgba(0,0,0,.28)}
+#doors .leaf:not(.paper)::before{background:repeating-linear-gradient(90deg,rgba(255,235,210,.05) 0 2px,transparent 2px 6px,rgba(0,0,0,.05) 6px 7px,transparent 7px 13px)}
+#doors .leaf.paper{background:#FBFAF5}
+#doors .leaf.paper .panel{box-shadow:inset 0 0 0 1.5px rgba(31,58,46,.4)}
+#doors .door-cap{color:var(--espresso-soft)}
+#doors .door-cap b{color:var(--espresso)}
+#doors .door-cap .heart{color:var(--terra)}
+
+/* reel-style door: smooth stiles around a vertical fluted (reeded) centre, brass plate, lever handle + keyhole */
+#doors .door .leaf{padding:0;background:var(--c);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset -10px 0 22px rgba(0,0,0,.28),inset 6px 0 10px rgba(255,255,255,.06)}
+#doors .door .leaf::before{inset:4.5% 9% 2.5%;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,.04) 1px 3px,rgba(0,0,0,.08) 3px 5px,rgba(0,0,0,.30) 5px 6px);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 8px 12px rgba(0,0,0,.2)}
+#doors .door .leaf.paper{background:#FBFAF5}
+#doors .door .leaf.paper::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 1px,transparent 1px 3px,rgba(31,58,46,.05) 3px 5px,rgba(31,58,46,.16) 5px 6px);
+  box-shadow:inset 0 0 0 1px rgba(31,58,46,.25),inset 0 8px 12px rgba(31,58,46,.08)}
+#doors .plate{top:8%;width:60%;padding:7px 6px;font-size:10px;line-height:1.25;letter-spacing:1px;z-index:1;border-radius:2px;
+  background:linear-gradient(160deg,#f6dc8e,#c9993a 55%,#a97b25);box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.35)}
+#doors .knob{right:12%;top:50%;width:13px;height:13px;border-radius:50%;z-index:1;
+  background:radial-gradient(circle at 35% 35%,#fbe3a0,#b98a2e 70%);box-shadow:0 2px 4px rgba(0,0,0,.45)}
+#doors .knob::after{left:auto;right:5px;top:3px;width:32px;height:7px;border-radius:4px;
+  background:linear-gradient(#f6dc8e,#a97b25);box-shadow:0 4px 5px rgba(0,0,0,.35)}
+#doors .keyhole{position:absolute;right:calc(12% + 3px);top:calc(50% + 24px);width:8px;height:18px;border-radius:4px;z-index:1;
+  background:linear-gradient(#f6dc8e,#a97b25);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+#doors .keyhole::after{content:"";position:absolute;left:3px;top:5px;width:2px;height:7px;border-radius:1px;background:#3a2a0b}
+/* ---- arched doors in a row; clicking one opens its info pane ---- */
+#doors{padding:120px 0 110px}
+#doors .h2{font-size:clamp(34px,5vw,66px)}
+.arch-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2.4vw,34px);margin-top:60px;align-items:start;position:relative}
+.arch-row::after{content:"";position:absolute;left:-1%;right:-1%;bottom:86px;height:8px;border-radius:4px;background:var(--espresso)}
+.door-slot{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .35s,filter .35s}
+.arch-row.has-active .door-slot:not(.active){opacity:.55;filter:saturate(.7)}
+.arch{position:relative;display:block;width:100%;max-width:200px;aspect-ratio:.5;border-radius:999px 999px 0 0;background:var(--espresso);cursor:pointer;
+  perspective:1500px;box-shadow:0 40px 60px -34px rgba(31,58,46,.7);padding:0}
+.arch-light{position:absolute;inset:9px 9px 0;border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 35% 55%,#fff6dd,#ffc475 40%,#8a4517 100%)}
+.arch-leaf{position:absolute;inset:9px 9px 0;border-radius:999px 999px 0 0;background:var(--c,#1F3A2E);transform-origin:left center;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset -12px 0 24px rgba(0,0,0,.28),inset 6px 0 12px rgba(255,255,255,.06)}
+.arch-leaf::before{content:"";position:absolute;inset:7% 11% 2.5%;border-radius:999px 999px 2px 2px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,.04) 1px 3px,rgba(0,0,0,.08) 3px 5px,rgba(0,0,0,.30) 5px 6px);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 10px 14px rgba(0,0,0,.2)}
+.arch-leaf.paper{--c:#FBFAF5}
+.arch-leaf.paper::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 1px,transparent 1px 3px,rgba(31,58,46,.05) 3px 5px,rgba(31,58,46,.16) 5px 6px);
+  box-shadow:inset 0 0 0 1px rgba(31,58,46,.25),inset 0 10px 14px rgba(31,58,46,.08)}
+.arch:hover .arch-leaf,.arch:focus-visible .arch-leaf{transform:rotateY(-18deg)}
+.door-slot.active .arch-leaf{transform:rotateY(-34deg)}
+.arch.opening .arch-leaf{transform:rotateY(-84deg)!important}
+#doors .arch .plate{top:40%;width:66%;font-size:clamp(7px,.75vw,10px);padding:6px 3px;letter-spacing:.5px}
+#doors .arch .knob{top:57%;right:13%}
+#doors .arch .keyhole{top:calc(57% + 22px);right:calc(13% + 3px)}
+.enter-tag{position:absolute;left:48%;top:calc(40% - 26px);background:#fff;color:var(--espresso);font-size:8px;letter-spacing:.5px;padding:3px 7px;border-radius:999px;
+  transform:rotate(-8deg);box-shadow:0 4px 10px -4px rgba(0,0,0,.4);z-index:2;white-space:nowrap;opacity:0;transition:opacity .3s}
+.arch:hover .enter-tag,.door-slot.active .enter-tag{opacity:1}
+.arch-leaf .sketch{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:50%;z-index:1;background:rgba(251,250,245,.85);border-radius:4px;padding:3px}
+.slot-cap{text-align:center;font-size:11px;letter-spacing:1px;color:var(--espresso-soft);line-height:1.4;height:68px}
+.slot-cap b{line-height:1.25}
+.info-no:empty{display:none}
+.slot-cap b{display:block;font-family:'Lora';font-size:15px;letter-spacing:-.2px;color:var(--espresso)}
+.door-slot.active .slot-cap{color:var(--terra)}
+.door-slot.passion .slot-cap span{color:var(--terra)}
+
+/* info pane */
+.pane-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.pane-wrap.open{grid-template-rows:1fr}
+.pane-clip{overflow:hidden}
+.door-pane{position:relative;margin-top:28px;background:#FBFAF5;border:1px solid rgba(31,58,46,.14);border-radius:22px;padding:34px 38px;
+  display:grid;grid-template-columns:1.1fr 1fr auto;gap:34px;align-items:start;box-shadow:0 30px 60px -40px rgba(31,58,46,.5)}
+.door-pane::before{content:"";position:absolute;top:-9px;left:var(--x,50%);width:16px;height:16px;background:#FBFAF5;border-left:1px solid rgba(31,58,46,.14);
+  border-top:1px solid rgba(31,58,46,.14);transform:translateX(-50%) rotate(45deg);transition:left .45s cubic-bezier(.2,.7,.2,1)}
+.pane-body{transition:opacity .25s}
+.pane-body.swap{opacity:0}
+.info-no{font-size:12px;letter-spacing:2px;color:var(--terra)}
+.door-pane h3{font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-1.5px;margin-top:6px;color:var(--espresso)}
+.tagline{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--espresso-soft);margin-top:4px}
+.pane-lead{color:var(--espresso-soft);margin-top:16px;font-size:15px;max-width:420px}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--espresso)}
+.checks li::before{content:"✓";flex:0 0 20px;height:20px;border-radius:50%;background:var(--espresso);color:var(--sand);font-size:11px;display:grid;place-items:center;margin-top:1px}
+.pane-actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.enter-btn{display:inline-flex;align-items:center;gap:12px;background:var(--espresso);color:var(--sand);padding:8px 8px 8px 20px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.enter-btn i{width:32px;height:32px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-style:normal;transition:.25s}
+.enter-btn:hover i{transform:rotate(-45deg)}
+.pane-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(31,58,46,.2);color:var(--espresso);font-size:15px}
+.pane-close:hover{border-color:var(--terra);color:var(--terra)}
+.door-hint{text-align:center;margin-top:26px;font-size:11px;letter-spacing:2px;color:var(--espresso-soft)}
+.pane-wrap.open + .door-hint{display:none}
+@media (max-width:820px){
+  .arch-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;margin:44px -16px 0;padding:10px 16px 4px;scrollbar-width:none}
+  .arch-row::-webkit-scrollbar{display:none}
+  .arch-row::after{display:none}
+  .door-slot{flex:0 0 128px;scroll-snap-align:center}
+  .arch{max-width:128px;border-bottom:6px solid var(--espresso)}
+  #doors .arch .plate{font-size:7px}
+  .door-pane{grid-template-columns:1fr;padding:24px 20px;gap:18px}
+  .pane-actions{flex-direction:row-reverse;justify-content:space-between;align-items:center}
+  .door-pane::before{display:none}
+}
+
+
+#doors .leaf.paper .sketch{top:78%;width:52%;z-index:1;background:rgba(251,250,245,.85);border-radius:4px;padding:4px}
+
+/* ---- walk-in: portal + room ---- */
+#home{transition:transform 1.1s cubic-bezier(.6,0,.3,1),filter 1.1s}
+#home.walking{transform:scale(1.45);filter:blur(3px) brightness(1.08)}
+.portal{position:fixed;z-index:89;border-radius:999px 999px 0 0;pointer-events:none;will-change:transform;
+  background:radial-gradient(ellipse at 50% 62%,#fffaf0 0%,#ffe2ad 35%,#f6e7d2 70%);
+  transition:transform .85s cubic-bezier(.65,0,.3,1),opacity .45s}
+.room{--sand:#F5F3EC;--espresso:#1F3A2E;--espresso-soft:#5E6E64;--terra:#A87B2A;
+  position:fixed;inset:0;z-index:90;overflow-y:auto;color:var(--espresso);opacity:0;transition:opacity .45s;
+  background:linear-gradient(180deg,#F7F6F0 0%,#E9E6DA 78%)}
+.room.show{opacity:1}
+.room-wall{position:absolute;inset:0 0 18% 0;background:repeating-linear-gradient(90deg,rgba(31,58,46,.03) 0 1px,transparent 1px 140px);pointer-events:none}
+.room-floor{position:absolute;left:0;right:0;bottom:0;height:18%;min-height:110px;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.22),transparent 30%),repeating-linear-gradient(90deg,#3A5C4A 0 160px,#24402F 160px 162px,#2F4F3F 162px 330px,#1B3327 330px 332px);
+  box-shadow:0 -1px 0 #1F3A2E}
+.room-glow{position:absolute;right:6%;bottom:10%;width:60vw;height:80vh;pointer-events:none;
+  background:radial-gradient(ellipse at 60% 70%,rgba(255,196,117,.45),rgba(255,196,117,.12) 40%,transparent 68%)}
+.room-back{position:fixed;top:18px;left:20px;z-index:3;font-size:12px;letter-spacing:1.5px;color:var(--espresso);background:rgba(251,250,245,.85);
+  border:1px solid rgba(31,58,46,.18);padding:9px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+.room-back:hover{border-color:var(--terra);color:var(--terra)}
+.room-in{position:relative;z-index:2;min-height:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:end;padding-top:90px;padding-bottom:max(18vh,110px)}
+.room-info{align-self:center;padding-bottom:40px}
+.room-info h2{font-size:clamp(44px,6.4vw,92px);font-weight:800;letter-spacing:-3px;line-height:1;margin-top:10px}
+.room-lead{color:var(--espresso-soft);font-size:16px;max-width:480px;margin-top:18px}
+.room .checks{margin-top:24px}
+.room-cta{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.room.show .room-info > *{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.room.show .room-info > :nth-child(2){animation-delay:.08s}
+.room.show .room-info > :nth-child(3){animation-delay:.14s}
+.room.show .room-info > :nth-child(4){animation-delay:.2s}
+.room.show .room-info > :nth-child(5){animation-delay:.26s}
+.room.show .room-info > :nth-child(6){animation-delay:.32s}
+.room .checks li{opacity:0}
+.room.show .checks li{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.room.show .checks li:nth-child(1){animation-delay:.3s}.room.show .checks li:nth-child(2){animation-delay:.36s}
+.room.show .checks li:nth-child(3){animation-delay:.42s}.room.show .checks li:nth-child(4){animation-delay:.48s}
+.room.show .checks li:nth-child(5){animation-delay:.54s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.room-door{display:flex;justify-content:center}
+.room .arch{max-width:230px;cursor:default}
+.room .arch .arch-leaf{transform:rotateY(-62deg)}
+.room.show .arch .arch-leaf{animation:swingShut 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes swingShut{from{transform:rotateY(-84deg)}to{transform:rotateY(-62deg)}}
+.room .plate{top:40%;width:66%;font-size:10px;padding:6px 3px;letter-spacing:.5px;border-radius:2px;background:linear-gradient(160deg,#f6dc8e,#c9993a 55%,#a97b25)}
+.room .knob{right:13%;top:57%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe3a0,#b98a2e 70%)}
+.room .knob::after{left:auto;right:5px;top:3px;width:32px;height:7px;border-radius:4px;background:linear-gradient(#f6dc8e,#a97b25)}
+.room .keyhole{position:absolute;right:calc(13% + 3px);top:calc(57% + 22px);width:8px;height:18px;border-radius:4px;background:linear-gradient(#f6dc8e,#a97b25)}
+.room-door-cap{text-align:center;margin-top:12px;font-size:11px;letter-spacing:1.5px;color:var(--espresso-soft)}
+@media (max-width:820px){
+  .room-in{grid-template-columns:1fr;gap:10px;padding-top:88px;padding-bottom:120px}
+  .room-info{padding-bottom:0}
+  .room-info h2{letter-spacing:-2px}
+  .room-door{order:-1}
+  .room .arch{max-width:110px}
+  .room-glow{width:100vw;right:-20%;top:0;bottom:auto;height:50vh}
+}
+@media (prefers-reduced-motion:reduce){ #home{transition:none} .room.show .room-info > *,.room.show .checks li,.room.show .arch .arch-leaf{animation:none;opacity:1} }
+
+
+/* category page cards — reel style: dark card, text left, desktop monitor right */
+#catBody .case{background:#173026;color:#F5F3EC;border:0;align-items:center;box-shadow:0 40px 80px -40px rgba(20,38,30,.75)}
+#catBody .case .kind{color:#D4A24C}
+#catBody .case h2{color:#FBFAF5}
+#catBody .case .sub-line{font-size:14px;color:#B4C2B8;margin-top:-2px}
+#catBody .case .when{color:#8FA096;margin-top:6px}
+#catBody .case p.lead{color:#DCE4DE}
+#catBody .case ul{color:#B4C2B8}
+#catBody .case .chips i{border-color:rgba(245,243,236,.16);color:#DCE4DE;background:rgba(255,255,255,.04)}
+#catBody .case .pill{border-color:rgba(245,243,236,.25);color:#F5F3EC}
+#catBody .case .pill:hover{border-color:#D4A24C;color:#D4A24C}
+#catBody .case .pill.solid{background:#F5F3EC;color:#173026;border-color:#F5F3EC}
+#catBody .case .pill.solid:hover{background:#D4A24C;border-color:#D4A24C;color:#173026}
+#catBody .case .rec{color:#8FA096;margin-top:22px}
+#catBody .mock{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%);min-height:0;padding:10px 6px;border-radius:18px}
+#catBody .mock::before{display:none}
+.monitor{width:100%;max-width:480px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.5))}
+.bezel{background:linear-gradient(#ececef,#cfcfd5);border-radius:14px;padding:9px 9px 28px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:10px;width:8px;height:8px;border-radius:50%;background:#b3b3b9;transform:translateX(-50%)}
+.bezel .screen{aspect-ratio:16/10;border-radius:4px;border:0;box-shadow:none}
+.neck{width:20%;height:54px;margin:0 auto;background:linear-gradient(90deg,#b5b5bb,#e8e8ec 50%,#b5b5bb);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.foot{width:42%;height:9px;margin:0 auto;border-radius:3px 3px 8px 8px;background:linear-gradient(#e0e0e4,#a6a6ac)}
+.back-float{position:fixed;left:22px;bottom:22px;z-index:40;background:rgba(251,250,245,.9);backdrop-filter:blur(8px);color:var(--text);box-shadow:0 10px 24px -12px rgba(31,58,46,.5)}
+/* keep the floating pill from covering the footer text on door pages */
+body.cat-page footer{padding-bottom:84px}
+@media (max-width:640px){ .back-float{left:12px;bottom:12px;font-size:11px;padding:7px 12px} .neck{height:34px} }
+
+/* classic type: Playfair Display for headings, Lora for reading text */
+h1,h2,h3,h4,.logo,.year,.slot-cap b,.door-cap b,.facts b{font-family:'Playfair Display',Georgia,serif}
+.hero h1,.h2,.story-left h3,.year,.contact h2,.cat h1,.room-info h2,#catBody .case h2,.door-pane h3{letter-spacing:-.01em!important}
+.hero h1{font-weight:700}
+.iam > span{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500}
+body{font-size:16.5px;line-height:1.65}
+.logo{letter-spacing:.5px!important}
+
+/* ================= DARK MODE (lamp switched off) ================= */
+body.dark{
+  --bg:#0F1A15; --panel:#16241D; --line:#26372E; --text:#ECE8DC; --muted:#9FAFA4;
+  --accent:#D4A24C; --cream:#121F19; --ink:#ECE8DC; --ink-muted:#8FA096;
+  color-scheme:dark}
+body.dark nav,body.dark nav.light{background:rgba(15,26,21,.85);color:var(--text);border-color:var(--line)}
+body.dark nav.light .logo span{color:var(--lamp)}
+body.dark .links a.on{background:rgba(236,232,220,.08)}
+body.dark .hero .tag,body.dark .iam > span{color:#7F8E84}
+body.dark .pad,body.dark .page-out{color:#1F3A2E}
+body.dark .pad .rings i{background:var(--cream)}
+body.dark .facts{border-top-color:rgba(236,232,220,.12)}
+body.dark .portrait img{filter:saturate(.55) sepia(.12) contrast(1.05) brightness(.9)}
+body.dark #doors{--sand:#0F1A15;--espresso:#ECE8DC;--espresso-soft:#9FAFA4;--terra:#D4A24C;
+  background:#0F1A15;background-image:radial-gradient(ellipse at 50% 0%,rgba(212,162,76,.08),transparent 60%)}
+body.dark .arch{background:#070D0A;box-shadow:0 40px 60px -34px rgba(0,0,0,.9)}
+body.dark .arch-row::after{background:#070D0A}
+body.dark .arch-leaf.paper,body.dark #doors .door .leaf.paper{--c:#E9E4D6;background:#E9E4D6}
+body.dark .room{--sand:#0F1A15;--espresso:#ECE8DC;--espresso-soft:#9FAFA4;--terra:#D4A24C;background:linear-gradient(180deg,#14221B 0%,#0C1611 78%)}
+body.dark .room .checks li::before,body.dark #doors .checks li::before{background:#D4A24C;color:#0F1A15}
+body.dark .enter-btn{background:#ECE8DC;color:#0F1A15}
+body.dark .room-back{background:rgba(22,36,29,.9);color:var(--text);border-color:var(--line)}
+body.dark .tl .org{color:#B4C2B8}
+body.dark .chips i{color:#B4C2B8;background:rgba(255,255,255,.04)}
+body.dark .case p.lead{color:#DCE4DE}
+body.dark #catBody .case{background:#16241D;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+body.dark .back-float{background:rgba(22,36,29,.92);color:var(--text)}
+body.dark .back,body.dark .pill{color:var(--text)}
+body.dark .skill{background:var(--panel)}
+body.dark .art-item{background:#E9E4D6}
+body.dark .lamp .cord{background:#8FA096}
+/* smooth fade when switching */
+html.theming body,html.theming body *{transition:background-color .55s ease,color .55s ease,border-color .55s ease,fill .55s ease!important}
+/* "Click to enter" tag is always dark text on white, in light and dark mode */
+.enter-tag{color:#1F3A2E!important;background:#FBFAF5!important;font-weight:600}
+/* ---- the room: a detailed scene that always fits the screen ---- */
+.room-back{background:var(--panel)!important;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.room{background:var(--sand)}
+.room-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;min-height:100%;padding-top:96px;padding-bottom:60px}
+.room-info{align-self:center;padding-bottom:0}
+.room-info h2{font-size:clamp(40px,5.2vw,76px)}
+.room .checks{margin-top:20px}
+.room-inside{margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.ri-head{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--terra);padding:12px 16px 8px}
+.ri-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line);color:var(--espresso);transition:background .2s}
+a.ri-row:hover{background:rgba(212,162,76,.08)}
+.ri-row b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:600}
+.ri-row span{font-size:13px;color:var(--espresso-soft)}
+.ri-row em{font-style:normal;color:var(--terra)}
+.room-tools{margin-top:16px}
+.room-cta{margin-top:24px}
+.room.show .room-info > :nth-child(7){animation-delay:.38s}
+.room.show .room-info > :nth-child(8){animation-delay:.44s}
+.room.show .room-info > :nth-child(9){animation-delay:.5s}
+.room.show .scene{animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
+.scene{position:sticky;top:92px;align-self:start;height:min(640px,calc(100vh - 132px));width:auto;max-width:100%;justify-self:center;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(31,58,46,.5)}
+.sc-wall{position:absolute;inset:0;background:linear-gradient(180deg,#F2EEE3 0%,#E8E3D5 100%)}
+.sc-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(255,200,120,.30),transparent 55%)}
+.sc-pendant{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
+.sc-cord{width:1.5px;height:clamp(18px,5%,40px);background:#5E6E64}
+.sc-shade{width:44px;height:20px;border-radius:30px 30px 4px 4px;background:linear-gradient(#E0B565,#B8862F)}
+.sc-bulb{width:11px;height:6px;border-radius:0 0 10px 10px;background:#FFE2A8;box-shadow:0 6px 30px 10px rgba(255,200,120,.45)}
+.sc-frame{position:absolute;top:19%;width:21%;aspect-ratio:4/5;background:#FBFAF5;border:5px solid #B8862F;outline:2px solid #8a6420;outline-offset:-9px;
+  box-shadow:0 10px 16px -8px rgba(0,0,0,.35);display:grid;place-items:center;color:#1F3A2E;z-index:1}
+.sc-frame.left{left:6%;transform:rotate(-2deg)}
+.sc-frame.right{right:6%;transform:rotate(1.5deg)}
+.sc-frame svg{width:54%;height:auto;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sc-frame b{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(14px,2.2vw,26px);letter-spacing:-.5px}
+.sc-wainscot{position:absolute;left:0;right:0;bottom:24%;height:24%;display:flex;gap:4%;padding:2.4% 4% 2%;background:#E5DFCF;border-top:6px solid #D6CEB8}
+.sc-wainscot i{flex:1;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(31,58,46,.10),inset 0 0 0 7px rgba(255,255,255,.35)}
+.sc-floor{position:absolute;left:0;right:0;bottom:0;height:24%;border-top:6px solid #1B3327;
+  background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 45%),repeating-linear-gradient(90deg,#3A5C4A 0 18%,#24402F 18% 18.6%,#2F4F3F 18.6% 37%,#1B3327 37% 37.6%)}
+.sc-spill{position:absolute;left:50%;bottom:0;width:44%;height:24%;transform:translateX(-50%);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);
+  background:linear-gradient(rgba(255,196,117,.55),rgba(255,196,117,0) 90%)}
+.sc-rug{position:absolute;left:50%;bottom:5%;width:48%;height:9%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,#8a6420 0 30%,#D4A24C 31% 50%,#B8862F 51% 62%,#F2DFB0 63% 66%,#9b7222 67%);box-shadow:0 8px 14px -4px rgba(0,0,0,.35);opacity:.92}
+.sc-door{position:absolute;left:50%;bottom:24%;height:58%;aspect-ratio:.5;transform:translateX(-50%);z-index:2}
+.room .sc-door .arch{width:100%;height:100%;max-width:none;aspect-ratio:auto;box-shadow:0 0 0 4px #D6CEB8,0 30px 40px -20px rgba(0,0,0,.45)}
+.room .sc-door .plate{font-size:clamp(6px,.75vw,9px);width:66%;padding:5px 3px}
+.sc-plant{position:absolute;right:5%;bottom:13%;width:15%;height:auto;z-index:3;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+body.dark .sc-wall{background:linear-gradient(180deg,#1A2A22 0%,#14221B 100%)}
+body.dark .sc-wainscot{background:#17261E;border-top-color:#22362B}
+body.dark .sc-wainscot i{box-shadow:inset 0 0 0 2px rgba(236,232,220,.06),inset 0 0 0 7px rgba(0,0,0,.15)}
+body.dark .sc-frame{background:#E9E4D6}
+body.dark .room .sc-door .arch{box-shadow:0 0 0 4px #22362B,0 30px 40px -20px rgba(0,0,0,.6)}
+body.dark .scene{box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+body.dark .room{background:#0F1A15}
+@media (max-width:900px){
+  .room-in{grid-template-columns:1fr;gap:28px;padding-top:84px;padding-bottom:40px}
+  .scene{position:relative;top:auto;height:auto;width:100%;max-width:440px;aspect-ratio:1/1}
+  .sc-door{height:62%}
+  .sc-frame{top:16%;width:19%}
+}
+
+
+
+/* stepping back out: the room's door swings wide open so you can walk back through it (it closes only once you are outside) */
+.room .sc-door{cursor:pointer}
+.room.closing .sc-door .arch-leaf{animation:none!important;transform:rotateY(-86deg)!important;transition:transform .5s cubic-bezier(.4,0,.2,1)!important}
+.room.closing .sc-rays{opacity:.9!important}
+
+/* availability: internships, full-time and freelance */
+.open-pill{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 10px;border-radius:999px;border:1px solid rgba(40,180,103,.35);
+  color:#1d7a47;font-size:11px;letter-spacing:.5px;background:rgba(40,180,103,.08)}
+.open-pill .dot{width:6px;height:6px}
+body.dark .open-pill{color:#7fd6a2;border-color:rgba(127,214,162,.35);background:rgba(127,214,162,.08)}
+.hire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:980px;margin:0 auto 40px;text-align:left}
+.hire-card{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.hire-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(31,58,46,.45)}
+.hire-tag{align-self:flex-start;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.hire-card b{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--text);margin-top:4px}
+.hire-card span:not(.hire-tag){font-size:14px;color:var(--muted);line-height:1.55}
+.hire-card em{font-style:normal;font-size:13px;font-weight:600;color:var(--accent);margin-top:auto;padding-top:8px}
+@media (max-width:820px){.hire{grid-template-columns:1fr}}
+
+/* résumé download */
+.hero-cta{gap:22px 26px}
+.contact-btns{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-ghost{display:inline-flex;align-items:center;gap:12px;padding:9px 9px 9px 22px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-weight:600;transition:.25s}
+.btn-ghost i{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;transition:.25s}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-ghost:hover i{transform:translateY(2px)}
+
+/* sketch gallery: equal cards in a centred, symmetric grid (3 on top, 2 centred below) */
+#catBody .gallery{columns:auto!important;display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+#catBody .art-item{width:calc((100% - 56px) / 3);margin:0!important;break-inside:auto}
+#catBody .art-item img{aspect-ratio:7/10;object-fit:contain;width:100%;background:#F4F1E8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+#catBody .art-item .cap{justify-content:center;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.art-item:hover{transform:translateY(-6px)!important}
+@media (max-width:900px){#catBody .art-item{width:calc((100% - 28px) / 2)}}
+@media (max-width:520px){#catBody .gallery{gap:20px}#catBody .art-item{width:100%}}
+
+/* richer timeline steps: highlights, skills and links */
+.tl li{padding-bottom:96px}
+.tl p{max-width:480px}
+.tl-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:520px}
+.tl-stats span{display:flex;flex-direction:column;min-width:92px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  font-size:11.5px;color:var(--muted);line-height:1.3}
+.tl-stats b{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.tl-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-width:520px}
+.tl-skills i{font-style:normal;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:transparent}
+.tl-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.tl-links a{font-size:13px;font-weight:600;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .2s}
+.tl-links a:hover{border-bottom-color:currentColor}
+@media (max-width:980px){.tl li{padding-bottom:64px}}
+
+/* milestone list inside a timeline step (Class XII + JEE) */
+.tl .tl-steps{list-style:none;margin:14px 0 0;padding:0;max-width:440px;border-top:1px solid var(--line)}
+.tl .tl-steps li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);opacity:1}
+.tl .tl-steps li::before{display:none}
+.tl .tl-steps span{font-size:14px;color:var(--muted)}
+.tl .tl-steps b{font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:600;color:var(--text);white-space:nowrap}
+/* doors row: the floor line sits behind the doors, so an opening door swings in front of it */
+.arch-row::after{z-index:0}
+.door-slot{position:relative;z-index:1}
+/* ---- realistic door in the room ---- */
+.sc-sill{display:none!important}
+/* frame trim stops at the floor: nothing shows below the door */
+
+.room .sc-door .arch{perspective:1100px;transform-style:preserve-3d;box-shadow:inset 0 0 18px rgba(0,0,0,.5)}
+.sc-casing{position:absolute;left:-11px;right:-11px;top:-11px;bottom:0;border-radius:999px 999px 0 0;z-index:0;
+  background:#E2DBC8;box-shadow:inset 0 0 0 2px #BFB59B,inset 0 0 0 8px #E2DBC8,inset 0 0 0 10px #CFC6AE,0 30px 40px -24px rgba(0,0,0,.45);
+  clip-path:inset(0 0 3px 0)}
+.sc-door .arch{position:relative;z-index:1}
+.room .sc-door .arch-leaf{z-index:2}
+.hinge{z-index:1!important}
+.sc-key{position:absolute;top:-14px;left:50%;width:22px;height:20px;transform:translateX(-50%);z-index:3;
+  clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);background:linear-gradient(#EDE7D6,#C9BFA4)}
+.room .sc-door .arch-light{overflow:hidden;background:radial-gradient(ellipse at 40% 62%,#FFF8E6 0%,#FFD48A 32%,#E79A47 62%,#7A3E12 100%)}
+.room .sc-door .arch-light::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 60%,rgba(255,255,255,.55),transparent 45%);animation:glow 3.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.sc-dust{position:absolute;inset:0}
+.sc-dust i{position:absolute;bottom:-6%;width:3px;height:3px;border-radius:50%;background:#FFF3D0;box-shadow:0 0 6px 1px rgba(255,230,170,.9);opacity:0;animation:dust 7s linear infinite}
+.sc-dust i:nth-child(1){left:18%;animation-delay:0s}.sc-dust i:nth-child(2){left:32%;animation-delay:1.1s;width:2px;height:2px}
+.sc-dust i:nth-child(3){left:46%;animation-delay:2.3s}.sc-dust i:nth-child(4){left:58%;animation-delay:.6s;width:2px;height:2px}
+.sc-dust i:nth-child(5){left:70%;animation-delay:3.4s}.sc-dust i:nth-child(6){left:82%;animation-delay:1.8s;width:2px;height:2px}
+.sc-dust i:nth-child(7){left:26%;animation-delay:4.2s}.sc-dust i:nth-child(8){left:40%;animation-delay:5.1s;width:2px;height:2px}
+.sc-dust i:nth-child(9){left:64%;animation-delay:2.9s}.sc-dust i:nth-child(10){left:76%;animation-delay:6s;width:2px;height:2px}
+.sc-dust i:nth-child(11){left:52%;animation-delay:4.7s}.sc-dust i:nth-child(12){left:12%;animation-delay:3s;width:2px;height:2px}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}60%{transform:translate(8px,-160px);opacity:.7}100%{transform:translate(-6px,-300px);opacity:0}}
+.hinge{position:absolute;left:5px;width:7px;height:18px;border-radius:2px;z-index:3;background:linear-gradient(90deg,#8a6420,#F2D58C 45%,#B8862F);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.room .sc-door .arch-leaf{transform-style:preserve-3d;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset -14px 0 26px rgba(0,0,0,.35),inset 8px 0 14px rgba(255,255,255,.08),12px 0 24px rgba(0,0,0,.35)}
+.leaf-edge{position:absolute;top:25%;bottom:0;right:0;width:14px;transform-origin:right center;transform:rotateY(90deg);
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15)),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.leaf-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.04) 52%,transparent 64%);mix-blend-mode:soft-light}
+.room .sc-door .knob{box-shadow:0 2px 4px rgba(0,0,0,.5),0 0 8px rgba(255,214,140,.5)}
+.sc-sill{position:absolute;left:-6%;right:-6%;bottom:-7px;height:8px;border-radius:2px;z-index:3;
+  background:linear-gradient(#F2D58C,#B8862F 60%,#7a5a1d);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.sc-shadow{position:absolute;bottom:13%;left:31%;width:24%;height:11%;z-index:1;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.42),transparent 70%);transform:skewX(-35deg);filter:blur(4px)}
+.sc-rays{position:absolute;left:50%;top:22%;width:120%;height:90%;transform:translateX(-50%);z-index:1;pointer-events:none;opacity:.55;
+  background:repeating-conic-gradient(from 200deg at 50% 40%,rgba(255,214,150,0) 0deg 7deg,rgba(255,214,150,.16) 7deg 10deg);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 62%);mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 62%);
+  filter:blur(3px);animation:rays 6s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.35}to{opacity:.65}}
+.sc-spill{filter:blur(2px)}
+.sc-wall::before{content:"";position:absolute;left:50%;top:0;width:60%;height:38%;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.35),transparent 70%);z-index:0}
+.sc-floor::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(rgba(0,0,0,.35),transparent)}
+.sc-bulb{animation:flicker 5s infinite}
+@keyframes flicker{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.75}50%{opacity:1}72%{opacity:.9}74%{opacity:1}}
+.room.show .sc-door .arch-leaf{animation:swingShut 1.1s .2s cubic-bezier(.2,.7,.2,1) both,breathe 5s 1.4s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:rotateY(-62deg)}to{transform:rotateY(-55deg)}}
+body.dark .room .sc-door .arch{box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+body.dark .sc-casing{background:#1A2B22;box-shadow:inset 0 0 0 2px #2E4639,inset 0 0 0 8px #1A2B22,inset 0 0 0 10px #22362B,0 30px 40px -24px rgba(0,0,0,.7)}
+body.dark .sc-key{background:linear-gradient(#2E4639,#1A2B22)}
+body.dark .sc-rays{opacity:.8;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.sc-dust i,.sc-rays,.sc-bulb,.room .sc-door .arch-light::after{animation:none}.room.show .sc-door .arch-leaf{animation:none;transform:rotateY(-62deg)}}
+/* gallery */
+.gallery{columns:3 280px;column-gap:22px;margin-top:56px}
+.art-item{break-inside:avoid;margin-bottom:22px;background:#ece7db;padding:14px 14px 0;border-radius:6px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.7);color:#2a2925;display:block;width:100%;text-align:left}
+.art-item:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -24px rgba(212,162,76,.35)}
+.art-item img{width:100%;display:block;border-radius:2px;filter:contrast(1.04)}
+.art-item .ph{aspect-ratio:var(--r,4/5);border:1.5px dashed rgba(40,38,34,.35);border-radius:2px;display:grid;place-items:center;text-align:center;font-size:12px;color:#6d675c;
+  background:repeating-linear-gradient(-35deg,rgba(40,38,34,.06) 0 1px,transparent 1px 8px)}
+.art-item .cap{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 14px;font-size:12px}
+.art-item .cap b{font-family:'Lora';font-size:14px;font-weight:600}
+.art-item .cap span{color:#6d675c}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(17,33,26,.93);display:flex;align-items:center;justify-content:center;padding:60px 70px}
+.lightbox figure{max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lightbox img,.lightbox .ph{max-width:min(90vw,1000px);max-height:78vh;object-fit:contain;border-radius:4px;background:#ece7db;padding:12px}
+.lightbox .ph{width:min(70vw,520px);aspect-ratio:4/5;display:grid;place-items:center;color:#6d675c}
+.lightbox figcaption{text-align:center;color:#cbb9a5;font-size:13px}
+.lightbox figcaption b{display:block;color:#FBFAF5;font-size:18px;font-family:'Lora'}
+.lb-btn{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,243,236,.35);color:#F5F3EC;font-size:20px;display:grid;place-items:center;background:rgba(31,58,46,.7)}
+.lb-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lb-close{top:18px;right:18px}.lb-prev{left:16px;top:50%;transform:translateY(-50%)}.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+.door{position:relative;aspect-ratio:1/2.05;perspective:1400px;display:block;background:radial-gradient(ellipse at 30% 50%,#fff4d6,#ffbf6b 45%,#7a3d12 100%);border-radius:6px 6px 0 0;
+  box-shadow:inset 0 0 0 6px #1a1b1e}
+.door::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-10px;height:10px;background:#1a1b1e;border-radius:3px}
+.leaf{position:absolute;inset:6px 6px 0;border-radius:3px 3px 0 0;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;gap:12px;padding:18px 16px 30px;background:var(--c);box-shadow:inset -8px 0 18px rgba(0,0,0,.25)}
+.leaf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,transparent 3px 9px);pointer-events:none}
+.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(-34deg)}
+.panel{flex:1;border-radius:4px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.06)}
+.panel.short{flex:.55}
+.plate{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:linear-gradient(#f0cf7d,#b98a2e);color:#3a2a0b;font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:6px 8px;border-radius:3px;text-align:center;width:72%;line-height:1.2;box-shadow:0 2px 4px rgba(0,0,0,.4);text-transform:uppercase}
+.knob{position:absolute;right:14px;top:54%;width:26px;height:8px;border-radius:4px;background:linear-gradient(#f3d58a,#a77a22);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.knob::after{content:"";position:absolute;left:-2px;top:-5px;width:10px;height:18px;border-radius:5px;background:linear-gradient(#e6c06a,#8f6519)}
+.door-cap{margin-top:22px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.door-cap b{color:var(--text);font-weight:600;font-family:'Lora';font-size:15px}
+
+
+/* story */
+.story{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:20px}
+.story-left{position:sticky;top:110px;align-self:start}
+.story-left h3{font-size:clamp(28px,3.4vw,42px);font-weight:600;color:var(--muted);letter-spacing:-1px}
+.year{font-size:clamp(110px,17vw,220px);font-weight:800;letter-spacing:-6px;line-height:.95;color:var(--text);
+  text-shadow:0 0 30px rgba(212,162,76,.28),0 0 90px rgba(212,162,76,.45)}
+.year.tick{animation:tick .45s ease-out}
+@keyframes tick{0%{filter:blur(8px);opacity:.2;transform:translateY(10px)}100%{filter:none;opacity:1;transform:none}}
+.range{font-size:12px;letter-spacing:2px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:14px}
+.range .bar{flex:0 0 120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.range .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transition:transform .5s}
+.tl{border-left:1px solid var(--line);padding-left:30px}
+.tl li{list-style:none;position:relative;padding-bottom:120px;opacity:.35;transition:opacity .5s}
+.tl li:last-child{padding-bottom:20px}
+.tl li.on{opacity:1}
+.tl li::before{content:"";position:absolute;left:-36px;top:5px;width:11px;height:11px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.tl li.on::before{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.tl small{font-size:11px;letter-spacing:1.5px;color:var(--accent)}
+.tl h4{font-size:21px;margin:4px 0 2px}
+.tl .org{font-size:13px;color:#3E5348}
+.tl p{font-size:14px;color:var(--muted);margin-top:10px;max-width:420px}
+.tl ul{margin-top:10px;padding-left:16px;color:var(--muted);font-size:13.5px}
+.tl ul li{opacity:1;padding:0 0 4px;list-style:disc}
+.tl ul li::before{display:none}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;margin-top:80px;overflow:hidden}
+.stats div{padding:26px;border-right:1px solid var(--line);background:var(--panel)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px}
+.stats span{font-size:12px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.skill{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+.skill h4{font-size:15px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font-style:normal;font-size:11.5px;border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:#3E5348;background:rgba(252,251,246,.6);font-family:'Lora',serif}
+
+/* contact */
+.contact{text-align:center;padding:150px 0 120px}
+.contact .label{justify-content:center;color:var(--muted)}
+.contact h2{font-size:clamp(56px,11vw,150px);font-weight:800;letter-spacing:-5px;line-height:1;margin-top:20px;text-shadow:0 0 60px rgba(212,162,76,.5)}
+.contact p{color:var(--muted);max-width:460px;margin:20px auto 36px}
+.btn-light{display:inline-flex;align-items:center;gap:14px;background:var(--text);color:var(--bg);padding:9px 9px 9px 24px;border-radius:999px;font-weight:600}
+.btn-light i{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-style:normal;transition:.25s}
+.btn-light:hover i{transform:rotate(-45deg)}
+.socials{display:flex;justify-content:center;gap:26px;margin-top:40px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.socials a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- CATEGORY PAGES ---------- */
+.cat{padding:120px 0 100px;min-height:100vh}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.5px;color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.2s}
+.back:hover{color:var(--text);border-color:var(--accent)}
+.cat h1{font-size:clamp(52px,10vw,130px);font-weight:800;letter-spacing:-4px;line-height:1;margin-top:34px}
+.cat .intro{color:var(--muted);max-width:560px;margin-top:16px;font-size:16px}
+.cat .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);margin-right:10px;vertical-align:middle}
+.case{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;border:1px solid var(--line);border-radius:24px;padding:38px;margin-top:56px;background:var(--panel);box-shadow:0 30px 60px -40px rgba(31,58,46,.4)}
+.case .kind{font-size:11px;letter-spacing:2.5px;color:var(--accent)}
+.case h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-1px;margin:10px 0 4px}
+.case .when{font-size:12px;color:var(--muted)}
+.case p.lead{color:#3E5348;margin-top:16px}
+.case ul{margin-top:14px;padding-left:18px;color:var(--muted);font-size:14px}
+.case ul li{margin-bottom:6px}
+.case .chips{margin-top:20px}
+.case .actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pill{font-size:13px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.2s}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.pill.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.mock{border-radius:18px;background:var(--c);padding:26px;display:flex;align-items:center;justify-content:center;min-height:320px;position:relative;overflow:hidden}
+.mock::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.18),transparent 50%)}
+.screen{position:relative;width:100%;background:#0c0d10;border-radius:10px;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.screen .bar{display:flex;gap:5px;padding:9px 12px;border-bottom:1px solid #1c1f25;align-items:center}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:#2c3038}
+.screen .bar span{margin-left:10px;font-size:10px;color:#6c727d;font-family:'DM Mono',monospace}
+.screen .body{padding:16px;font-size:11px;color:#9aa0ab;font-family:'DM Mono',monospace}
+.screen svg{width:100%;height:auto;display:block}
+.rec{font-size:12px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:8px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
+.nextdoor{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:30px;border-top:1px solid var(--line);gap:20px;flex-wrap:wrap}
+.nextdoor a{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-1px}
+.nextdoor a:hover{color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+/* menu always stays a single horizontal bar; on narrow screens it scrolls sideways instead of collapsing */
+.burger{display:none!important}
+@media (max-width:1180px){
+  nav .wrap{gap:14px}
+  .links{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .links::-webkit-scrollbar{display:none}
+  .clock .date{display:none}
+}
+@media (max-width:640px){
+  .iam{flex-wrap:wrap;gap:14px}
+  .clock{display:none}
+  .links{padding-right:24px}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:110px;gap:40px}
+  .portrait{max-width:340px}
+  .lamp{right:6%}
+  .lamp .cord{height:80px}
+  .story{grid-template-columns:1fr;gap:30px}
+  .story-left{position:sticky;top:56px;background:var(--bg);padding:16px 0 14px;z-index:2;box-shadow:0 14px 18px -6px var(--bg);border-bottom:1px solid var(--line)}
+  .year{font-size:clamp(90px,26vw,160px)}
+  .tl li{padding-bottom:70px}
+  .case{grid-template-columns:1fr;padding:24px}
+  .skills{grid-template-columns:1fr 1fr}
+  .doors{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  nav .wrap{gap:12px}
+  .clock .date{display:none}
+  .doors{grid-template-columns:1fr 1fr;gap:18px 16px}
+  .doors > div:last-child{grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}
+  .lightbox{padding:60px 12px}
+  .lb-prev,.lb-next{top:auto;bottom:18px;transform:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .skills{grid-template-columns:1fr}
+  section.dark{padding:90px 0}
+  .hero .avail{display:none}
+  .lamp{right:14px;top:56px}
+  .lamp .cord{height:34px}
+  .lamp .shade{width:44px;height:21px}
+  .lamp .bulb{width:12px;height:7px}
+  .lamp .cone,.lamp-tip{display:none}
+  .portrait .meta{left:8px}
+  .mock{padding:14px;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .lamp,.page-out,.year.tick{animation:none}
+  .leaf{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<nav id="nav" class="light">
+  <div class="wrap">
+    <a href="#/" class="logo">OM<span>.</span>AHIR</a>
+    <div class="links" id="links">
+      <a href="#/">Home</a>
+      <a href="#/ai-agents">Agentic AI</a>
+      <a href="#/full-stack">Full Stack Development</a>
+      <a href="#/data-science">Data Science</a>
+      <a href="#/cloud-skills">Cloud Computing</a>
+      <a href="#/sketch-art">Sketch Art</a>
+      <a href="#/" data-jump="story">My story</a>
+      <a href="#/" data-jump="contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<!-- =================== HOME =================== -->
+<div class="view" id="home">
+  <header class="hero" id="top">
+    <button class="lamp" id="lamp" type="button" aria-pressed="true" aria-label="Turn the lamp off" title="Click to switch the light">
+      <span class="lamp-body"><span class="cord"></span><span class="shade"></span><span class="bulb"></span><span class="cone" aria-hidden="true"></span><span class="lamp-tip" id="lampTip">Light / dark</span></span>
+    </button>
+    <div class="wrap">
+      <div>
+        <div class="tag mono">• Final-year CSE · Karnavati University <span class="open-pill"><span class="dot"></span>Open to work</span></div>
+        <h1>Hi, I'm Om.</h1>
+        <div class="iam"><span id="iamPre">I know</span>
+          <button class="pad" id="pad" aria-label="Flip to the next role" title="Click to flip">
+            <span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="word" id="word">Agentic AI</span>
+          </button>
+        </div>
+        <div class="hero-cta">
+          <a class="btn-dark" href="#/" data-jump="contact">Work with me <i>→</i></a>
+          <a class="say" href="#/" data-jump="doors">See my work</a>
+          <a class="say resume-link" href="Om_Ahir_Resume.pdf" download="Om_Ahir_Resume.pdf">Download résumé ↓</a>
+        </div>
+        <div class="facts">
+          <div><b>8.63<small>/ 10</small></b><span>CGPA · B.Tech CSE</span></div>
+          <div><b>93<small>percentile</small></b><span>JEE Main 2023</span></div>
+          <div><b>2<small>live</small></b><span>AI &amp; full stack builds</span></div>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="om.webp" alt="Portrait of Om Ahir">
+        <span class="chip mono">That's me ✦</span>
+      </div>
+    </div>
+    <div class="avail mono"><span class="dot"></span>OPEN TO INTERNSHIPS · FULL-TIME · FREELANCE</div>
+  </header>
+
+  <main>
+    <!-- DOORS -->
+    <section id="doors">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="label mono"><span class="dot"></span>Pick a door</div>
+          <h2 class="h2">Magic happens behind the <em>doors.</em></h2>
+        </div>
+        <div class="arch-row reveal" id="archRow"></div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="dark" id="story">
+      <div class="wrap">
+        <div class="label mono reveal">My story</div>
+        <div class="story">
+          <div class="story-left">
+            <h3>Let's go back in time.</h3>
+            <div class="year" id="year">2026</div>
+            <div class="range mono"><span id="range">AUG 2026 — NOV 2026</span><span class="bar"><i id="rbar"></i></span><span id="step">01/05</span></div>
+          </div>
+          <ol class="tl" id="tl"></ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="dark contact" id="contact">
+      <div class="wrap reveal">
+        <div class="label mono"><span class="dot"></span>Open to opportunities</div>
+        <h2>Let's work together.</h2>
+        <p>I'm looking for internships and full-time roles, and I take on freelance projects in agentic AI, full stack development and data science.</p>
+        <div class="hire">
+          <a class="hire-card" href="mailto:ommahir7447@gmail.com?subject=Internship%20opportunity%20for%20Om%20Ahir">
+            <span class="hire-tag mono">Internship</span>
+            <b>Internships</b>
+            <span>Final-year CSE student, ready to join a team and ship real work.</span>
+            <em>Offer an internship →</em>
+          </a>
+          <a class="hire-card" href="mailto:ommahir7447@gmail.com?subject=Full-time%20role%20for%20Om%20Ahir">
+            <span class="hire-tag mono">Full-time</span>
+            <b>Full-time roles</b>
+            <span>Entry-level roles in AI engineering, full stack or data science.</span>
+            <em>Discuss a full-time role →</em>
+          </a>
+          <a class="hire-card" href="mailto:ommahir7447@gmail.com?subject=Freelance%20project%20for%20Om%20Ahir">
+            <span class="hire-tag mono">Freelance</span>
+            <b>Freelance projects</b>
+            <span>AI agents, web apps, dashboards and data analysis, from idea to launch.</span>
+            <em>Start a freelance project →</em>
+          </a>
+        </div>
+        <div class="contact-btns"><a class="btn-light" href="mailto:ommahir7447@gmail.com?subject=Let's%20work%20together">ommahir7447@gmail.com <i>→</i></a><a class="btn-ghost" href="Om_Ahir_Resume.pdf" download="Om_Ahir_Resume.pdf">Download résumé <i>↓</i></a></div>
+        <div class="socials mono">
+          <a href="https://linkedin.com/in/omahir747" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/ommahir7447" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://kaggle.com/dfty576" target="_blank" rel="noopener">Kaggle ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- =================== CATEGORY PAGE =================== -->
+<div class="view hidden" id="catView"><div class="wrap cat" id="catBody"></div></div>
+
+<div class="lightbox hidden" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous artwork">←</button>
+  <figure><div id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next artwork">→</button>
+</div>
+
+<div class="portal hidden" id="portal" aria-hidden="true"></div>
+<div class="room hidden" id="room" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <button class="room-back mono" id="roomBack">← STEP BACK OUTSIDE</button>
+  <div class="wrap room-in">
+    <div class="room-info">
+      <div class="info-no mono" id="rNo"></div>
+      <h2 id="rTitle"></h2>
+      <div class="tagline mono" id="rTag"></div>
+      <p class="room-lead" id="rLead"></p>
+      <ul class="checks" id="rList"></ul>
+      <div class="room-inside"><div class="ri-head mono" id="rInsideHead">Inside this room</div><div id="rInside"></div></div>
+      <div class="chips room-tools" id="rTools"></div>
+      <div class="room-cta"><a class="enter-btn" id="rLink" href="#/"><span id="rLinkText">Explore the work</span> <i>→</i></a></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="sc-wall"></div>
+      <div class="sc-pendant"><span class="sc-cord"></span><span class="sc-shade"></span><span class="sc-bulb"></span></div>
+      <div class="sc-frame left" id="rFrameL"></div>
+      <div class="sc-frame right" id="rFrameR"></div>
+      <div class="sc-wainscot"><i></i><i></i><i></i><i></i></div>
+      <div class="sc-floor"></div>
+      <div class="sc-spill"></div>
+      <div class="sc-shadow"></div>
+      <div class="sc-rays"></div>
+      <div class="sc-rug"></div>
+      <div class="sc-door">
+        <span class="sc-casing"></span>
+        <span class="sc-key"></span>
+        <div class="arch">
+          <span class="arch-light"><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="hinge" style="top:32%"></span><span class="hinge" style="top:56%"></span><span class="hinge" style="top:80%"></span>
+          <span class="arch-leaf" id="rLeaf"><span class="leaf-edge"></span><span class="leaf-sheen"></span><span class="plate" id="rPlate"></span><span class="knob"></span><span class="keyhole"></span></span>
+        </div>
+        <span class="sc-sill"></span>
+      </div>
+      <svg class="sc-plant" viewBox="0 0 60 90"><path d="M30 52 C18 40 10 30 12 14 C22 22 28 34 30 52Z" fill="#4A6B57"/><path d="M30 52 C40 38 50 30 50 12 C38 20 32 34 30 52Z" fill="#3A5C4A"/><path d="M30 54 C26 40 26 24 31 6 C36 22 35 40 30 54Z" fill="#5E8068"/><path d="M30 56 C20 50 8 50 2 42 C14 38 24 44 30 56Z" fill="#46695A"/><path d="M14 56 H46 L41 88 H19 Z" fill="#B8862F"/><path d="M12 52 H48 V59 H12 Z" fill="#D4A24C"/></svg>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap mono"><span>© 2026 Om Ahir · Gandhinagar, India</span><span>Designed &amp; built by me</span></div></footer>
+
+<script>
+/* ================= EDIT YOUR CONTENT HERE ================= */
+/* the card shows these; the grey line above says rolePre[i] */
+const roles   = ["Agentic AI","Full Stack Development","Data Science","Sketches"];
+const rolePre = ["I know","I know","I know","I build"];
+
+const story = [
+  { year:2026, range:"AUG 2026 — NOV 2026", tag:"CAPSTONE + AI", title:"Building SmartAttend & WanderAgent AI",
+    org:"Karnavati University · Final year",
+    text:"Led full-stack development of a 4-member team's face-recognition attendance system, and built an autonomous travel-planning agent on Gemini that self-corrects to stay on budget.",
+    stats:[["101","REST endpoints"],["153","Pytest tests"],["43/59","team commits"],["7","live data providers"]],
+    skills:["Flask","React","MySQL","JWT","Gemini API","ReAct agents"],
+    links:[["SmartAttend code","https://github.com/ommahir7447/Team-Vision"],["WanderAgent live","https://wanderagent-web.vercel.app/"]] },
+  { year:2026, range:"APR 2026 — JUL 2026", tag:"INTERNSHIP", title:"Data Science Intern",
+    org:"Unified Mentor Pvt. Ltd.",
+    text:"Forecasting and analytics projects, from questioning the data to shipping Streamlit apps and Tableau / Power BI dashboards for decision makers.",
+    stats:[["1,061","days of data forecast"],["7","models benchmarked"],["10,194","orders analysed"],["0.30%","best MAPE"]],
+    skills:["Python","Pandas","Statsmodels","Scikit-learn","Streamlit","Tableau","Power BI"],
+    links:[["Care-load forecasting","https://github.com/ommahir7447/Project_1-Predictive-Forecasting-of-Care-Load-and-Placement-Demand"],["Shipping routes","https://github.com/ommahir7447/Project-2_-Factory-to-Customer-Shipping-Route-Efficiency-Analysis-for-Nassau-Candy-Distributor-"]] },
+  { year:2024, range:"DEC 2024", tag:"BOOTCAMP", title:"Drone Technology Bootcamp",
+    org:"MeitY SwaYaan · SVNIT Surat",
+    text:"Hands-on introduction to drone technology and its real-world applications, run under the Government of India's SwaYaan programme.",
+    skills:["Drone technology","UAV applications"] },
+  { year:2023, range:"2023 — PRESENT", tag:"B.TECH CSE", title:"Started Computer Science",
+    org:"UIT, Karnavati University, Gandhinagar",
+    text:"Began B.Tech in Computer Science & Engineering after clearing JEE Main. College has been about learning by building: team projects with classmates, long debugging sessions that turned into friendships, and keeping an 8.63 CGPA while still finding time to sketch.",
+    stats:[["8.63","CGPA / 10"],["93","JEE Main percentile"],["JEE Adv.","qualified 2023"]],
+    skills:["Python","SQL","JavaScript","AWS","Linux"] },
+  { year:2023, range:"JAN 2023 — MAY 2023", tag:"CLASS XII + JEE", title:"Class XII & the JEE year",
+    org:"Advait Vidhya Niketan · Class XII Science",
+    text:"Finished Class XII Science while preparing for engineering entrance exams, improving from one JEE Main attempt to the next.",
+    steps:[["Class XII board","Science stream"],["JEE Main · Attempt 1","90 percentile"],["JEE Main · Attempt 2","93 percentile"],["JEE Advanced","Appeared · May 2023"]] },
+  { year:2021, range:"2021", tag:"WHERE IT STARTED", title:"Class X — 86%",
+    org:"Amity Educational Campus",
+    text:"Where the two sides began: science and problem solving in class, pencil and paper after it.",
+    stats:[["86%","Class X"]],
+    skills:["Adani Group Swachhagrah award","National-level drawing certificate"] }
+];
+
+const GH = "https://github.com/ommahir7447";
+const categories = [
+  { slug:"ai-agents", title:"Agentic AI", color:"var(--navy)", wood:"#3F5F4D",
+    intro:"Agents that reason, act and correct themselves — grounded in real data instead of LLM guesses.",
+    cases:[
+      { kind:"AUTONOMOUS AGENT", name:"WanderAgent AI", sub:"AI travel-planning agent", when:"Oct 2026 — Nov 2026", mock:"itinerary",
+        lead:"Turns a budget, dates and travel style into a day-by-day India itinerary, grounded in 7 live data providers.",
+        bullets:["ReAct (reason–act–reflect) loop: Gemini writes strict-schema JSON, Python tools compute every cost","Over-budget plans self-correct for up to 5 rounds — cheaper hotel tier, train over flight, free sights","Fault-tolerant: timeouts, caches and fallbacks everywhere; 3 Gemini models then a rule-based planner","Disruption solver re-plans for 6 event types, plus a chat assistant for follow-up edits"],
+        tags:["Python","Flask","Gemini API","React","Vite","OSRM","Open-Meteo","Wikipedia API"],
+        links:[["Live demo","https://wanderagent-web.vercel.app/",true],["GitHub",GH]] }
+    ]},
+  { slug:"full-stack", title:"Full Stack Development", color:"var(--lav)", wood:"#4E705C",
+    intro:"End-to-end products: secure APIs, real databases and dashboards people actually use.",
+    cases:[
+      { kind:"CAPSTONE · MAJOR PROJECT", name:"SmartAttend", sub:"Face-recognition attendance system", when:"Aug 2026 — Nov 2026", mock:"attendance",
+        lead:"A face-recognition attendance system. I led full-stack development — 43 of the team's 59 commits.",
+        bullets:["Flask backend with 101 REST endpoints and 14 MySQL tables; React portals for 4 roles","Lecture workflow: faculty face scan opens the lecture, students check in for 15 minutes, a worker marks absentees","JWT + role-based access, camera device key, login rate limiter; 6 Alembic migrations, 153 Pytest tests","Chart.js analytics, defaulter alerts, leave & appeal flows, and a “What If?” attendance planner"],
+        tags:["Python","Flask","SQLAlchemy","Alembic","MySQL","React","Vite","Chart.js","Pytest"],
+        links:[["GitHub","https://github.com/ommahir7447/Team-Vision",true]] }
+    ]},
+  { slug:"data-science", title:"Data Science", color:"var(--sage)", wood:"#5F826D",
+    intro:"Forecasting and analytics that question the data first — then ship the answer as a tool.",
+    cases:[
+      { kind:"TIME-SERIES FORECASTING", name:"Care Load Forecasting", sub:"Forecasting pipeline & planner app", when:"Unified Mentor · 2026", mock:"forecast",
+        lead:"A forecasting pipeline on 1,061 days of U.S. HHS shelter data with 26 engineered features.",
+        bullets:["Benchmarked 7 models (ARIMA, SARIMA, Holt-Winters, Random Forest, Gradient Boosting, baselines) at 7, 14 and 30 days","60-fold walk-forward validation — a naïve baseline (0.30% MAPE) beat all 6 complex models","Added capacity-breach metrics: Holt-Winters warned 9 days early but false-alarmed 97% of the time","Shipped as a Streamlit app with a capacity slider, plus a Tableau dashboard for planners"],
+        tags:["Python","Pandas","Statsmodels","Scikit-learn","Streamlit","Tableau"],
+        links:[["GitHub","https://github.com/ommahir7447/Project_1-Predictive-Forecasting-of-Care-Load-and-Placement-Demand",true]] },
+      { kind:"ROUTE ANALYTICS", name:"Nassau Candy Shipping Routes", sub:"Route efficiency analysis", when:"Unified Mentor · 2026", mock:"routes",
+        lead:"Factory-to-customer route efficiency analysis across 10,194 orders.",
+        bullets:["Caught invalid ship dates in every order (all lead times 904+ days) before they drove routing decisions","Showed the suspected regional bottleneck was only a 0.9% gap; premium ship modes were no faster","Built a route efficiency score, a Power BI dashboard and a 6-tab Streamlit app"],
+        tags:["Python","Pandas","Power BI","Streamlit","Plotly"],
+        links:[["GitHub","https://github.com/ommahir7447/Project-2_-Factory-to-Customer-Shipping-Route-Efficiency-Analysis-for-Nassau-Candy-Distributor-",true]] }
+    ]},
+  { slug:"cloud-skills", title:"Cloud Computing", color:"var(--rust)", wood:"#72947F",
+    intro:"AWS cloud foundations — compute, storage, security and monitoring — plus the toolbox behind every project.",
+    skills:[
+      ["Languages",["Python","SQL","JavaScript"]],
+      ["Agentic AI",["Google Gemini API","ReAct loop","Tool orchestration","Self-correcting agents"]],
+      ["Data Science & ML",["Pandas","NumPy","Scikit-learn","Statsmodels","ARIMA / SARIMA","Holt-Winters","Feature engineering"]],
+      ["Web & APIs",["Flask","REST","JWT auth","React","Vite","Streamlit","Pytest"]],
+      ["Cloud",["AWS EC2","S3","IAM","Lambda","KMS","CloudWatch","CloudTrail","SNS"]],
+      ["Databases & Viz",["MySQL","SQLAlchemy","Alembic","Git","Tableau","Power BI","Plotly","Chart.js"]]
+    ],
+    certs:[
+      ["AWS Cloud Foundations","Core AWS services and cloud concepts"],
+      ["Red Hat RH104","Getting Started with Linux Fundamentals, Ver. 9.1"],
+      ["LinkedIn Learning","ML & AI Foundations: Clustering and Association"],
+      ["Drone Technology Bootcamp","MeitY SwaYaan, SVNIT Surat · Dec 2024"]
+    ]},
+  { slug:"sketch-art", title:"Sketch Art", color:"#e9e4d8", wood:"#86A792", paper:true, passion:true,
+    intro:"Code is my craft — pencil and paper are my passion. A collection of my sketches, including work recognised at a national-level drawing competition.",
+    /* ---- YOUR ARTWORKS ----
+       1. Put your sketch photos in the  portfolio/art/  folder.
+       2. Set src to the file name, e.g. src:"art/portrait-1.jpg".
+       3. Leave src empty ("") to show a placeholder frame.
+       4. Add or remove entries freely — the gallery and the lightbox update by themselves. */
+    gallery:[
+      { src:"art/web/radha-krishna.jpg",   thumb:"art/web/radha-krishna-thumb.jpg",   title:"Radha Krishna",    medium:"Graphite on paper", year:"" },
+      { src:"art/web/ganesha.jpg",         thumb:"art/web/ganesha-thumb.jpg",         title:"Ganesha",          medium:"Graphite on paper", year:"" },
+      { src:"art/web/bal-krishna.jpg",     thumb:"art/web/bal-krishna-thumb.jpg",     title:"Bal Krishna",      medium:"Graphite on paper", year:"" },
+      { src:"art/web/ram-and-hanuman.jpg", thumb:"art/web/ram-and-hanuman-thumb.jpg", title:"Ram and Hanuman",  medium:"Graphite on paper", year:"2023" },
+      { src:"art/web/smiling-portrait.jpg",thumb:"art/web/smiling-portrait-thumb.jpg",title:"Smiling portrait", medium:"Graphite on paper", year:"" }
+    ]}
+];
+/* ========================================================== */
+
+const $ = s => document.querySelector(s);
+
+/* clock */
+
+
+/* calendar flip: the current page flips up over the rings and reveals the next one */
+let ri = 0, flipTimer;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pageNo = i => String(i+1).padStart(2,"0") + "/" + String(roles.length).padStart(2,"0");
+function flipRole(){
+  const pad = $("#pad"), w = $("#word");
+  if (!reduce){
+    const g = document.createElement("span");
+    g.className = "page-out"; g.setAttribute("aria-hidden","true");
+    g.style.width = pad.offsetWidth + "px"; g.style.height = pad.offsetHeight + "px";
+    g.innerHTML = `<span class="word">${w.textContent}</span>`;
+    pad.appendChild(g);
+    g.addEventListener("animationend", () => g.remove());
+    pad.classList.remove("flipping"); void pad.offsetWidth; pad.classList.add("flipping");
+    w.classList.remove("in"); void w.offsetWidth; w.classList.add("in");
+  }
+  ri = (ri+1) % roles.length;
+  w.textContent = roles[ri];
+  const pre = $("#iamPre");
+  if (pre.textContent !== rolePre[ri]){
+    if (reduce) pre.textContent = rolePre[ri];
+    else { pre.classList.add("swap"); setTimeout(() => { pre.textContent = rolePre[ri]; pre.classList.remove("swap"); }, 250); }
+  }
+}
+/* size the card once to fit the longest role, so it never jumps when the role changes */
+function sizePad(){
+  const pad = $("#pad"), w = $("#word"), keep = w.textContent;
+  if (!pad.offsetParent) return;          /* home is hidden (a door page is open): measure later, when it shows */
+  pad.style.width = "";
+  let max = 0;
+  roles.forEach(r => { w.textContent = r; max = Math.max(max, w.scrollWidth); });
+  w.textContent = keep;
+  if (!max) return;
+  const cs = getComputedStyle(pad);
+  pad.style.width = Math.ceil(max + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2) + "px";
+}
+function autoFlip(){ clearInterval(flipTimer); if (!reduce) flipTimer = setInterval(flipRole, 3200); }
+$("#word").textContent = roles[0];
+$("#iamPre").textContent = rolePre[0];
+$("#pad").onclick = () => { flipRole(); autoFlip(); };
+sizePad();
+document.fonts && document.fonts.ready.then(sizePad);
+addEventListener("resize", sizePad);
+autoFlip();
+
+/* doors */
+/* what each door says on the left side (edit freely) */
+const doorInfo = {
+  "ai-agents":   { plate:"AGENTIC<br>AI", tag:"Reason first, guess never",
+    checks:["ReAct agent loops on Google Gemini","Tool orchestration across live APIs","Self-correcting, budget-aware planning","Timeouts, caches & graceful fallbacks","Chat-driven follow-up edits"] },
+  "full-stack":  { plate:"FULL STACK<br>DEVELOPMENT", tag:"APIs first, pixels second",
+    checks:["Flask REST APIs with JWT & roles","MySQL schemas & Alembic migrations","React + Vite dashboards","Role-based portals & workflows","Pytest-covered endpoints"] },
+  "data-science":{ plate:"DATA<br>SCIENCE", tag:"Question the data first",
+    checks:["Data validation & cleaning","Time-series forecasting","Walk-forward model benchmarking","Streamlit apps for decision makers","Tableau & Power BI dashboards"] },
+  "cloud-skills":{ plate:"CLOUD<br>COMPUTING", tag:"Build once, run anywhere",
+    checks:["AWS EC2, S3, Lambda & IAM","CloudWatch, CloudTrail & SNS","Linux fundamentals (Red Hat)","Git & GitHub workflows","Python, SQL & JavaScript"] },
+  "sketch-art":  { plate:"SKETCH<br>ART", tag:"Pencil first, pixels later",
+    checks:["Devotional art: Krishna, Ganesha, Ram","Realistic portrait sketches","Fine graphite shading and detail","National-level drawing competition certificate"] }
+};
+const pad2 = n => String(n).padStart(2,"0");
+const SKETCH = `<svg class="sketch" viewBox="0 0 100 60" fill="none" stroke="#2a2925" stroke-width="1.4" stroke-linecap="round"><path d="M8 52 L70 10 L80 18 L18 60 Z"/><path d="M70 10 L88 4 L80 18"/><path d="M8 52 L4 58 L18 60"/><path d="M14 44 C30 36,46 40,60 30" stroke-width=".8" opacity=".6"/><path d="M20 54 C40 48,52 52,72 40" stroke-width=".8" opacity=".5"/></svg>`;
+$("#archRow").innerHTML = categories.map((c,i) => `
+  <div class="door-slot${c.passion?' passion':''}" data-i="${i}">
+    <button class="arch" data-door="${i}" aria-expanded="false" aria-controls="pane" aria-label="Step inside ${c.title}">
+      <span class="arch-light" aria-hidden="true"></span>
+      <span class="arch-leaf${c.paper && !c.wood?' paper':''}" style="--c:${c.wood||c.color}">
+        <span class="plate">${doorInfo[c.slug].plate}</span>
+        <span class="enter-tag mono">Click to enter</span>
+        <span class="knob"></span><span class="keyhole"></span>
+        ${c.paper ? SKETCH : ""}
+      </span>
+    </button>
+    <div class="slot-cap mono"><b>${c.title}</b>${c.passion ? "<span>♥ PASSION</span>" : ""}</div>
+  </div>`).join("");
+
+/* ---- walking in through a door ---- */
+let inRoom = -1, busy = false;
+const slots = () => document.querySelectorAll(".door-slot");
+const ROOM_ICON = {
+  "ai-agents":   '<svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M3 12v3M21 12v3"/></svg>',
+  "full-stack":  '<svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>',
+  "data-science":'<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M6 21v-7M11 21V8M16 21v-4M21 21V5"/><path d="M5 10l5-4 5 6 5-8"/></svg>',
+  "cloud-skills":'<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/><path d="M12 12v5M10 15l2 2 2-2"/></svg>',
+  "sketch-art":  '<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/><path d="M4 20c4-2 7 1 11-1"/></svg>'
+};
+const ROOM_GLYPH = { "ai-agents":"AI", "full-stack":"&lt;/&gt;", "data-science":"&Sigma;", "cloud-skills":"AWS", "sketch-art":"Art" };
+function fillRoom(i){
+  const c = categories[i], d = doorInfo[c.slug], leaf = $("#rLeaf");
+  $("#rNo").textContent = c.passion ? "♥ PASSION" : "";
+  $("#rTitle").textContent = c.title;
+  $("#rTag").textContent = d.tag;
+  $("#rLead").textContent = c.intro;
+  $("#rList").innerHTML = d.checks.map(x => `<li>${x}</li>`).join("");
+  /* what's actually inside: projects, certificates or the sketch gallery */
+  let rows = [], head = "Inside this room";
+  if (c.cases) rows = c.cases.map(p => ({ name:p.name, sub:p.sub || p.kind, href:"#/"+c.slug }));
+  else if (c.gallery) rows = [{ name:"Sketch gallery", sub:c.gallery.length + " pencil sketches · devotional art and portraits", href:"#/"+c.slug }];
+  else if (c.certs){ head = "Certifications"; rows = c.certs.map(x => ({ name:x[0], sub:x[1] })); }
+  $("#rInsideHead").textContent = head;
+  $("#rInside").innerHTML = rows.map(r => r.href
+    ? `<a class="ri-row" href="${r.href}"><div><b>${r.name}</b><span>${r.sub}</span></div><em>→</em></a>`
+    : `<div class="ri-row"><div><b>${r.name}</b><span>${r.sub}</span></div></div>`).join("");
+  /* the tools used in this room */
+  let tools = [];
+  if (c.cases) tools = [...new Set(c.cases.flatMap(p => p.tags))];
+  else if (c.skills) tools = (c.skills.find(s => s[0] === "Cloud") || c.skills[0])[1];
+  else if (c.gallery) tools = [...new Set(c.gallery.map(a => a.medium))];
+  $("#rTools").innerHTML = tools.slice(0, 9).map(x => `<i>${x}</i>`).join("");
+  $("#rLink").href = "#/" + c.slug;
+  $("#rLinkText").textContent = c.paper ? "See the sketches" : (c.certs ? "See all skills" : "Explore the work");
+  $("#rPlate").innerHTML = d.plate;
+  $("#rFrameL").innerHTML = ROOM_ICON[c.slug] || "";
+  $("#rFrameR").innerHTML = `<b>${ROOM_GLYPH[c.slug] || ""}</b>`;
+  leaf.style.setProperty("--c", c.wood || c.color);
+  leaf.classList.toggle("paper", !!(c.paper && !c.wood));
+}
+function showRoom(){
+  const room = $("#room");
+  room.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  room.scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => room.classList.add("show")));
+  setTimeout(() => $("#roomBack").focus({ preventScroll:true }), 300);
+}
+function resetDoors(){
+  slots().forEach(s => { s.classList.remove("active"); const a = s.querySelector(".arch"); a.classList.remove("opening"); a.setAttribute("aria-expanded","false"); });
+  $("#archRow").classList.remove("has-active");
+}
+function enterRoom(i){
+  if (busy) return; busy = true; inRoom = i;
+  fillRoom(i);
+  const slot = slots()[i], arch = slot.querySelector(".arch");
+  slots().forEach((s,k) => s.classList.toggle("active", k === i));
+  $("#archRow").classList.add("has-active");
+  arch.classList.add("opening"); arch.setAttribute("aria-expanded","true");
+  if (reduce){ showRoom(); busy = false; return; }
+  const r = arch.getBoundingClientRect(), p = $("#portal"), home = $("#home");
+  /* 1. the door swings open; 2. we walk toward it (page zooms in, the warm doorway fills the screen); 3. we're inside */
+  Object.assign(p.style, { left:(r.left+9)+"px", top:(r.top+9)+"px", width:(r.width-18)+"px", height:(r.height-9)+"px", transform:"none", opacity:0 });
+  p.classList.remove("hidden");
+  home.style.transformOrigin = `${r.left + r.width/2}px ${r.top + window.scrollY + r.height*0.55}px`;
+  setTimeout(() => {
+    p.style.opacity = 1;
+    home.classList.add("walking");
+    const s = Math.max(innerWidth / r.width, innerHeight / r.height) * 2.6;
+    const dx = innerWidth/2 - (r.left + r.width/2), dy = innerHeight/2 - (r.top + r.height*0.55);
+    p.style.transform = `translate(${dx}px,${dy}px) scale(${s})`;
+  }, 480);
+  setTimeout(showRoom, 1250);
+  setTimeout(() => { p.style.opacity = 0; home.classList.remove("walking"); }, 1700);
+  setTimeout(() => { p.classList.add("hidden"); home.style.transformOrigin = ""; resetDoors(); busy = false; }, 2200);
+}
+function leaveRoom(){
+  if (inRoom === -1 || busy) return;
+  const room = $("#room"), i = inRoom;
+  const slot = slots()[i], arch = slot && slot.querySelector(".arch");
+  const done = () => {
+    room.classList.remove("show","closing"); room.classList.add("hidden");
+    document.body.style.overflow = ""; inRoom = -1; busy = false;
+    if (arch) arch.focus({ preventScroll:true });
+  };
+  if (reduce || !arch){ resetDoors(); done(); return; }
+  busy = true;
+  /* 1. the door inside the room swings wide open in front of you */
+  room.classList.add("closing");
+  setTimeout(() => {
+    /* 2. you step back out: the warm doorway shrinks back into its door while the page zooms out to the row of doors */
+    const home = $("#home"), p = $("#portal");
+    slots().forEach((s,k) => s.classList.toggle("active", k === i));
+    $("#archRow").classList.add("has-active");
+    arch.classList.add("opening");
+    const r = arch.getBoundingClientRect();
+    const s = Math.max(innerWidth / r.width, innerHeight / r.height) * 2.6;
+    const dx = innerWidth/2 - (r.left + r.width/2), dy = innerHeight/2 - (r.top + r.height*0.55);
+    home.style.transformOrigin = `${r.left + r.width/2}px ${r.top + window.scrollY + r.height*0.55}px`;
+    home.style.transition = "none"; home.classList.add("walking"); void home.offsetWidth; home.style.transition = "";
+    Object.assign(p.style, { left:(r.left+9)+"px", top:(r.top+9)+"px", width:(r.width-18)+"px", height:(r.height-9)+"px",
+      transition:"none", transform:`translate(${dx}px,${dy}px) scale(${s})`, opacity:1 });
+    p.classList.remove("hidden"); void p.offsetWidth; p.style.transition = "";
+    room.classList.remove("show");
+    requestAnimationFrame(() => {
+      home.classList.remove("walking");
+      p.style.transform = "none";
+    });
+    /* 3. back outside: the glow fades and the door closes */
+    setTimeout(() => { p.style.opacity = 0; }, 850);
+    setTimeout(() => { resetDoors(); }, 1000);
+    setTimeout(() => { p.classList.add("hidden"); home.style.transformOrigin = ""; done(); }, 1500);
+  }, 480);
+}
+function hideRoomNow(){
+  inRoom = -1; $("#room").classList.remove("show"); $("#room").classList.add("hidden");
+  document.body.style.overflow = ""; resetDoors();
+}
+$("#archRow").addEventListener("click", e => { const b = e.target.closest("[data-door]"); if (b) enterRoom(+b.dataset.door); });
+$("#roomBack").onclick = leaveRoom;
+document.querySelector("#room .sc-door").addEventListener("click", leaveRoom);
+addEventListener("keydown", e => { if (e.key === "Escape" && inRoom !== -1) leaveRoom(); });
+$("#rLink").addEventListener("click", () => setTimeout(hideRoomNow, 0));
+
+/* lamp = theme switch: light on = light mode, light off = dark mode (remembered on this device) */
+(function(){
+  const lamp = $("#lamp"), hero = $("#top");
+  if (!lamp) return;
+  function setLight(on, animate){
+    if (animate && !reduce){
+      document.documentElement.classList.add("theming");
+      clearTimeout(setLight.t); setLight.t = setTimeout(() => document.documentElement.classList.remove("theming"), 650);
+    }
+    lamp.classList.toggle("off", !on);
+    hero.classList.toggle("lights-off", !on);
+    document.body.classList.toggle("dark", !on);
+    lamp.setAttribute("aria-pressed", on);
+    lamp.setAttribute("aria-label", on ? "Switch to dark mode" : "Switch to light mode");
+    lamp.title = on ? "Turn the light off (dark mode)" : "Turn the light on (light mode)";
+  }
+  /* the site always opens in light mode; the lamp switches to dark for this visit */
+  let on = true;
+  try { localStorage.removeItem("lampOn"); } catch(e){}
+  setLight(on, false);
+  lamp.addEventListener("click", () => {
+    on = !on; setLight(on, true);
+    if (!reduce){ lamp.classList.remove("tug"); void lamp.offsetWidth; lamp.classList.add("tug"); }
+  });
+})();
+
+/* story */
+$("#tl").innerHTML = story.map(s => `
+  <li><small class="mono">${s.range} · ${s.tag}</small>
+    <h4>${s.title}</h4><div class="org">${s.org}</div><p>${s.text}</p>
+    ${s.steps ? `<ul class="tl-steps">${s.steps.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul>` : ""}
+    ${s.links ? `<div class="tl-links">${s.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("")}</div>` : ""}
+  </li>`).join("");
+let cur = -1;
+function updateStory(){
+  const items = [...document.querySelectorAll("#tl > li")];
+  let n = 0;
+  items.forEach((el,i) => { if (el.getBoundingClientRect().top < innerHeight*0.55) n = i; });
+  items.forEach((el,i) => el.classList.toggle("on", i <= n));
+  if (n !== cur){
+    const y = $("#year");
+    if (cur !== -1 && story[n].year !== story[cur]?.year){ y.classList.remove("tick"); void y.offsetWidth; y.classList.add("tick"); }
+    cur = n;
+    y.textContent = story[n].year;
+    $("#range").textContent = story[n].range;
+    $("#step").textContent = String(n+1).padStart(2,"0") + "/" + String(story.length).padStart(2,"0");
+    $("#rbar").style.transform = `scaleX(${(n+1)/story.length})`;
+  }
+}
+
+/* mockups */
+function mock(type){
+  if (type==="itinerary") return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>wanderagent · plan</span></div><div class="body">
+    <div style="color:#e8eaee;font-size:13px;font-family:'Lora';font-weight:600">Jaipur · 3 days · ₹18,000</div>
+    <div style="margin:10px 0;display:grid;gap:6px">
+      ${[["Day 1","Amber Fort → Panna Meena","₹2,140"],["Day 2","City Palace → Hawa Mahal","₹1,860"],["Day 3","Nahargarh sunset","₹980"]].map(d=>`<div style="display:flex;justify-content:space-between;border:1px solid #1f232a;border-radius:6px;padding:7px 9px"><span><b style="color:#D4A24C">${d[0]}</b> ${d[1]}</span><span>${d[2]}</span></div>`).join("")}
+    </div>
+    <div style="color:#6c727d">↻ reflect: over budget by ₹1,200 → train over flight ✓</div></div></div>`;
+  if (type==="attendance") return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>smartattend · faculty</span></div><div class="body">
+    <div style="display:flex;gap:8px;margin-bottom:12px">${[["92%","Present"],["14","Lectures"],["3","Flagged"]].map(k=>`<div style="flex:1;border:1px solid #1f232a;border-radius:6px;padding:8px"><b style="color:#e8eaee;font-size:15px;font-family:'Lora'">${k[0]}</b><br>${k[1]}</div>`).join("")}</div>
+    <svg viewBox="0 0 300 90">${[62,78,70,88,84,92,75,95,89,93].map((h,i)=>`<rect x="${i*30+6}" y="${90-h*.9}" width="18" height="${h*.9}" rx="3" fill="${h<76?'#D4A24C':'#8FB09A'}"/>`).join("")}<line x1="0" x2="300" y1="${90-75*.9}" y2="${90-75*.9}" stroke="#D4A24C" stroke-dasharray="4 4"/></svg>
+    <div style="margin-top:8px;color:#6c727d">What if I skip Friday? → 76.4% ✓ above 75%</div></div></div>`;
+  if (type==="forecast") return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>care-load · streamlit</span></div><div class="body">
+    <svg viewBox="0 0 300 120"><path d="M0 80 C30 70,50 85,80 72 S130 60,160 66 S210 50,240 48" fill="none" stroke="#e8eaee" stroke-width="2"/>
+    <path d="M240 48 C255 44,275 40,300 36 L300 62 C275 64,255 62,240 58Z" fill="rgba(212,162,76,.18)"/>
+    <path d="M240 48 C255 46,275 44,300 46" fill="none" stroke="#D4A24C" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="0" x2="300" y1="30" y2="30" stroke="#D4A24C" stroke-dasharray="3 4"/><text x="4" y="24" fill="#D4A24C" font-size="9">capacity threshold</text></svg>
+    <div style="display:flex;justify-content:space-between;margin-top:6px"><span>MAPE (naïve) <b style="color:#D4A24C">0.30%</b></span><span>breach p = 0.08</span></div></div></div>`;
+  return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>nassau-candy · routes</span></div><div class="body">
+    ${[["Standard",72],["Second Class",70],["First Class",71],["Same Day",69]].map(r=>`<div style="display:flex;align-items:center;gap:8px;margin:7px 0"><span style="width:84px">${r[0]}</span><span style="flex:1;height:8px;background:#1f232a;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${r[1]}%;background:#e8b86b"></i></span><span>${r[1]}</span></div>`).join("")}
+    <div style="margin-top:10px;color:#6c727d">⚠ 10,194 / 10,194 orders: invalid ship date</div></div></div>`;
+}
+
+/* category pages */
+function renderCat(slug){
+  const i = categories.findIndex(c => c.slug === slug), c = categories[i];
+  const next = categories[(i+1) % categories.length];
+  let html = `<a class="back back-float mono" href="#/" data-jump="doors">← BACK TO THE DOORS</a>
+    <h1><span class="swatch" style="--c:${c.wood||c.color}"></span>${c.title}</h1><p class="intro">${c.intro}</p>`;
+  if (c.cases) html += c.cases.map(p => `
+    <div class="reveal"><article class="case">
+      <div class="case-text">
+        <div class="kind mono">${p.kind}</div><h2>${p.name}</h2>
+        <div class="sub-line">${p.sub||""}</div><div class="when mono">${p.when}</div>
+        <p class="lead">${p.lead}</p>
+        <ul>${p.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+        <div class="chips">${p.tags.map(t=>`<i>${t}</i>`).join("")}</div>
+        <div class="actions">${p.links.map(l=>`<a class="pill${l[2]?' solid':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>
+        <div class="rec mono">${p.links[0][0]==="Live demo" ? "Live build online — try it" : "Source code & notebooks on GitHub"}</div>
+      </div>
+      <div class="mock" style="--c:${c.wood||c.color}">
+        <div class="monitor"><div class="bezel">${mock(p.mock)}</div><div class="neck"></div><div class="foot"></div></div>
+      </div>
+    </article></div>`).join("");
+  if (c.skills) html += `<div class="skills">${c.skills.map(s=>`<div class="skill reveal"><h4>${s[0]}</h4><div class="chips">${s[1].map(t=>`<i>${t}</i>`).join("")}</div></div>`).join("")}</div>
+    <div class="label mono" style="margin-top:70px">Certifications</div>
+    <div class="skills">${c.certs.map(x=>`<div class="skill reveal"><h4>${x[0]}</h4><p style="color:var(--muted);font-size:13px">${x[1]}</p></div>`).join("")}</div>`;
+  if (c.gallery) html += `<div class="gallery">${c.gallery.map((a,k)=>`
+    <button class="art-item reveal" data-art="${k}" aria-label="View ${a.title}">
+      ${a.src ? `<img src="${a.thumb||a.src}" alt="${a.title}, ${a.medium}" loading="lazy">` : `<div class="ph mono" style="--r:${a.ratio||'4/5'}">✎<br>add your sketch<br>art/…</div>`}
+      <div class="cap"><b>${a.title}</b><span class="mono">${a.medium}${a.year ? " · " + a.year : ""}</span></div>
+    </button>`).join("")}</div>`;
+  html += `<div class="nextdoor"><span class="mono" style="color:var(--muted);font-size:12px">NEXT DOOR</span><a href="#/${next.slug}">${next.title} →</a></div>`;
+  $("#catBody").innerHTML = html;
+}
+
+/* lightbox */
+const art = categories.find(c => c.gallery).gallery;
+let li = 0;
+function showArt(k){
+  li = (k + art.length) % art.length; const a = art[li];
+  $("#lbMedia").innerHTML = a.src ? `<img src="${a.src}" alt="${a.title}, ${a.medium}">` : `<div class="ph mono">✎ add your sketch</div>`;
+  $("#lbCap").innerHTML = `<b>${a.title}</b>${a.medium}${a.year ? " · " + a.year : ""} · ${li+1}/${art.length}`;
+  $("#lb").classList.remove("hidden"); document.body.style.overflow = "hidden";
+}
+function closeArt(){ $("#lb").classList.add("hidden"); document.body.style.overflow = ""; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-art]"); if (b) showArt(+b.dataset.art); });
+$("#lbClose").onclick = closeArt; $("#lbPrev").onclick = () => showArt(li-1); $("#lbNext").onclick = () => showArt(li+1);
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeArt(); });
+addEventListener("keydown", e => { if ($("#lb").classList.contains("hidden")) return;
+  if (e.key === "Escape") closeArt(); if (e.key === "ArrowLeft") showArt(li-1); if (e.key === "ArrowRight") showArt(li+1); });
+
+/* router */
+let pendingJump = null;
+function route(){
+  closeArt(); if (typeof hideRoomNow === "function" && inRoom !== -1) hideRoomNow();
+  const slug = location.hash.replace(/^#\/?/,"");
+  const isCat = categories.some(c => c.slug === slug);
+  $("#home").classList.toggle("hidden", isCat);
+  $("#catView").classList.toggle("hidden", !isCat);
+  document.body.classList.toggle("cat-page", isCat);
+  if (!isCat) requestAnimationFrame(sizePad);
+  document.querySelectorAll("#links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/"+slug && !a.dataset.jump));
+  if (isCat){ renderCat(slug); scrollTo(0,0); document.title = categories.find(c=>c.slug===slug).title + " — Om Ahir"; }
+  else { document.title = "Om Ahir — Developer & AI Builder"; if (pendingJump){ const t=pendingJump; requestAnimationFrame(()=>document.getElementById(t)?.scrollIntoView({behavior:"smooth"})); } else scrollTo(0,0); }
+  pendingJump = null;
+  observe(); onScroll();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-jump]");
+  if (a){ e.preventDefault(); pendingJump = a.dataset.jump;
+    if (location.hash === "#/" || location.hash === "") route(); else location.hash = "#/"; }
+  if (e.target.closest("#links a")) $("#links").classList.remove("open");
+});
+addEventListener("hashchange", route);
+$("#burger").onclick = () => $("#links").classList.toggle("open");
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target);} }), {threshold:.12});
+function observe(){ document.querySelectorAll(".reveal:not(.show)").forEach(el => io.observe(el)); }
+
+/* nav theme + story */
+function onScroll(){
+  const onHome = !$("#home").classList.contains("hidden");
+  const heroBottom = onHome ? $("#top").getBoundingClientRect().bottom : -1;
+  let light = heroBottom > 56;
+  if (onHome){ const d = $("#doors").getBoundingClientRect(); if (d.top < 56 && d.bottom > 56) light = true; }
+  $("#nav").classList.toggle("light", light);
+  if (onHome) updateStory();
+}
+addEventListener("scroll", onScroll, {passive:true});
+
+/* starfield */
+const cv = $("#stars"), cx = cv.getContext("2d"); let st = [], W, H;
+function size(){ const d = devicePixelRatio||1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0);
+  st = Array.from({length:Math.round(W*H/7000)}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.1+.2, s:Math.random()*.18+.03, p:Math.random()*6.3})); }
+size(); addEventListener("resize", size);
+(function loop(t){ cx.clearRect(0,0,W,H);
+  for (const s of st){ if(!reduce){ s.y -= s.s; if (s.y < -2){ s.y = H+2; s.x = Math.random()*W; } }
+    cx.globalAlpha = .12 + .3*Math.abs(Math.sin((t||0)/1100 + s.p)); cx.fillStyle = "#7A9482"; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.3); cx.fill(); }
+  requestAnimationFrame(loop); })();
+
+route();
+
+/* ================= RECORDING TOUR =================
+   Open index.html?tour, press Enter (or click the pill): the page goes full screen and plays a guided walk-through:
+   hero -> doors -> Sketch Art room -> sketches -> back to the doors -> Data Science room -> walk back out -> timeline -> contact. */
+(function(){
+  if (!new URLSearchParams(location.search).has("tour")) return;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  const topOf = el => el.getBoundingClientRect().top + window.scrollY;
+  function glide(y, dur, el){
+    return new Promise(res => {
+      const box = el || null, from = box ? box.scrollTop : window.scrollY;
+      const max = box ? box.scrollHeight - box.clientHeight : document.documentElement.scrollHeight - innerHeight;
+      const to = Math.max(0, Math.min(y, max)), t0 = performance.now();
+      (function step(now){
+        const p = Math.min(1, (now - t0) / dur), v = from + (to - from) * ease(p);
+        box ? (box.scrollTop = v) : window.scrollTo(0, v);
+        p < 1 ? requestAnimationFrame(step) : res();
+      })(t0);
+    });
+  }
+  async function tour(){
+    const root = document.documentElement; root.style.scrollBehavior = "auto";
+    if (location.hash !== "#/" && location.hash !== "") { location.hash = "#/"; await wait(700); }
+    window.scrollTo(0, 0);
+    await wait(4200);                                             /* hero: the role card flips */
+    const slots = document.querySelectorAll(".door-slot");
+    await glide(topOf($("#doors")) - 10, 2400); await wait(1600);  /* the five doors */
+    slots[4].classList.add("active"); await wait(1000); slots[4].classList.remove("active");
+    enterRoom(4); await wait(4200);                               /* walk into the Sketch Art room */
+    $("#rLink").click(); await wait(1300);                         /* "See the sketches" */
+    await glide(topOf($(".gallery")) - 90, 2000); await wait(1400);
+    for (let k = 0; k < 5; k++){ showArt(k); await wait(k ? 2100 : 2600); }
+    closeArt(); await wait(700);
+    await glide(document.documentElement.scrollHeight, 2000); await wait(900);
+    $(".back-float").click(); await wait(2000);                    /* back to the doors */
+    slots[2].classList.add("active"); await wait(1000); slots[2].classList.remove("active");
+    enterRoom(2); await wait(4600);                               /* walk into the Data Science room */
+    leaveRoom(); await wait(2800);                                /* walk back out, the door closes */
+    await glide(topOf($("#story")) + 40, 1200); await wait(400);  /* the timeline */
+    for (const li of document.querySelectorAll("#tl > li")){ await glide(Math.max(window.scrollY + 60, topOf(li) - innerHeight * .38), 800); await wait(550); }
+    await glide(document.documentElement.scrollHeight, 2600); await wait(3000);  /* contact, to the end */
+    root.style.scrollBehavior = "";
+  }
+  const pill = document.createElement("button");
+  pill.textContent = "▶ Press Enter to play the tour (full screen)";
+  pill.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;padding:12px 20px;border-radius:999px;border:0;background:#1F3A2E;color:#F5F3EC;font:600 14px Lora,serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);cursor:pointer";
+  document.body.appendChild(pill);
+  let started = false;
+  async function start(){
+    if (started) return; started = true; pill.remove();
+    try { await document.documentElement.requestFullscreen(); } catch(e){}
+    await wait(900); tour();
+  }
+  pill.addEventListener("click", start);
+  addEventListener("keydown", e => { if (e.key === "Enter") start(); });
+  window.__startTour = start;
+})();
+</script>
+</body>
+</html>
