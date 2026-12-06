@@ -497,6 +497,10 @@ body.dark .open-pill{color:#7fd6a2;border-color:rgba(127,214,162,.35);background
 .tl .tl-steps li::before{display:none}
 .tl .tl-steps span{font-size:14px;color:var(--muted)}
 .tl .tl-steps b{font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:600;color:var(--text);white-space:nowrap}
+
+.tl .tl-steps li:has(+ li) {}
+.tl .tl-steps li.avg{background:rgba(212,162,76,.08);border-bottom-color:rgba(212,162,76,.35);padding-left:10px;padding-right:10px}
+.tl .tl-steps li.avg span{color:var(--accent);font-weight:600}
 /* doors row: the floor line sits behind the doors, so an opening door swings in front of it */
 .arch-row::after{z-index:0}
 .door-slot{position:relative;z-index:1}
@@ -779,7 +783,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
           <a class="say resume-link" href="Om_Ahir_Resume.pdf" download="Om_Ahir_Resume.pdf">Download résumé ↓</a>
         </div>
         <div class="facts">
-          <div><b>8.63<small>/ 10</small></b><span>CGPA · B.Tech CSE</span></div>
+          <div><b>8.45<small>/ 10</small></b><span>CGPA · B.Tech CSE</span></div>
           <div><b>93<small>percentile</small></b><span>JEE Main 2023</span></div>
           <div><b>2<small>live</small></b><span>AI &amp; full stack builds</span></div>
         </div>
@@ -915,37 +919,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 const roles   = ["Agentic AI","Full Stack Development","Data Science","Sketches"];
 const rolePre = ["I know","I know","I know","I build"];
 
+/* My story, newest first. Semester results are SGPA. */
 const story = [
-  { year:2026, range:"AUG 2026 — NOV 2026", tag:"CAPSTONE + AI", title:"Building SmartAttend & WanderAgent AI",
-    org:"Karnavati University · Final year",
-    text:"Led full-stack development of a 4-member team's face-recognition attendance system, and built an autonomous travel-planning agent on Gemini that self-corrects to stay on budget.",
-    stats:[["101","REST endpoints"],["153","Pytest tests"],["43/59","team commits"],["7","live data providers"]],
-    skills:["Flask","React","MySQL","JWT","Gemini API","ReAct agents"],
-    links:[["SmartAttend code","https://github.com/ommahir7447/Team-Vision"],["WanderAgent live","https://wanderagent-web.vercel.app/"]] },
-  { year:2026, range:"APR 2026 — JUL 2026", tag:"INTERNSHIP", title:"Data Science Intern",
-    org:"Unified Mentor Pvt. Ltd.",
-    text:"Forecasting and analytics projects, from questioning the data to shipping Streamlit apps and Tableau / Power BI dashboards for decision makers.",
-    stats:[["1,061","days of data forecast"],["7","models benchmarked"],["10,194","orders analysed"],["0.30%","best MAPE"]],
-    skills:["Python","Pandas","Statsmodels","Scikit-learn","Streamlit","Tableau","Power BI"],
-    links:[["Care-load forecasting","https://github.com/ommahir7447/Project_1-Predictive-Forecasting-of-Care-Load-and-Placement-Demand"],["Shipping routes","https://github.com/ommahir7447/Project-2_-Factory-to-Customer-Shipping-Route-Efficiency-Analysis-for-Nassau-Candy-Distributor-"]] },
-  { year:2024, range:"DEC 2024", tag:"BOOTCAMP", title:"Drone Technology Bootcamp",
-    org:"MeitY SwaYaan · SVNIT Surat",
-    text:"Hands-on introduction to drone technology and its real-world applications, run under the Government of India's SwaYaan programme.",
-    skills:["Drone technology","UAV applications"] },
-  { year:2023, range:"2023 — PRESENT", tag:"B.TECH CSE", title:"Started Computer Science",
+  { year:2026, range:"AUG 2026 — NOW", tag:"4TH YEAR · CURRENT", title:"Final year, B.Tech CSE",
     org:"UIT, Karnavati University, Gandhinagar",
-    text:"Began B.Tech in Computer Science & Engineering after clearing JEE Main. College has been about learning by building: team projects with classmates, long debugging sessions that turned into friendships, and keeping an 8.63 CGPA while still finding time to sketch.",
-    stats:[["8.63","CGPA / 10"],["93","JEE Main percentile"],["JEE Adv.","qualified 2023"]],
-    skills:["Python","SQL","JavaScript","AWS","Linux"] },
-  { year:2023, range:"JAN 2023 — MAY 2023", tag:"CLASS XII + JEE", title:"Class XII & the JEE year",
+    text:"Leading full-stack development of our 4-member capstone, SmartAttend, a face-recognition attendance system, and building WanderAgent AI, an autonomous travel-planning agent on Gemini.",
+    steps:[["Semester 7","Result awaited"],["Semester 8","Upcoming"],["Overall CGPA (Sem 1–6)","8.45 / 10"]],
+    links:[["SmartAttend code","https://github.com/ommahir7447/Team-Vision"],["WanderAgent live","https://wanderagent-web.vercel.app/"]] },
+  { year:2025, range:"AUG 2025 — JUL 2026", tag:"3RD YEAR", title:"Third year, going deeper",
+    org:"UIT, Karnavati University · Internship at Unified Mentor Pvt. Ltd.",
+    text:"Moved deeper into data science and machine learning, then spent the summer (Apr–Jul 2026) as a Data Science Intern, shipping forecasting and route-analysis projects as Streamlit apps and Tableau / Power BI dashboards.",
+    steps:[["Semester 5","SGPA 8.61"],["Semester 6","SGPA 8.63"],["Year average","8.62"]],
+    links:[["Care-load forecasting","https://github.com/ommahir7447/Project_1-Predictive-Forecasting-of-Care-Load-and-Placement-Demand"],["Shipping routes","https://github.com/ommahir7447/Project-2_-Factory-to-Customer-Shipping-Route-Efficiency-Analysis-for-Nassau-Candy-Distributor-"]] },
+  { year:2024, range:"AUG 2024 — JUL 2025", tag:"2ND YEAR", title:"Second year, building more",
+    org:"UIT, Karnavati University · Bootcamp at SVNIT Surat",
+    text:"Built on the core of computer science and started making real projects, and joined the Drone Technology Bootcamp run by MeitY SwaYaan at SVNIT Surat in December 2024.",
+    steps:[["Semester 3","SGPA 7.86"],["Semester 4","SGPA 8.50"],["Year average","8.18"]] },
+  { year:2023, range:"AUG 2023 — JUL 2024", tag:"1ST YEAR", title:"First year, starting college",
+    org:"UIT, Karnavati University, Gandhinagar",
+    text:"Began B.Tech in Computer Science & Engineering after clearing JEE Main. College has been about learning by building: team projects with classmates, long debugging sessions that turned into friendships, and still finding time to sketch.",
+    steps:[["Semester 1","SGPA 8.49"],["Semester 2","SGPA 8.63"],["Year average","8.56"]] },
+  { year:2022, range:"2022 — MAY 2023", tag:"CLASS XI–XII + JEE", title:"Class XII Science & the JEE phase",
     org:"Advait Vidhya Niketan · Class XII Science",
-    text:"Finished Class XII Science while preparing for engineering entrance exams, improving from one JEE Main attempt to the next.",
+    text:"Two years of science and entrance-exam preparation, improving from one JEE Main attempt to the next.",
     steps:[["Class XII board","Science stream"],["JEE Main · Attempt 1","90 percentile"],["JEE Main · Attempt 2","93 percentile"],["JEE Advanced","Appeared · May 2023"]] },
-  { year:2021, range:"2021", tag:"WHERE IT STARTED", title:"Class X — 86%",
+  { year:2021, range:"2021", tag:"CLASS X", title:"Class X — 86%",
     org:"Amity Educational Campus",
-    text:"Where the two sides began: science and problem solving in class, pencil and paper after it.",
-    stats:[["86%","Class X"]],
-    skills:["Adani Group Swachhagrah award","National-level drawing certificate"] }
+    text:"Where the two sides began: science and problem solving in class, pencil and paper after it. Also received an Adani Group award for the Swachhagrah programme and a certificate in a national-level drawing competition." }
 ];
 
 const GH = "https://github.com/ommahir7447";
@@ -1250,7 +1250,7 @@ $("#rLink").addEventListener("click", () => setTimeout(hideRoomNow, 0));
 $("#tl").innerHTML = story.map(s => `
   <li><small class="mono">${s.range} · ${s.tag}</small>
     <h4>${s.title}</h4><div class="org">${s.org}</div><p>${s.text}</p>
-    ${s.steps ? `<ul class="tl-steps">${s.steps.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul>` : ""}
+    ${s.steps ? `<ul class="tl-steps">${s.steps.map(x=>`<li${/average|Overall/.test(x[0])?' class="avg"':""}><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul>` : ""}
     ${s.links ? `<div class="tl-links">${s.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("")}</div>` : ""}
   </li>`).join("");
 let cur = -1;
