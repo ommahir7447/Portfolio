@@ -2964,5 +2964,83 @@ body.dark .toran .mg{filter:brightness(.92)}
   if (slot && typeof categories !== "undefined"){ const g = categories.find(c => c.gallery); if (g) build(slot, g.gallery); }
 })();
 </script>
+<!-- ═══════════ TOOL BELT (between doors and story) ═══════════ -->
+<style>
+#doors{padding-bottom:40px}
+#story{padding-top:90px}
+.belt{position:relative;margin-top:44px;padding:34px 0 8px}
+.belt-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.belt-head .label{margin:0}
+.belt-note{font-size:13px;color:var(--espresso-soft);min-height:1.4em;transition:opacity .25s}
+.belt-note b{color:var(--espresso);font-weight:600}
+.belt-row{position:relative;overflow:hidden;padding:7px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.belt-track{display:flex;gap:12px;width:max-content;animation:beltRun var(--dur,48s) linear infinite}
+.belt-row.rev .belt-track{animation-direction:reverse}
+.belt:hover .belt-track,.belt:focus-within .belt-track{animation-play-state:paused}
+@keyframes beltRun{to{transform:translateX(-50%)}}
+.belt-item{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;
+  border:1px solid rgba(36,38,79,.14);background:rgba(255,250,241,.7);color:var(--espresso);
+  font:500 14px/1 'DM Sans',sans-serif;white-space:nowrap;cursor:default;
+  transition:background .25s,border-color .25s,transform .25s,opacity .25s,color .25s}
+.belt-item i{font-style:normal;font:600 10px/1 'DM Mono',monospace;letter-spacing:.5px;
+  display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;
+  background:rgba(36,38,79,.08);color:var(--espresso-soft);transition:inherit}
+.belt-item.k1 i{background:var(--terra);color:#fff}
+.belt.lit .belt-item{opacity:.38}
+.belt.lit .belt-item.hot{opacity:1;border-color:var(--terra);background:#fff;transform:translateY(-2px)}
+.belt.lit .belt-item.hot i{background:var(--terra);color:#fff}
+.belt-item:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.belt-rule{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(36,38,79,.18),transparent)}
+body.dark .belt-item{background:rgba(255,255,255,.04);border-color:rgba(250,238,221,.14)}
+body.dark .belt-item i{background:rgba(250,238,221,.1)}
+body.dark .belt.lit .belt-item.hot{background:rgba(240,177,60,.12)}
+body.dark .belt-item.k1 i,body.dark .belt.lit .belt-item.hot i{background:var(--terra);color:#0F1024}
+body.dark .belt-rule{background:linear-gradient(90deg,transparent,rgba(250,238,221,.18),transparent)}
+@media (max-width:640px){.belt{margin-top:32px}.belt-item{font-size:13px;padding:8px 13px 8px 10px}#story{padding-top:70px}}
+@media (prefers-reduced-motion:reduce){.belt-track{animation:none;flex-wrap:wrap;width:auto}.belt-row{-webkit-mask-image:none;mask-image:none}.belt-row .dup{display:none}}
+</style>
+<script>
+(() => {
+  const host = document.querySelector("#doors .wrap");
+  if (!host || typeof ALL_PROJECTS === "undefined") return;
+  const uses = new Map();
+  ALL_PROJECTS.forEach(({ p }) => (p.tags || []).forEach(t => {
+    if (!uses.has(t)) uses.set(t, []);
+    uses.get(t).push(p.name || p.title || "");
+  }));
+  const tools = [...uses.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  const rows = [tools.filter((_, i) => i % 2 === 0), tools.filter((_, i) => i % 2 === 1)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pill = ([t, ps], dup) => `<span class="belt-item${ps.length > 1 ? " k1" : ""}" data-t="${esc(t)}"${dup ? ' aria-hidden="true"' : ' tabindex="0"'}><i>${ps.length}</i>${esc(t)}</span>`;
+  const row = (list, rev, dur) => {
+    let set = list; while (set.length < 10) set = set.concat(list);
+    return `<div class="belt-row${rev ? " rev" : ""}" style="--dur:${dur}s"><div class="belt-track">${set.map((x, i) => pill(x, i >= list.length)).join("")}<span class="dup" style="display:contents">${set.map(x => pill(x, true)).join("")}</span></div></div>`;
+  };
+  const total = ALL_PROJECTS.length;
+  const idle = `${tools.length} tools across ${total} projects. Hover or tap one to see where it was used.`;
+  const el = document.createElement("div");
+  el.className = "belt reveal";
+  el.innerHTML = `<span class="belt-rule"></span>
+    <div class="belt-head"><div class="label mono"><span class="dot"></span>The tool belt</div><div class="belt-note" aria-live="polite">${idle}</div></div>
+    ${row(rows[0], false, 46)}${row(rows[1], true, 52)}`;
+  host.appendChild(el);
+  if (typeof observe === "function") observe(); else el.classList.add("show");
+
+  const note = el.querySelector(".belt-note");
+  const light = t => {
+    if (!t) { el.classList.remove("lit"); el.querySelectorAll(".hot").forEach(n => n.classList.remove("hot")); note.textContent = idle; return; }
+    el.classList.add("lit");
+    el.querySelectorAll(".belt-item").forEach(n => n.classList.toggle("hot", n.dataset.t === t));
+    const ps = uses.get(t) || [];
+    note.innerHTML = `<b>${esc(t)}</b> · used in ${ps.map(esc).join(", ")}`;
+  };
+  el.addEventListener("pointerover", e => { const n = e.target.closest(".belt-item"); if (n) light(n.dataset.t); });
+  el.addEventListener("pointerleave", () => light(null));
+  el.addEventListener("focusin", e => { const n = e.target.closest(".belt-item"); if (n) light(n.dataset.t); });
+  el.addEventListener("focusout", e => { if (!el.contains(e.relatedTarget)) light(null); });
+})();
+</script>
 </body>
 </html>
