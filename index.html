@@ -2296,8 +2296,8 @@ body.dark .toran .mg{filter:brightness(.92)}
       $l("liveDate").textContent = `${d("weekday")}, ${d("day")} ${d("month")}${abbr === off ? "" : " · " + off}`;
       const st = STATES.find(s => H >= s[0] && H < s[1]);
       now.style.setProperty("--dot", st[4]);
-      $l("liveSay").textContent = place.home ? st[2] : `Travelling · ${st[2].toLowerCase()}`;
-      $l("liveReply").textContent = place.home ? st[3] : `I'm in ${place.city} right now, so replies may be a little slower.`;
+      $l("liveSay").textContent = st[2];
+      $l("liveReply").textContent = st[3];
       /* real sunrise and sunset when the weather has loaded, 6:00 and 18:00 until then */
       const rise = wx ? wx.rise : 360, set = wx ? wx.set : 1080, day = t >= rise && t < set;
       now.dataset.p = Math.abs(t - rise) < 50 ? "dawn" : Math.abs(t - set) < 50 ? "dusk" : day ? "day" : "night";
@@ -2325,7 +2325,7 @@ body.dark .toran .mg{filter:brightness(.92)}
       const has = r => [r.admin1, r.country, r.country_code].filter(Boolean).map(v => v.toLowerCase());
       const r = list.find(r => rest.length && rest.every(p => has(r).includes(p))) || list.find(r => rest.some(p => has(r).includes(p))) || list[0];
       const home = r.name.toLowerCase() === "gandhinagar" && r.country_code === "IN";
-      return {city:r.name, region:r.admin1, country:r.country, tz:r.timezone || "UTC", lat:r.latitude, lon:r.longitude, home};
+      return {city:bits[0].replace(/\w/g, c => c.toUpperCase()), region:r.admin1, country:r.country, tz:r.timezone || "UTC", lat:r.latitude, lon:r.longitude, home};
     }
     async function weather(p){
       const w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1`).then(r => r.ok ? r.json() : null);
