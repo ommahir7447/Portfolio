@@ -1644,6 +1644,7 @@ function renderCat(slug){
   if (c.skills) html += `<div class="skills">${c.skills.map(s=>`<div class="skill reveal"><h4>${s[0]}</h4><div class="chips">${s[1].map(t=>`<i>${t}</i>`).join("")}</div></div>`).join("")}</div>
     <div class="label mono" style="margin-top:70px">Certifications</div>
     <div class="skills">${c.certs.map(x=>`<div class="skill reveal"><h4>${x[0]}</h4><p style="color:var(--muted);font-size:13px">${x[1]}</p></div>`).join("")}</div>`;
+  if (c.gallery) html += `<div class="twall-slot"></div>`;
   if (c.gallery) html += `<div class="gallery">${c.gallery.map((a,k)=>`
     <button class="art-item reveal" data-art="${k}" aria-label="View ${a.title}">
       ${a.src ? `<img src="${a.thumb||a.src}" alt="${a.title}, ${a.medium}" loading="lazy">` : `<div class="ph mono" style="--r:${a.ratio||'4/5'}">✎<br>add your sketch<br>art/…</div>`}
@@ -1651,6 +1652,7 @@ function renderCat(slug){
     </button>`).join("")}</div>`;
   html += `<div class="nextdoor"><span class="mono" style="color:var(--muted);font-size:12px">NEXT DOOR</span><a href="#/${next.slug}">${next.title} →</a></div>`;
   $("#catBody").innerHTML = html;
+  if (c.gallery && window.buildTiltedWall) buildTiltedWall($("#catBody .twall-slot"), c.gallery);
   requestAnimationFrame(() => { stickyTops(); stackDepth(); });
 }
 
@@ -2835,6 +2837,131 @@ body.dark .toran .mg{filter:brightness(.92)}
   })();
 
   if (typeof observe === "function") observe();
+})();
+</script>
+<!-- =================== TILTED WALL (Sketch Art page) ===================
+     Columns of sketches lean back in 3D and drift, alternate columns in opposite directions.
+     Click a sketch and it flies out of the wall, straightening up as it comes. -->
+<style>
+.twall{position:relative;margin-top:44px;height:min(600px,74vh);border-radius:28px;overflow:hidden;perspective:1500px;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 40%,#23255a 0%,#14152e 55%,#0b0c1e 100%);box-shadow:0 40px 80px -50px rgba(15,16,36,.9);cursor:default}
+.twall::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(11,12,30,.85) 100%),linear-gradient(180deg,rgba(11,12,30,.55),transparent 22%,transparent 70%,rgba(11,12,30,.9))}
+.tw-plane{position:absolute;left:50%;top:50%;width:170%;height:240%;display:flex;gap:18px;justify-content:center;transform-style:preserve-3d;
+  transform:translate(-50%,-50%) rotateX(var(--ax,32deg)) rotateZ(var(--az,-18deg));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tw-col{flex:0 0 150px;display:flex;flex-direction:column;gap:18px;animation:twDrift var(--dur,60s) linear infinite;will-change:transform}
+.tw-col.down{animation-direction:reverse}
+.twall.paused .tw-col{animation-play-state:paused}
+@keyframes twDrift{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 9px))}}
+.tw-tile{flex:0 0 auto;width:150px;aspect-ratio:2/3;border:0;padding:6px;border-radius:10px;background:#efe8da;cursor:pointer;position:relative;
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s,opacity .3s;filter:brightness(.72) saturate(.9)}
+.tw-tile img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block;pointer-events:none}
+.tw-tile:hover{filter:brightness(1.05);transform:translateZ(26px)}
+.tw-tile.gone{opacity:0}
+.tw-copy{position:absolute;left:28px;bottom:24px;z-index:3;color:#FDF4E6;pointer-events:none;max-width:420px;transition:opacity .4s}
+.twall.open .tw-copy{opacity:0}
+.tw-copy .mono{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#F0B13C}
+.tw-copy h3{font:400 clamp(26px,3.4vw,40px)/1.05 'DM Serif Display',Georgia,serif;margin-top:6px}
+.tw-copy p{font-size:13.5px;color:rgba(253,244,230,.7);margin-top:6px}
+.tw-dim{position:absolute;inset:0;z-index:4;background:rgba(11,12,30,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .5s}
+.twall.open .tw-dim{opacity:1;pointer-events:auto;cursor:zoom-out}
+.tw-fly{position:absolute;z-index:5;border-radius:10px;background:#efe8da;padding:8px;box-shadow:0 40px 80px -20px rgba(0,0,0,.9);transform-origin:50% 50%;pointer-events:none}
+.tw-fly img{width:100%;height:100%;object-fit:contain;border-radius:5px;display:block;background:#f4f1e8}
+.tw-info{position:absolute;z-index:6;color:#FDF4E6;opacity:0;transform:translateY(10px);transition:opacity .4s .35s,transform .4s .35s;pointer-events:none;max-width:260px}
+.twall.open .tw-info{opacity:1;transform:none;pointer-events:auto}
+.tw-info .mono{font-size:11px;letter-spacing:2px;color:#F0B13C;text-transform:uppercase}
+.tw-info h4{font:400 32px/1.05 'DM Serif Display',Georgia,serif;margin:8px 0 6px}
+.tw-info p{font-size:13.5px;color:rgba(253,244,230,.72)}
+.tw-info .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tw-info button{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;background:#FDF4E6;color:#24264F}
+.tw-info button.ghost{background:transparent;color:#FDF4E6;border:1px solid rgba(253,244,230,.35)}
+.tw-info button:hover{transform:translateY(-1px)}
+@media (max-width:760px){.twall{height:460px;border-radius:22px}.tw-col{flex-basis:110px}.tw-tile{width:110px}.tw-copy{left:18px;bottom:16px}.tw-info h4{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.tw-col{animation:none}.tw-plane{transition:none}}
+</style>
+<script>
+(function(){
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AX = 32, AZ = -18;
+  function build(slot, art){
+    if (!slot || slot.dataset.built) return; slot.dataset.built = "1";
+    const list = art.filter(a => a.src);
+    if (!list.length) return;
+    const wall = document.createElement("div"); wall.className = "twall";
+    wall.setAttribute("aria-label", "A wall of my sketches. The same sketches are listed below.");
+    const cols = innerWidth < 760 ? 7 : 9;
+    let html = '<div class="tw-plane" aria-hidden="true">';
+    for (let c = 0; c < cols; c++){
+      /* each column: the sketches in a rotated order, repeated so the drift loops seamlessly */
+      const seq = []; for (let k = 0; k < 8; k++) seq.push((c * 2 + k) % list.length);
+      const tiles = seq.concat(seq).map(i => `<button class="tw-tile" tabindex="-1" data-i="${i}"><img src="${list[i].thumb || list[i].src}" alt="" loading="lazy" decoding="async"></button>`).join("");
+      html += `<div class="tw-col${c % 2 ? " down" : ""}" style="--dur:${(54 + (c * 7) % 20)}s;margin-top:${(c % 3) * -60}px">${tiles}</div>`;
+    }
+    html += `</div>
+      <div class="tw-copy"><span class="mono">The sketchbook wall</span><h3>Pull one off the wall.</h3><p>Click any sketch to bring it closer.</p></div>
+      <div class="tw-dim"></div>
+      <div class="tw-info" role="dialog" aria-modal="false" aria-live="polite"><span class="mono" id="twNo"></span><h4 id="twTitle"></h4><p id="twMeta"></p>
+        <div class="row"><button type="button" id="twFull">View full size</button><button type="button" class="ghost" id="twBack">Back to the wall</button></div></div>`;
+    wall.innerHTML = html; slot.replaceWith(wall);
+
+    const plane = wall.querySelector(".tw-plane"), dim = wall.querySelector(".tw-dim"), info = wall.querySelector(".tw-info");
+    /* gentle parallax: the wall leans toward the mouse */
+    if (!reduceM && matchMedia("(hover: hover)").matches){
+      wall.addEventListener("pointermove", e => { if (wall.classList.contains("open")) return; const r = wall.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        plane.style.setProperty("--ax", (AX - y * 6) + "deg"); plane.style.setProperty("--az", (AZ + x * 6) + "deg"); });
+      wall.addEventListener("pointerleave", () => { plane.style.setProperty("--ax", AX + "deg"); plane.style.setProperty("--az", AZ + "deg"); });
+    }
+    let fly = null, src = null, current = -1, startT = "";
+    function open(tile){
+      if (fly) return;
+      const i = +tile.dataset.i, a = list[i], wr = wall.getBoundingClientRect(), tr = tile.getBoundingClientRect();
+      current = i; src = tile; wall.classList.add("paused");
+      const cs = getComputedStyle(plane), ax = parseFloat(cs.getPropertyValue("--ax")) || AX, az = parseFloat(cs.getPropertyValue("--az")) || AZ;
+      /* start the copy where the tile sits, still leaning like the wall */
+      const w0 = tile.offsetWidth, h0 = tile.offsetHeight, cx = tr.left + tr.width / 2 - wr.left, cy = tr.top + tr.height / 2 - wr.top;
+      fly = document.createElement("div"); fly.className = "tw-fly";
+      fly.innerHTML = `<img src="${a.src}" alt="${a.title}, ${a.medium}">`;
+      fly.style.width = w0 + "px"; fly.style.height = h0 + "px"; fly.style.left = cx - w0 / 2 + "px"; fly.style.top = cy - h0 / 2 + "px";
+      startT = `translate3d(0,0,0) rotateX(${ax}deg) rotateZ(${az}deg)`;
+      wall.appendChild(fly); tile.classList.add("gone");
+      /* end: upright and centred (left of the caption on wide screens) */
+      const H = wall.clientHeight * .78, s = H / h0, wide = wall.clientWidth > 760;
+      const tx = (wide ? wall.clientWidth * .40 : wall.clientWidth / 2) - cx, ty = (wide ? wall.clientHeight / 2 : wall.clientHeight * .40) - cy;
+      const endT = `translate3d(${tx}px,${ty}px,120px) rotateX(0deg) rotateZ(0deg) scale(${wide ? s : s * .78})`;
+      fly.animate([{transform:startT}, {transform:`translate3d(${tx * .55}px,${ty * .55 - 40}px,260px) rotateX(${ax * .35}deg) rotateZ(${az * .2}deg) scale(${s * .8})`, offset:.55}, {transform:endT}],
+        {duration:reduceM ? 1 : 900, easing:"cubic-bezier(.2,.8,.2,1)", fill:"forwards"});
+      fly.dataset.end = endT;
+      wall.querySelector("#twNo").textContent = "Sketch " + String(i + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
+      wall.querySelector("#twTitle").textContent = a.title;
+      wall.querySelector("#twMeta").textContent = a.medium + (a.year ? " · " + a.year : "");
+      if (wide){ info.style.left = (wall.clientWidth * .40 + (h0 * (wide ? s : s * .78)) * (w0 / h0) / 2 + 40) + "px"; info.style.top = "50%"; info.style.marginTop = "-70px"; info.style.bottom = ""; }
+      else { info.style.left = "20px"; info.style.top = ""; info.style.bottom = "18px"; info.style.marginTop = "0"; }
+      wall.classList.add("open");
+      setTimeout(() => wall.querySelector("#twBack").focus({preventScroll:true}), 500);
+    }
+    function close(){
+      if (!fly) return; const f = fly; fly = null; wall.classList.remove("open");
+      const anim = f.animate([{transform:f.dataset.end}, {transform:startT}], {duration:reduceM ? 1 : 700, easing:"cubic-bezier(.6,0,.3,1)", fill:"forwards"});
+      let finished = false; const done = () => { if (finished) return; finished = true; if (src) src.classList.remove("gone"); f.remove(); if (!fly) wall.classList.remove("paused"); };
+      anim.onfinish = done; setTimeout(done, (reduceM ? 1 : 700) + 150);   /* fallback if animations are throttled (background tab) */
+    }
+    plane.addEventListener("mousedown", e => e.preventDefault());   /* no focus jump: the tiles sit in a 3D plane */
+    /* open on release: the hover lift can move a tile a little between press and release, which would swallow a plain click */
+    let down = null;
+    plane.addEventListener("pointerdown", e => { down = {x:e.clientX, y:e.clientY}; });
+    plane.addEventListener("pointerup", e => { if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+      if (moved > 8) return; const t = document.elementFromPoint(e.clientX, e.clientY)?.closest(".tw-tile"); if (t) open(t); });
+    dim.addEventListener("click", close);
+    wall.querySelector("#twBack").addEventListener("click", close);
+    wall.querySelector("#twFull").addEventListener("click", () => {
+      const k = art.indexOf(list[current]); close(); if (typeof showArt === "function") setTimeout(() => showArt(k), 300); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && fly && !document.querySelector(".lightbox:not(.hidden)")) close(); });
+  }
+  window.buildTiltedWall = build;
+  /* the router may already have drawn the Sketch Art page before this script loaded */
+  const slot = document.querySelector(".twall-slot");
+  if (slot && typeof categories !== "undefined"){ const g = categories.find(c => c.gallery); if (g) build(slot, g.gallery); }
 })();
 </script>
 </body>
