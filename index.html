@@ -1120,7 +1120,7 @@ body.proj-page .cat{padding-top:96px}
         <div class="reveal">
           <div class="label mono"><span class="dot"></span>Off the clock</div>
           <h2 class="h2">Off the clock, still <em>playing.</em></h2>
-          <p class="sub">Four things I love outside the classroom. Don't just read about them: go on, play.</p>
+          <p class="sub">Two sports I love outside the classroom. Don't just read about them: go on, play.</p>
         </div>
         <div class="bento">
           <article class="tile t-cricket reveal">
@@ -1132,16 +1132,6 @@ body.proj-page .cat{padding-top:96px}
             <header><span class="t-tag mono">02 · Badminton</span><span class="t-score mono" id="bdScore">Rally 0</span><h3>Keep the rally going.</h3></header>
             <canvas id="bdCanvas" aria-label="Badminton rally. Move your racket to where the shuttle is landing to return it. Press, pull back and let go to serve."></canvas>
             <p class="t-hint">Get your racket to the ring where the shuttle lands. Flick upward as you hit it to smash.</p>
-          </article>
-          <article class="tile t-code reveal">
-            <header><span class="t-tag mono">03 · Problem solving</span><span class="t-score mono" id="sortStat">Ready</span><h3>Find a way through.</h3></header>
-            <canvas id="mzCanvas" aria-label="Path-finding puzzle. Drag across the grid to draw or erase walls and the search finds a way around them."></canvas>
-            <div class="t-row"><button class="t-btn" id="sortBtn" type="button">New maze <i>↻</i></button><span class="lc mono" id="lcStat"></span></div>
-          </article>
-          <article class="tile t-music reveal">
-            <header><span class="t-tag mono">04 · Music</span><button class="t-score mono snd" id="sndBtn" type="button" aria-pressed="false">♪ Sound off</button><h3>Music keeps me going.</h3></header>
-            <canvas id="strCanvas" tabindex="0" aria-label="Eight strings tuned to raag Bhupali. Sweep across them to play, or press keys 1 to 8."></canvas>
-            <p class="t-hint">Click once for sound, then sweep across the strings.</p>
           </article>
         </div>
       </div>
@@ -2449,11 +2439,9 @@ body.dark .toran .mg{filter:brightness(.92)}
 <style>
 #play{padding:120px 0 110px;background:var(--bg);color:var(--text);position:relative}
 #play .h2 em{font-style:normal;color:var(--accent)}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:340px 340px;gap:18px;margin-top:52px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:440px;gap:18px;margin-top:52px}
 .t-cricket{grid-column:1/3;grid-row:1}
-.t-badminton{grid-column:3;grid-row:1/3}
-.t-code{grid-column:1;grid-row:2}
-.t-music{grid-column:2;grid-row:2}
+.t-badminton{grid-column:3;grid-row:1}
 .tile{position:relative;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
   padding:18px 20px 16px;box-shadow:0 26px 50px -38px rgba(36,38,79,.55)}
 .tile.reveal{transition:opacity .8s calc(var(--i,0) * 90ms),transform .8s calc(var(--i,0) * 90ms),border-color .3s,box-shadow .3s}
@@ -2465,32 +2453,17 @@ body.dark .toran .mg{filter:brightness(.92)}
 .tile canvas{flex:1;min-height:0;width:100%;display:block;margin-top:8px;cursor:pointer;outline:none;border-radius:14px}
 .tile canvas:focus-visible{box-shadow:0 0 0 2px var(--accent)}
 .t-badminton canvas{cursor:none;touch-action:pan-y}
-.t-cricket canvas,#mzCanvas,#strCanvas{touch-action:pan-y}
-#mzCanvas{cursor:crosshair;margin-top:10px}
-#strCanvas{cursor:grab;margin-top:6px}
+.t-cricket canvas{touch-action:pan-y}
 .t-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
-/* problem solving */
-.t-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-.t-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:999px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600}
-.t-btn i{width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-style:normal;transition:transform .4s}
-.t-btn:hover i{transform:rotate(180deg)}
-.lc{font-size:11px;color:var(--muted);letter-spacing:.3px;line-height:1.5}
-.lc a{color:var(--accent)}
-.lc a:hover{text-decoration:underline}
-/* music */
-.snd{border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;transition:.2s}
-.snd[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:980px){
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
   .t-cricket{grid-column:1/-1;grid-row:auto;height:340px}
-  .t-badminton{grid-column:1;grid-row:auto;height:440px}
-  .t-code{grid-column:2;grid-row:auto;height:440px}
-  .t-music{grid-column:1/-1;grid-row:auto;height:330px}
+  .t-badminton{grid-column:1/-1;grid-row:auto;height:460px}
 }
 @media (max-width:620px){
   .bento{grid-template-columns:1fr}
-  .t-cricket,.t-badminton,.t-code,.t-music{grid-column:1}
-  .t-cricket{height:320px}.t-badminton{height:420px}.t-code{height:340px}
+  .t-cricket,.t-badminton{grid-column:1}
+  .t-cricket{height:320px}.t-badminton{height:440px}
   .tile h3{font-size:23px}
 }
 </style>
@@ -2894,182 +2867,6 @@ body.dark .toran .mg{filter:brightness(.92)}
     }
     const loop = loopWhileVisible(tile, frame);
     if (reduceM) requestAnimationFrame(() => draw(performance.now(), 0));
-  })();
-
-  /* ================= PROBLEM SOLVING: draw walls, watch the search find a way ================= */
-  (function(){
-    const tile = play.querySelector(".t-code"), cv = tile.querySelector("#mzCanvas"), stat = tile.querySelector("#sortStat"), btn = tile.querySelector("#sortBtn");
-    let c, W, H, T = theme(tile), cols = 0, rows = 0, cs = 18, ox = 0, oy = 0, wall = null, start = 0, goal = 0, run = null, algo = 1, painting = null, loop = null;
-    const ALGOS = ["BFS", "A*", "DFS", "Greedy"];
-    const idx = (x, y) => y * cols + x, X = i => i % cols, Y = i => Math.floor(i / cols);
-    function nbrs(i){ const x = X(i), y = Y(i), out = [];
-      if (x < cols - 1) out.push(i + 1); if (y < rows - 1) out.push(i + cols); if (y > 0) out.push(i - cols); if (x > 0) out.push(i - 1);
-      return out.filter(j => !wall[j]); }
-    function search(kind){
-      const n = cols * rows, par = new Int32Array(n).fill(-1), seen = new Uint8Array(n), g = new Float32Array(n), order = [];
-      const hman = i => Math.abs(X(i) - X(goal)) + Math.abs(Y(i) - Y(goal));
-      let open = [start]; seen[start] = 1;
-      while (open.length){
-        let k = 0;
-        if (kind === 0) k = 0; else if (kind === 2) k = open.length - 1;
-        else { let best = Infinity; open.forEach((v, j) => { const f = (kind === 1 ? g[v] : 0) + hman(v) * (kind === 1 ? 1 : 1.0001); if (f < best){ best = f; k = j; } }); }
-        const cur = open.splice(k, 1)[0]; order.push(cur);
-        if (cur === goal) break;
-        for (const j of nbrs(cur)) if (!seen[j]){ seen[j] = 1; par[j] = cur; g[j] = g[cur] + 1; open.push(j); }
-      }
-      const path = []; if (order[order.length - 1] === goal){ for (let v = goal; v !== -1; v = par[v]) path.unshift(v); }
-      return {order, path};
-    }
-    function newMaze(){
-      if (!cols) return;
-      wall = new Uint8Array(cols * rows); const my = Math.floor(rows / 2); start = idx(1, my); goal = idx(cols - 2, my);
-      for (let tries = 0, dens = .32; tries < 40; tries++, dens -= .004){
-        for (let i = 0; i < wall.length; i++) wall[i] = Math.random() < dens ? 1 : 0;
-        wall[start] = wall[goal] = 0; if (search(0).path.length) break; }
-    }
-    function solve(animated){
-      if (!wall) return;
-      const r = search(algo); run = {...r, name:ALGOS[algo], vis:animated && !reduceM ? 0 : r.order.length, pathK:animated && !reduceM ? 0 : r.path.length,
-        speed:Math.max(1, r.order.length / (animated ? 75 : 12))};
-      stat.textContent = `${run.name} · searching…`; if (loop) loop.kick();
-    }
-    function size(){ ({c, W, H} = fit(cv)); const nc = Math.max(9, Math.floor(W / 19)), nr = Math.max(7, Math.floor(H / 19));
-      if (nc !== cols || nr !== rows){ cols = nc; rows = nr; newMaze(); solve(false); }
-      cs = Math.min(W / cols, H / rows); ox = (W - cs * cols) / 2; oy = (H - cs * rows) / 2; }
-    new ResizeObserver(size).observe(cv); size();
-    new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
-    btn.addEventListener("click", () => { algo = (algo + 1) % ALGOS.length; newMaze(); solve(true); });
-    /* drag across the grid to build (or knock down) walls; the search re-runs as you draw */
-    const cellAt = e => { const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left - ox) / cs), y = Math.floor((e.clientY - r.top - oy) / cs);
-      return x >= 0 && y >= 0 && x < cols && y < rows ? idx(x, y) : -1; };
-    function paintAt(e){ const i = cellAt(e); if (i < 0 || i === start || i === goal) return; if (painting === null) painting = wall[i] ? 0 : 1;
-      if (wall[i] !== painting){ wall[i] = painting; solve(false); } }
-    cv.addEventListener("pointerdown", e => { painting = null; paintAt(e); try { cv.setPointerCapture(e.pointerId); } catch(_){} });
-    cv.addEventListener("pointermove", e => { if (painting !== null) paintAt(e); });
-    ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => { painting = null; }));
-    function frame(now){
-      if (run){
-        if (run.vis < run.order.length){ run.vis = Math.min(run.order.length, run.vis + run.speed); }
-        else if (run.pathK < run.path.length){ run.pathK = Math.min(run.path.length, run.pathK + .7); }
-        if (run.vis >= run.order.length && !run.said){ run.said = true;
-          stat.textContent = run.path.length ? `${run.name} · ${run.order.length} explored · path ${run.path.length - 1}` : `${run.name} · walled in, no path`; }
-      }
-      draw(now);
-    }
-    function draw(now){
-      c.clearRect(0, 0, W, H); if (!wall) return;
-      const cell = (i, pad) => [ox + X(i) * cs + pad, oy + Y(i) * cs + pad, cs - pad * 2];
-      c.fillStyle = T.line; for (let i = 0; i < wall.length; i++){ const [x, y, s] = cell(i, 0); c.fillRect(x + s / 2 - .75, y + s / 2 - .75, 1.5, 1.5); }
-      if (run){ const n = Math.floor(run.vis), tot = Math.max(1, run.order.length);
-        for (let k = 0; k < n; k++){ const i = run.order[k], f = k / tot, fresh = n - k < 10 && n < run.order.length; const [x, y, s] = cell(i, 1.5);
-          c.fillStyle = fresh ? T.accent : `rgba(${Math.round(219 + 21 * f)},${Math.round(107 + 70 * f)},${Math.round(31 + 29 * f)},${.16 + .2 * (1 - f)})`;
-          rrect(c, x, y, s, s, 3); } }
-      c.fillStyle = T.ink; for (let i = 0; i < wall.length; i++) if (wall[i]){ const [x, y, s] = cell(i, 1); rrect(c, x, y, s, s, 3.5); }
-      const ctr = i => [ox + (X(i) + .5) * cs, oy + (Y(i) + .5) * cs];
-      if (run && run.pathK > 0){ const k = Math.floor(run.pathK), fr = run.pathK - k, P = run.path;
-        c.lineCap = c.lineJoin = "round"; c.strokeStyle = T.accent; c.lineWidth = Math.max(3, cs * .28); c.beginPath();
-        for (let j = 0; j <= Math.min(k, P.length - 1); j++){ const [x, y] = ctr(P[j]); j ? c.lineTo(x, y) : c.moveTo(x, y); }
-        if (k < P.length - 1){ const [a, b] = ctr(P[k]), [d, e] = ctr(P[k + 1]); c.lineTo(a + (d - a) * fr, b + (e - b) * fr); }
-        c.stroke();
-        c.save(); c.setLineDash([2, 7]); c.lineDashOffset = -now / 40; c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); c.restore(); }
-      const [sx, sy] = ctr(start), [gx, gy] = ctr(goal);
-      c.fillStyle = T.accent; c.beginPath(); c.arc(sx, sy, cs * .36, 0, 7); c.fill();
-      c.strokeStyle = "#34c776"; c.lineWidth = 2.5; c.beginPath(); c.arc(gx, gy, cs * .34, 0, 7); c.stroke();
-      const pulse = 1 + .25 * Math.sin(now / 260); c.fillStyle = "#34c776"; c.beginPath(); c.arc(gx, gy, cs * .14 * pulse, 0, 7); c.fill();
-    }
-    loop = loopWhileVisible(tile, frame);
-    let auto = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !auto){ auto = true; setTimeout(() => solve(true), 500); } }, {threshold:.5}).observe(tile);
-    /* LeetCode stats, read from my auto-synced leetcode-activity repo */
-    const lc = tile.querySelector("#lcStat"), REPO = "ommahir7447/leetcode-activity";
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    fetch(`https://raw.githubusercontent.com/${REPO}/main/data/solved.json`).then(r => r.ok ? r.json() : null).then(d => {
-      const list = d ? Object.values(d) : []; if (!list.length) return;
-      const n = k => list.filter(x => x.difficulty === k).length;
-      const last = list.slice().sort((a, b) => (b.first_solved || "").localeCompare(a.first_solved || ""))[0];
-      const days = last.first_solved ? Math.max(0, Math.round((Date.now() - new Date(last.first_solved + "T12:00:00")) / 864e5)) : null;
-      lc.innerHTML = `<a href="https://github.com/${REPO}" target="_blank" rel="noopener">LeetCode</a> · ${list.length} solved (E ${n("Easy")} · M ${n("Medium")} · H ${n("Hard")})`
-        + `<br>Latest: ${esc(last.title)}${days != null ? ", " + (days ? days + "d ago" : "today") : ""}`;
-    }).catch(() => {});
-  })();
-
-  /* ================= MUSIC: eight strings in raag Bhupali, swept like a swarmandal ================= */
-  (function(){
-    const tile = play.querySelector(".t-music"), cv = tile.querySelector("#strCanvas"), sndBtn = tile.querySelector("#sndBtn");
-    let c, W, H, T = theme(tile);
-    function size(){ ({c, W, H} = fit(cv)); }
-    new ResizeObserver(size).observe(cv); size();
-    new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
-    const NOTES = [["Sa",261.63],["Re",293.66],["Ga",329.63],["Pa",392.00],["Dha",440.00],["Sa'",523.25],["Re'",587.33],["Ga'",659.25]];
-    const st = NOTES.map(() => ({a:0, t0:-1e9, at:.5})), fx = [];
-    let ctx = null, on = false, idleAt = performance.now(), ghost = null; const cache = {};
-    function pluckBuf(f){ /* Karplus-Strong: noise through a tuned, slowly damped delay line sounds like a plucked string */
-      if (cache[f]) return cache[f]; const sr = ctx.sampleRate, len = Math.floor(sr * 1.8), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-      const p = Math.round(sr / f), ring = new Float32Array(p); for (let i = 0; i < p; i++) ring[i] = Math.random() * 2 - 1;
-      for (let i = 0, k = 0; i < len; i++){ const nx = (k + 1) % p, v = ring[k]; d[i] = v; ring[k] = .996 * .5 * (v + ring[nx]); k = nx; }
-      return cache[f] = buf; }
-    function sound(v){ on = v; sndBtn.setAttribute("aria-pressed", v); sndBtn.textContent = v ? "♪ Sound on" : "♪ Sound off";
-      if (v && !ctx){ try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (ctx && v) ctx.resume(); }
-    sndBtn.addEventListener("click", () => sound(!on));
-    const geom = () => { const top = 12, bot = H - 26, pad = Math.min(36, W * .07); return {top, bot, xs:NOTES.map((_, i) => pad + (W - 2 * pad) * (i + .5) / NOTES.length)}; };
-    function strike(i, power, y, silent){
-      const s = st[i], g = geom(), yy = y == null ? (g.top + g.bot) / 2 : Math.max(g.top + 10, Math.min(g.bot - 10, y)), now = performance.now();
-      if (now - s.t0 < 70) return;
-      s.a = Math.min(15, 4 + power * 11); s.t0 = now; s.at = (yy - g.top) / (g.bot - g.top);
-      if (!reduceM){ fx.push({x:g.xs[i], y:yy, t0:now, i, dx:(Math.random() - .5) * 30, ch:["♪","♫","♩"][i % 3]}); if (fx.length > 40) fx.shift(); }
-      if (on && ctx && !silent){ const src = ctx.createBufferSource(), gn = ctx.createGain(); src.buffer = pluckBuf(NOTES[i][1]); gn.gain.value = .12 + power * .22; src.connect(gn).connect(ctx.destination); src.start(); }
-      if (!silent) idleAt = now; loop.kick();
-    }
-    let lx = null, lt = 0;
-    const rel = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener("pointermove", e => { const [x, y] = rel(e), now = performance.now();
-      if (lx != null){ const xs = geom().xs, lo = Math.min(lx, x), hi = Math.max(lx, x), sp = Math.min(1, Math.abs(x - lx) / Math.max(1, now - lt) / 1.6);
-        xs.forEach((sx, i) => { if (sx > lo && sx <= hi) strike(i, .35 + sp * .65, y); }); }
-      lx = x; lt = now; });
-    cv.addEventListener("pointerleave", () => { lx = null; });
-    cv.addEventListener("pointerdown", e => { const [x, y] = rel(e); if (!on) sound(true);
-      const xs = geom().xs; let best = -1, bd = 26; xs.forEach((sx, i) => { const d = Math.abs(sx - x); if (d < bd){ bd = d; best = i; } });
-      if (best >= 0) strike(best, .7, y); lx = x; lt = performance.now(); });
-    cv.addEventListener("keydown", e => { const n = +e.key; if (n >= 1 && n <= 8){ e.preventDefault(); if (!on) sound(true); strike(n - 1, .7); }
-      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (!on) sound(true); NOTES.forEach((_, i) => setTimeout(() => strike(i, .6), i * 70)); } });
-    const amp = (s, now) => s.a * Math.exp(-(now - s.t0) / 900);
-    function frame(now){
-      /* when nobody's playing for a while, a quiet ghost hand sweeps the strings (no sound) */
-      if (!reduceM && !ghost && now - idleAt > 6500){ ghost = {t0:now, dir:Math.random() < .5 ? 1 : -1}; }
-      if (ghost){ const k = Math.floor((now - ghost.t0) / 85); if (k >= NOTES.length){ ghost = null; idleAt = now; }
-        else { const i = ghost.dir > 0 ? k : NOTES.length - 1 - k; if (now - st[i].t0 > 400) strike(i, .35, null, true); } }
-      draw(now);
-    }
-    function draw(now){
-      c.clearRect(0, 0, W, H); const g = geom(), L = g.bot - g.top;
-      /* the oscilloscope: every ringing string added together, drawn behind them */
-      let live = 0; st.forEach(s => live += amp(s, now));
-      if (live > .1){ c.strokeStyle = T.accent; c.globalAlpha = Math.min(.5, live / 25); c.lineWidth = 1.5; c.beginPath();
-        for (let x = 0; x <= W; x += 3){ let y = 0; st.forEach((s, i) => { const a = amp(s, now); if (a > .05) y += a * Math.sin(x * (.018 + i * .006) - now * (.006 + i * .0012)); });
-          const yy = H * .5 + y * .9; x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); c.globalAlpha = 1; }
-      /* bridges */
-      c.fillStyle = T.dark ? "#e8c98f" : "#c99a5b";
-      rrect(c, g.xs[0] - 14, g.top - 5, g.xs[7] - g.xs[0] + 28, 5, 2); rrect(c, g.xs[0] - 14, g.bot, g.xs[7] - g.xs[0] + 28, 5, 2);
-      /* strings: a blurred envelope where it's vibrating, and the bright string inside it */
-      st.forEach((s, i) => {
-        const x = g.xs[i], a = amp(s, now), ph = Math.sin((now - s.t0) * (.09 + i * .012)), wd = 2.4 - i * .16;
-        const shape = u => u < s.at ? u / s.at : (1 - u) / (1 - s.at);
-        if (a > .15){ c.fillStyle = T.accent; c.globalAlpha = Math.min(.22, a / 40); c.beginPath();
-          for (let k = 0; k <= 24; k++){ const u = k / 24; c.lineTo(x + a * shape(u), g.top + u * L); }
-          for (let k = 24; k >= 0; k--){ const u = k / 24; c.lineTo(x - a * shape(u), g.top + u * L); }
-          c.fill(); c.globalAlpha = 1; }
-        c.strokeStyle = a > .4 ? T.accent : (T.dark ? "rgba(250,238,221,.55)" : "rgba(36,38,79,.45)"); c.lineWidth = wd; c.beginPath();
-        for (let k = 0; k <= 24; k++){ const u = k / 24, xx = x + a * shape(u) * ph; k ? c.lineTo(xx, g.top + u * L) : c.moveTo(xx, g.top + u * L); }
-        c.stroke();
-        c.fillStyle = a > .4 ? T.accent : T.muted; c.font = "600 10.5px 'DM Mono', monospace"; c.textAlign = "center"; c.fillText(NOTES[i][0], x, H - 8);
-      });
-      c.textAlign = "start";
-      /* a ripple where you plucked, and a note floating up */
-      for (let j = fx.length - 1; j >= 0; j--){ const f = fx[j], k = (now - f.t0) / 1100; if (k >= 1){ fx.splice(j, 1); continue; }
-        c.strokeStyle = T.accent; c.globalAlpha = (1 - k) * .6; c.lineWidth = 1.5; c.beginPath(); c.arc(f.x, f.y, 4 + k * 26, 0, 7); c.stroke();
-        c.globalAlpha = 1 - k; c.fillStyle = f.i % 2 ? "#F0B13C" : T.accent; c.font = "16px serif"; c.textAlign = "center"; c.fillText(f.ch, f.x + f.dx * k, f.y - 10 - k * 46); c.textAlign = "start"; c.globalAlpha = 1; }
-    }
-    const loop = loopWhileVisible(tile, frame);
-    if (reduceM) requestAnimationFrame(() => draw(performance.now()));
   })();
 
   if (typeof observe === "function") observe();
