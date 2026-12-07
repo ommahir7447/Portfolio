@@ -1126,25 +1126,22 @@ body.proj-page .cat{padding-top:96px}
           <article class="tile t-cricket reveal">
             <header><span class="t-tag mono">01 · Cricket</span><span class="t-score mono" id="ckScore">Click to take strike</span><h3>Hit a six.</h3></header>
             <canvas id="ckCanvas" tabindex="0" role="button" aria-label="Cricket game. Press Space or click when the ball reaches the bat to swing."></canvas>
-            <p class="t-hint">Click or tap when the ball reaches the bat. Time it right for a six.</p>
+            <p class="t-hint">Press, pull back to aim along the dotted arc, and let go as the ball reaches the bat. A plain click works too.</p>
           </article>
           <article class="tile t-badminton reveal">
             <header><span class="t-tag mono">02 · Badminton</span><span class="t-score mono" id="bdScore">Rally 0</span><h3>Keep the rally going.</h3></header>
-            <canvas id="bdCanvas" aria-label="Badminton game. Move the racket under the shuttle to keep the rally going."></canvas>
-            <p class="t-hint">Move the racket under the shuttle. On a phone, tap where it's falling.</p>
+            <canvas id="bdCanvas" aria-label="Badminton rally. Move your racket to where the shuttle is landing to return it. Press, pull back and let go to serve."></canvas>
+            <p class="t-hint">Get your racket to the ring where the shuttle lands. Flick upward as you hit it to smash.</p>
           </article>
           <article class="tile t-code reveal">
-            <header><span class="t-tag mono">03 · Problem solving</span><span class="t-score mono" id="sortStat">Ready</span><h3>I enjoy a good puzzle.</h3></header>
-            <div class="bars" id="sortBars" aria-hidden="true"></div>
-            <div class="t-row"><button class="t-btn" id="sortBtn" type="button">Shuffle &amp; sort <i>↻</i></button><span class="lc mono" id="lcStat"></span></div>
+            <header><span class="t-tag mono">03 · Problem solving</span><span class="t-score mono" id="sortStat">Ready</span><h3>Find a way through.</h3></header>
+            <canvas id="mzCanvas" aria-label="Path-finding puzzle. Drag across the grid to draw or erase walls and the search finds a way around them."></canvas>
+            <div class="t-row"><button class="t-btn" id="sortBtn" type="button">New maze <i>↻</i></button><span class="lc mono" id="lcStat"></span></div>
           </article>
           <article class="tile t-music reveal">
             <header><span class="t-tag mono">04 · Music</span><button class="t-score mono snd" id="sndBtn" type="button" aria-pressed="false">♪ Sound off</button><h3>Music keeps me going.</h3></header>
-            <div class="music">
-              <div class="vinyl" id="vinyl" aria-hidden="true"><span></span></div>
-              <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="keys" id="keys" role="group" aria-label="Play notes of raag Bhupali"></div>
+            <canvas id="strCanvas" tabindex="0" aria-label="Eight strings tuned to raag Bhupali. Sweep across them to play, or press keys 1 to 8."></canvas>
+            <p class="t-hint">Click once for sound, then sweep across the strings.</p>
           </article>
         </div>
       </div>
@@ -2468,13 +2465,11 @@ body.dark .toran .mg{filter:brightness(.92)}
 .tile canvas{flex:1;min-height:0;width:100%;display:block;margin-top:8px;cursor:pointer;outline:none;border-radius:14px}
 .tile canvas:focus-visible{box-shadow:0 0 0 2px var(--accent)}
 .t-badminton canvas{cursor:none;touch-action:pan-y}
+.t-cricket canvas,#mzCanvas,#strCanvas{touch-action:pan-y}
+#mzCanvas{cursor:crosshair;margin-top:10px}
+#strCanvas{cursor:grab;margin-top:6px}
 .t-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
 /* problem solving */
-.bars{flex:1;min-height:0;display:flex;align-items:flex-end;gap:4px;margin-top:14px;padding:0 2px}
-.bars i{flex:1;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--text) 22%,var(--panel));transition:height .12s,background .12s}
-.bars i.cmp{background:var(--accent)}
-.bars i.swp{background:#F0B13C}
-.bars i.ok{background:#34c776}
 .t-row{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .t-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border-radius:999px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600}
 .t-btn i{width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-style:normal;transition:transform .4s}
@@ -2485,24 +2480,6 @@ body.dark .toran .mg{filter:brightness(.92)}
 /* music */
 .snd{border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;transition:.2s}
 .snd[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.music{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:22px;position:relative}
-.vinyl{width:112px;height:112px;border-radius:50%;position:relative;flex:0 0 auto;
-  background:radial-gradient(circle,var(--accent) 0 18%,#1b1c3a 19% 21%,transparent 22%),repeating-radial-gradient(circle,#1b1c3a 0 2px,#24264F 2px 4px);
-  box-shadow:0 14px 26px -12px rgba(0,0,0,.6),inset 0 0 0 2px #14152e;animation:spin var(--spd,6s) linear infinite}
-.vinyl span{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.14) 55deg,transparent 70deg 220deg,rgba(255,255,255,.1) 235deg,transparent 250deg)}
-.vinyl::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--panel)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.eq{display:flex;align-items:flex-end;gap:5px;height:70px}
-.eq i{width:8px;height:12%;border-radius:4px;background:var(--accent);transition:height .18s ease-out}
-.eq i:nth-child(even){background:#F0B13C}
-.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:10px}
-.keys button{position:relative;height:56px;border-radius:8px 8px 10px 10px;background:var(--bg);border:1px solid var(--line);
-  font:600 11px 'DM Mono',monospace;color:var(--muted);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
-  box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s,background .2s,color .2s}
-.keys button:hover{color:var(--text)}
-.keys button.on{transform:translateY(3px);box-shadow:0 1px 0 var(--line);background:var(--accent);color:#fff;border-color:var(--accent)}
-.note{position:absolute;pointer-events:none;font-size:18px;color:var(--accent);animation:noteUp 1.2s ease-out forwards}
-@keyframes noteUp{from{opacity:1;transform:translate(-50%,0) rotate(-8deg)}to{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-70px) rotate(12deg)}}
 @media (max-width:980px){
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
   .t-cricket{grid-column:1/-1;grid-row:auto;height:340px}
@@ -2516,7 +2493,6 @@ body.dark .toran .mg{filter:brightness(.92)}
   .t-cricket{height:320px}.t-badminton{height:420px}.t-code{height:340px}
   .tile h3{font-size:23px}
 }
-@media (prefers-reduced-motion:reduce){.vinyl{animation:none}.bars i,.eq i{transition:none}}
 </style>
 <script>
 (function(){
@@ -2548,14 +2524,40 @@ body.dark .toran .mg{filter:brightness(.92)}
     return {kick(){ vis = true; start(); }};
   }
 
-  /* ================= CRICKET: hit a six ================= */
+  /* ---------- verlet cloth: a net that sways when something hits it ---------- */
+  function cloth(cols, rows){
+    const P = [], C = []; let rw = 1, rh = 1, floorY = 1e9;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) P.push({x:0, y:0, px:0, py:0, pin:r === 0});
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++){ const i = r * cols + q;
+      if (q < cols - 1) C.push([i, i + 1, 0]); if (r < rows - 1) C.push([i, i + cols, 1]); }
+    return {
+      lay(x, y, w, h){ rw = w / (cols - 1); rh = h / (rows - 1); floorY = y + h + 2;
+        P.forEach((p, i) => { p.x = p.px = x + (i % cols) * rw; p.y = p.py = y + Math.floor(i / cols) * rh; }); },
+      step(dt){ const g2 = 900 * dt * dt;
+        P.forEach(p => { if (p.pin) return; const vx = (p.x - p.px) * .965, vy = (p.y - p.py) * .965; p.px = p.x; p.py = p.y; p.x += vx; p.y = Math.min(floorY, p.y + vy + g2); });
+        for (let k = 0; k < 4; k++) C.forEach(([a, b, v]) => { const A = P[a], B = P[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, f = (d - (v ? rh : rw)) / d * .5;
+          if (!A.pin){ A.x += dx * f; A.y += dy * f; } if (!B.pin){ B.x -= dx * f; B.y -= dy * f; } }); },
+      poke(x, y, vx, vy, r){ P.forEach(p => { if (p.pin) return; const d = Math.hypot(p.x - x, p.y - y); if (d < r){ const k = 1 - d / r; p.px -= vx * k; p.py -= vy * k; } }); },
+      draw(c){ c.beginPath(); C.forEach(([a, b]) => { c.moveTo(P[a].x, P[a].y); c.lineTo(P[b].x, P[b].y); }); c.stroke(); }
+    };
+  }
+  /* dotted aiming arc: big bright dots near the start, fading and shrinking along the flight */
+  function dots(c, pts, col){
+    const n = pts.length; c.fillStyle = col;
+    pts.forEach((p, i) => { const k = i / Math.max(1, n - 1); c.globalAlpha = .9 - k * .7; c.beginPath(); c.arc(p[0], p[1], 2.8 - k * 1.6, 0, 7); c.fill(); });
+    c.globalAlpha = 1;
+  }
+
+  /* ================= CRICKET: pull back, aim, sink it in the net ================= */
   (function(){
     const tile = play.querySelector(".t-cricket"), cv = tile.querySelector("canvas"), scoreEl = tile.querySelector("#ckScore");
     let c, W, H, T = theme(tile);
     const S = {mode:"demo", runs:0, balls:0, outs:0, best:+(localStorage.getItem("ckBest") || 0), ball:null, next:performance.now() + 900,
-      bat:.25, anim:null, result:null, bails:null, tilt:0, wait:false, arm:0, clearAt:0};
-    const geo = () => { const gy = H - 30, sx = W * .86, bx = sx - 30, x0 = Math.max(70, W * .12); return {gy, sx, bx, x0, xc:bx - 10}; };
-    function size(){ ({c, W, H} = fit(cv)); }
+      bat:.25, anim:null, result:null, bails:null, tilt:0, wait:false, arm:0, aim:null, demoAim:null};
+    const geo = () => { const gy = H - 30, sx = W * .86, bx = sx - 30, x0 = Math.max(80, W * .15);
+      return {gy, sx, bx, x0, xc:bx - 10, nl:8, nr:Math.max(44, x0 - 30), nt:Math.max(12, gy - 175)}; };
+    const net = cloth(6, 10);
+    function size(){ ({c, W, H} = fit(cv)); const g = geo(); net.lay(g.nl, g.nt, g.nr - g.nl, g.gy - g.nt); }
     new ResizeObserver(size).observe(cv); size();
     new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
     function score(){
@@ -2564,58 +2566,81 @@ body.dark .toran .mg{filter:brightness(.92)}
         : `Runs ${S.runs}${S.outs ? "/" + S.outs : ""} · Ball ${Math.min(6, S.balls + 1)}/6 · Best ${S.best}`; }
     score();
     const ease = t => 1 - Math.pow(1 - t, 3);
-    const swing = now => { S.anim = {from:S.bat, to:2.3, t0:now, dur:260, back:true}; };
+    const G = () => H * 3.2;
+    const DEFAULT = {elev:.62, power:.86};
+    const swing = now => { S.anim = {from:S.bat, to:2.3, t0:now, dur:260, back:true, swing:true}; };
     const lift = now => { S.anim = {from:S.bat, to:-1.6, t0:now, dur:320}; };
     function ballPos(p){ const g = geo(), pb = .6, x = g.x0 + (g.sx - g.x0) * p;
       const y = p < pb ? (g.gy - 82) + 77 * Math.pow(p / pb, 1.7) : g.gy - 5 - 25 * Math.sin(((p - pb) / (1 - pb)) * Math.PI / 2);
       return {x, y}; }
-    function bowl(now){ const Tm = 950 + Math.random() * 300; S.ball = {t0:now, T:Tm, kmh:Math.round(152 - (Tm - 950) / 12), hitAt:0, d:0, hit:null, dead:null, swung:false};
+    /* pull back = aim: drag down for loft, drag right for a flatter shot, further for more power */
+    function aimFrom(a){ const dx = a.x - a.x0, dy = a.y - a.y0, len = Math.hypot(dx, dy);
+      if (len < 10) return DEFAULT;
+      return {elev:Math.max(-.02, Math.min(1.15, Math.atan2(dy, Math.max(4, Math.abs(dx))))), power:Math.max(.3, Math.min(1, len / (H * .55)))}; }
+    function launchV(aim, q){ const g = geo(), D = g.xc - g.nr, v = Math.sqrt(D * G() / Math.sin(1.2)) * 1.2 * aim.power * (.55 + .45 * q);
+      return [-Math.cos(aim.elev) * v, -Math.sin(aim.elev) * v]; }
+    function flight(aim){ const g = geo(), pts = []; let [vx, vy] = launchV(aim, 1), x = g.xc, y = g.gy - 14; const dt = 1 / 60;
+      for (let i = 0; i < 160; i++){ vy += G() * dt; x += vx * dt; y += vy * dt; if (i % 4 === 0) pts.push([x, y]);
+        if (y > g.gy - 4 || x < g.nr || y < -10) break; }
+      return pts; }
+    function bowl(now){ const Tm = 950 + Math.random() * 300; S.ball = {t0:now, T:Tm, kmh:Math.round(152 - (Tm - 950) / 12), hitAt:0, d:0, hit:null, dead:null, swung:false, aim:DEFAULT};
       S.bails = null; S.tilt = 0; lift(now);
       if (S.mode === "demo"){ const g = geo(), pc = (g.xc - g.x0) / (g.sx - g.x0), d = (Math.random() < .3 ? .05 : .02) * (g.sx - g.x0) * (Math.random() - .5) * 2;
+        S.demoAim = {elev:.15 + Math.random() * .85, power:.55 + Math.random() * .45};
         S.ball.demoSwing = S.ball.t0 + (pc + d / (g.sx - g.x0)) * Tm - 100; } }
-    function tryHit(now){ const b = S.ball; if (!b || b.swung || b.hit || b.dead) return swing(now);
+    function tryHit(now, aim){ const b = S.ball; if (!b || b.swung || b.hit || b.dead) return swing(now);
       const g = geo(), p = (now - b.t0) / b.T, pc = (g.xc - g.x0) / (g.sx - g.x0);
-      b.swung = true; b.hitAt = now + 100; b.d = (p + 100 / b.T - pc) * (g.sx - g.x0); swing(now); }
+      b.swung = true; b.aim = aim || DEFAULT; b.hitAt = now + 100; b.d = (p + 100 / b.T - pc) * (g.sx - g.x0); swing(now); }
     function result(text, color, runs, out){
       S.result = {text, color, t0:performance.now()};
       if (S.mode !== "play") return;
       S.balls++; S.runs += runs; if (out) S.outs++;
       if (S.balls >= 6){ S.wait = true; if (S.runs > S.best){ S.best = S.runs; localStorage.setItem("ckBest", S.best); } }
       score(); }
+    function finish(runs, h){
+      result(runs === 6 ? "SIX!" : runs === 4 ? "FOUR!" : runs + (runs > 1 ? " runs" : " run"), runs === 6 ? T.accent : runs === 4 ? "#F0B13C" : T.ink, runs, false);
+      if (runs === 6 && S.mode === "play"){ const r = cv.getBoundingClientRect(); burst(r.left + Math.max(10, h.x), r.top + Math.max(10, h.y), 30); } }
     function act(){
       const now = performance.now();
-      if (S.mode === "demo"){ S.mode = "play"; S.runs = S.balls = S.outs = 0; S.ball = null; S.bails = null; S.tilt = 0; S.next = now + 900; S.result = {text:"Take strike", color:T.ink, t0:now}; score(); loop.kick(); return; }
-      if (S.wait){ if (S.ball) return; S.wait = false; S.runs = S.balls = S.outs = 0; S.next = now + 700; S.result = null; score(); loop.kick(); return; }
-      tryHit(now); loop.kick();
+      if (S.mode === "demo"){ S.mode = "play"; S.runs = S.balls = S.outs = 0; S.ball = null; S.bails = null; S.tilt = 0; S.next = now + 900; S.result = {text:"Take strike", color:T.ink, t0:now}; score(); loop.kick(); return true; }
+      if (S.wait){ if (S.ball) return true; S.wait = false; S.runs = S.balls = S.outs = 0; S.next = now + 700; S.result = null; score(); loop.kick(); return true; }
+      return false;
     }
-    cv.addEventListener("pointerdown", act);
-    cv.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); act(); } });
+    const rel = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener("pointerdown", e => { if (act()) return; const [x, y] = rel(e);
+      S.aim = {x0:x, y0:y, x, y}; try { cv.setPointerCapture(e.pointerId); } catch(_){} loop.kick(); });
+    cv.addEventListener("pointermove", e => { if (!S.aim) return; [S.aim.x, S.aim.y] = rel(e); });
+    cv.addEventListener("pointerup", () => { if (!S.aim) return; const a = aimFrom(S.aim); S.aim = null; tryHit(performance.now(), a); });
+    cv.addEventListener("pointercancel", () => { S.aim = null; });
+    cv.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!act()){ tryHit(performance.now(), DEFAULT); loop.kick(); } } });
     function endBall(now, wait){ S.ball = null; S.next = now + wait; }
 
     function frame(now, dt){
       const g = geo(); let b = S.ball;
       if (!b && !S.wait && now >= S.next && !(reduceM && S.mode === "demo")){ bowl(now); b = S.ball; }
-      if (b && b.demoSwing && !b.swung && now >= b.demoSwing) tryHit(now);
-      /* bat swing / back-lift / return to stance */
+      if (b && b.demoSwing && !b.swung && now >= b.demoSwing) tryHit(now, S.demoAim);
       if (S.anim){ if (now >= S.anim.t0){ const k = Math.min(1, (now - S.anim.t0) / S.anim.dur); S.bat = S.anim.from + (S.anim.to - S.anim.from) * ease(k);
         if (k >= 1) S.anim = S.anim.back ? {from:S.bat, to:.25, t0:now + 250, dur:420} : null; } }
-      /* ball */
       if (b){
-        if (b.hit){ const h = b.hit; h.vy += H * 3.2 * dt; h.x += h.vx * dt; h.y += h.vy * dt;
-          if (h.y > g.gy - 4 && h.vy > 0){ h.y = g.gy - 4; h.vy *= -.42; h.vx *= .8; }
-          if (h.x < -30 || h.y < -80 || (Math.abs(h.vx) < 25 && Math.abs(h.vy) < 30)) endBall(now, 1000); }
+        if (b.hit){ const h = b.hit;
+          h.vy += G() * dt; h.x += h.vx * dt; h.y += h.vy * dt;
+          h.trail.push([h.x, h.y]); if (h.trail.length > 16) h.trail.shift();
+          if (h.y > g.gy - 4 && h.vy > 0){ h.y = g.gy - 4; if (h.vy > 70){ h.vy *= -.42; h.vx *= .8; h.bounced = true; } else h.vy = 0; }
+          if (h.vy === 0) h.vx -= h.vx * Math.min(1, 1.7 * dt);
+          /* the ball swishes into the net: the mesh takes the hit, the ball drops */
+          if (!h.netted && h.x < g.nr && h.y > g.nt){ h.netted = true; net.poke(h.x, h.y, h.vx * dt * .8, h.vy * dt * .5, 46); h.vx *= -.06; h.vy = Math.max(30, h.vy * .15);
+            if (!h.done){ h.done = true; finish(h.bounced ? 4 : 6, h); } }
+          if (!h.done && (h.y < -40 || h.x < -10)){ h.done = true; finish(h.bounced ? 4 : 6, h); }
+          if (!h.done && h.vy === 0 && Math.abs(h.vx) < 20){ h.done = true; const f = (g.xc - h.x) / (g.xc - g.nr); finish(f < .34 ? 1 : f < .67 ? 2 : 3, h); }
+          if (h.x < -30 || h.y < -120 || (h.done && h.vy === 0 && Math.abs(h.vx) < 20)) endBall(now, 1000); }
         else if (b.dead){ b.dead.vy += 900 * dt; b.dead.y = Math.min(g.gy - 4, b.dead.y + b.dead.vy * dt); if (now > b.dead.until) endBall(now, 500); }
         else {
           const p = (now - b.t0) / b.T;
           if (b.hitAt && now >= b.hitAt){
-            const d = b.d, ad = Math.abs(d); b.hitAt = 0;
-            const L = g.sx - g.x0;
+            const d = b.d, ad = Math.abs(d), L = g.sx - g.x0; b.hitAt = 0;
             if (d > -.1 * L && d < .075 * L){
-              const pos = ballPos(Math.min(1, p)), kind = ad < .03 * L ? 6 : ad < .055 * L ? 4 : ad < .08 * L ? 2 : 1;
-              const v = {6:[-W * .95, -H * 2.45], 4:[-W * 1.3, -H * .5], 2:[-W * .6, -H * .35], 1:[-W * .32, -H * .9]}[kind];
-              b.hit = {x:pos.x, y:pos.y, vx:v[0] * (.92 + Math.random() * .16), vy:v[1]};
-              result(kind === 6 ? "SIX!" : kind === 4 ? "FOUR!" : kind + (kind > 1 ? " runs" : " run"), kind === 6 ? T.accent : kind === 4 ? "#F0B13C" : T.ink, kind, false);
-              if (kind === 6 && S.mode === "play"){ const r = cv.getBoundingClientRect(); burst(r.left + pos.x, r.top + pos.y, 30); }
+              const pos = ballPos(Math.min(1, p)), q = Math.max(0, 1 - ad / (.08 * L)), [vx, vy] = launchV(b.aim, q);
+              b.hit = {x:pos.x, y:pos.y, vx, vy:vy + (1 - q) * (Math.random() - .5) * 160, trail:[]};
             }
           }
           if (!b.hit && p >= 1){
@@ -2624,9 +2649,9 @@ body.dark .toran .mg{filter:brightness(.92)}
           }
         }
       }
+      net.step(dt);
       if (S.tilt > 0) S.tilt = Math.min(.35, S.tilt + dt * 1.6);
       if (S.bails) S.bails.forEach(q => { q.vy += 900 * dt; q.x += q.vx * dt; q.y = Math.min(g.gy - 2, q.y + q.vy * dt); if (q.y < g.gy - 2) q.r += dt * 12; else q.vx *= .9; });
-      /* bowler's arm windmills just before release */
       const toRel = S.next - now; S.arm = (!S.ball && !S.wait && toRel < 380 && toRel > 0) ? (1 - toRel / 380) : (S.ball && now - S.ball.t0 < 120 ? 1 : 0);
       draw(now, g);
     }
@@ -2634,6 +2659,10 @@ body.dark .toran .mg{filter:brightness(.92)}
       c.clearRect(0, 0, W, H);
       const grd = c.createLinearGradient(0, g.gy - 120, 0, g.gy + 30); grd.addColorStop(0, "rgba(0,0,0,0)"); grd.addColorStop(1, T.dark ? "rgba(52,199,118,.08)" : "rgba(52,140,90,.10)");
       c.fillStyle = grd; c.fillRect(0, g.gy - 120, W, 150);
+      /* boundary net on its two poles */
+      c.strokeStyle = T.dark ? "rgba(250,238,221,.28)" : "rgba(36,38,79,.22)"; c.lineWidth = 1; net.draw(c);
+      c.strokeStyle = T.muted; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(g.nl, g.nt - 6); c.lineTo(g.nl, g.gy); c.moveTo(g.nr, g.nt - 6); c.lineTo(g.nr, g.gy); c.stroke();
+      c.lineWidth = 1.6; c.beginPath(); c.moveTo(g.nl, g.nt); c.lineTo(g.nr, g.nt); c.stroke();
       c.fillStyle = T.dark ? "rgba(240,177,60,.10)" : "rgba(219,107,31,.10)"; c.fillRect(g.x0 - 20, g.gy - 3, g.sx - g.x0 + 50, 8);
       c.strokeStyle = T.line; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, g.gy + 5); c.lineTo(W, g.gy + 5); c.stroke();
       c.strokeStyle = T.dark ? "rgba(250,238,221,.5)" : "rgba(36,38,79,.35)"; c.lineWidth = 2; c.beginPath(); c.moveTo(g.bx - 24, g.gy - 10); c.lineTo(g.bx - 24, g.gy + 5); c.stroke();
@@ -2649,6 +2678,12 @@ body.dark .toran .mg{filter:brightness(.92)}
       c.fillStyle = "#F0B13C";
       if (S.bails) S.bails.forEach(q => { c.save(); c.translate(q.x, q.y); c.rotate(q.r); c.fillRect(-4, -1.2, 8, 2.4); c.restore(); });
       else { c.fillRect(g.sx - 7, g.gy - 36, 6.5, 2.4); c.fillRect(g.sx + .5, g.gy - 36, 6.5, 2.4); }
+      /* the aiming arc: while you pull back, or the demo batter's plan */
+      const b = S.ball, waiting = b && !b.hit && !b.dead && !b.swung;
+      const aim = S.aim ? aimFrom(S.aim) : (S.mode === "demo" && waiting && S.demoAim) ? S.demoAim : null;
+      if (aim){ dots(c, flight(aim), T.accent);
+        if (S.aim){ c.save(); c.setLineDash([3, 4]); c.strokeStyle = T.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(S.aim.x0, S.aim.y0); c.lineTo(S.aim.x, S.aim.y); c.stroke(); c.restore();
+          c.font = "500 10px 'DM Mono', monospace"; c.fillStyle = T.accent; c.textAlign = "center"; c.fillText(Math.round(aim.power * 100) + "% power", g.bx, g.gy - 96); c.textAlign = "start"; } }
       /* batsman */
       const bx = g.bx, gy = g.gy, ink = T.ink, pad = T.dark ? "#e9e2d4" : "#ffffff";
       c.lineCap = "round"; c.strokeStyle = pad; c.lineWidth = 7;
@@ -2659,14 +2694,20 @@ body.dark .toran .mg{filter:brightness(.92)}
       c.fillStyle = ink; c.beginPath(); c.arc(bx, gy - 72, 8.5, 0, 7); c.fill();
       c.strokeStyle = T.dark ? "#0F1024" : "#FDF4E6"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(bx - 8, gy - 72); c.lineTo(bx - 3, gy - 72); c.moveTo(bx - 8, gy - 69); c.lineTo(bx - 3, gy - 69); c.stroke();
       const hx = bx - 4, hy = gy - 50;
+      /* swish: the bat leaves a fading fan behind it as it comes through */
+      if (S.anim && S.anim.swing && now >= S.anim.t0){ const a0 = S.anim.from + Math.PI / 2, a1 = S.bat + Math.PI / 2;
+        if (a1 > a0 + .05){ const gr = c.createRadialGradient(hx, hy, 10, hx, hy, 52); gr.addColorStop(0, "rgba(240,177,60,0)"); gr.addColorStop(1, "rgba(240,177,60,.32)");
+          c.fillStyle = gr; c.beginPath(); c.moveTo(hx, hy); c.arc(hx, hy, 52, Math.max(a0, a1 - 1.6), a1); c.closePath(); c.fill(); } }
       c.strokeStyle = ink; c.lineWidth = 4; c.beginPath(); c.moveTo(bx - 2, gy - 60); c.lineTo(hx, hy); c.stroke();
       c.save(); c.translate(hx, hy); c.rotate(S.bat);
       c.fillStyle = "#2a2b3a"; c.fillRect(-2, -2, 4, 13);
       c.fillStyle = T.dark ? "#e8c98f" : "#d9b07a"; rrect(c, -4.5, 10, 9, 40, 3);
       c.restore();
-      /* ball */
-      const b = S.ball; let bp = null;
+      /* ball, with a streak behind it once it's been struck */
+      let bp = null;
       if (b) bp = b.hit || b.dead || ballPos(Math.max(0, Math.min(1, (now - b.t0) / b.T)));
+      if (b && b.hit && b.hit.trail.length > 1){ const tr = b.hit.trail; c.lineCap = "round";
+        for (let i = 1; i < tr.length; i++){ const k = i / tr.length; c.strokeStyle = `rgba(200,49,47,${k * .45})`; c.lineWidth = 1 + k * 5; c.beginPath(); c.moveTo(tr[i - 1][0], tr[i - 1][1]); c.lineTo(tr[i][0], tr[i][1]); c.stroke(); } }
       if (bp){
         c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(bp.x, g.gy + 2, 5, 1.8, 0, 0, 7); c.fill();
         c.fillStyle = "#c8312f"; c.beginPath(); c.arc(bp.x, bp.y, 4.6, 0, 7); c.fill();
@@ -2674,81 +2715,171 @@ body.dark .toran .mg{filter:brightness(.92)}
       /* result text */
       if (S.result){ const k = (now - S.result.t0) / 1300;
         if (k < 1 || S.wait){ const kk = Math.min(k, .6); c.save(); c.globalAlpha = kk < .15 ? kk / .15 : 1 - Math.max(0, (kk - .6) / .4);
-          const sc = 1 + .25 * Math.max(0, .15 - kk) / .15; c.translate(W * .48, H * .36); c.scale(sc, sc);
+          const sc = 1 + .25 * Math.max(0, .15 - kk) / .15; c.translate(W * .5, H * .36); c.scale(sc, sc);
           c.font = "400 " + Math.round(Math.min(64, W / 9)) + "px 'DM Serif Display', Georgia, serif"; c.textAlign = "center"; c.fillStyle = S.result.color; c.fillText(S.result.text, 0, 0); c.restore(); }
         else S.result = null; }
-      if (S.wait && !S.ball){ c.font = "500 12px 'DM Mono', monospace"; c.textAlign = "center"; c.fillStyle = T.muted; c.fillText(`Over done: ${S.runs} runs. Click to bowl another over.`, W * .48, H * .36 + 28); }
+      if (S.wait && !S.ball){ c.font = "500 12px 'DM Mono', monospace"; c.textAlign = "center"; c.fillStyle = T.muted; c.fillText(`Over done: ${S.runs} runs. Click to bowl another over.`, W * .5, H * .36 + 28); }
       c.textAlign = "start";
     }
     const loop = loopWhileVisible(tile, frame);
     if (reduceM) requestAnimationFrame(() => draw(performance.now(), geo()));
   })();
 
-  /* ================= BADMINTON: keep the rally going ================= */
+  /* ================= BADMINTON: a real rally over a net that ripples ================= */
   (function(){
     const tile = play.querySelector(".t-badminton"), cv = tile.querySelector("canvas"), scoreEl = tile.querySelector("#bdScore");
     let c, W, H, T = theme(tile);
     function size(){ ({c, W, H} = fit(cv)); }
     new ResizeObserver(size).observe(cv); size();
     new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
-    const S = {mode:"demo", rally:0, best:+(localStorage.getItem("bdBest") || 0), sh:null, rk:{x:0, y:0, vx:0, tx:null, ty:null, tilt:0, hitT:0}, trail:[], msg:null, userAt:0, serveAt:performance.now() + 400};
-    const floor = () => H - 14;
+    const NET = .5, NET_TOP = .24, NET_BOT = .11, RH = .32, NW = 26;
+    const S = {mode:"demo", rally:0, best:+(localStorage.getItem("bdBest") || 0), shot:null, fall:null, serving:true, serveAt:performance.now() + 900,
+      me:{u:.5, z:.16, tu:.5, tz:.16, vy:0, hitT:0, py:0}, ai:{u:.5, z:.84, hitT:0}, aim:null, msg:null, userAt:0, last:null,
+      w:new Float32Array(NW), wv:new Float32Array(NW)};
     function score(){ scoreEl.textContent = (S.mode === "play" ? `Rally ${S.rally}` : "Take the racket") + ` · Best ${S.best}`; }
     score();
-    function serve(){ S.sh = {x:W * (.3 + Math.random() * .4), y:-10, vx:(Math.random() - .5) * 60, vy:40}; S.trail = []; S.rally = 0; score(); }
-    function setTarget(e){ const r = cv.getBoundingClientRect(); S.rk.tx = e.clientX - r.left; S.rk.ty = Math.max(H * .4, Math.min(floor() - 30, e.clientY - r.top)); S.userAt = performance.now();
-      if (S.mode !== "play"){ S.mode = "play"; S.rally = 0; score(); } loop.kick(); }
+    /* court space: u across (0..1), z into the screen (0 = your baseline, 1 = theirs), h = height */
+    const farY = () => H * .2, nearY = () => H - 16, sc = z => 1 - .48 * z;
+    const proj = (u, z, h) => { const s = sc(z), w = (W - 30) * s, gy = nearY() + (farY() - nearY()) * z; return {x:W / 2 + (u - .5) * w, y:gy - h * H * .4 * s, s, gy}; };
+    function toCourt(x, y){ const s0 = sc(.2), z = Math.max(.03, Math.min(.42, (nearY() - (y + RH * H * .4 * s0)) / (nearY() - farY())));
+      return {u:Math.max(.03, Math.min(.97, (x - W / 2) / ((W - 30) * sc(z)) + .5)), z}; }
+    const at = (s, t) => { const k = 1 - Math.pow(1 - t, 1.6); return {u:s.A.u + (s.B.u - s.A.u) * k, z:s.A.z + (s.B.z - s.A.z) * k, h:s.A.h * (1 - k) + s.apex * 4 * k * (1 - k)}; };
+    const clearance = s => { const k = (NET - s.A.z) / (s.B.z - s.A.z); return s.A.h * (1 - k) + s.apex * 4 * k * (1 - k); };
+    function plan(A, B, Tm, apex){ const s = {A, B, T:Tm, apex, t0:performance.now()}; let n = 0; while (clearance(s) < NET_TOP + .06 && n++ < 30) s.apex += .04; return s; }
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    function serveShot(aim){ const m = S.me, A = {u:m.u, z:m.z, h:RH};
+      let B = {u:rnd(.15, .85), z:rnd(.7, .92), h:0};
+      if (aim){ const dx = aim.x - aim.x0, dy = aim.y - aim.y0; if (Math.hypot(dx, dy) > 8) B = {u:Math.max(.08, Math.min(.92, m.u - dx / (W * .8))), z:.6 + Math.max(0, Math.min(1, dy / (H * .3))) * .35, h:0}; }
+      return plan(A, B, 1.35, .6); }
+    function ripple(u, amt){ const i = Math.round(Math.max(0, Math.min(1, u)) * (NW - 1)); for (let j = -2; j <= 2; j++){ const q = i + j; if (q >= 0 && q < NW) S.wv[q] += amt * (1 - Math.abs(j) * .3); } }
+    function startPoint(){ S.serving = true; S.shot = null; S.fall = null; S.rally = 0; score(); }
+    function serve(aim){ S.shot = serveShot(aim); S.serving = false; S.me.hitT = performance.now(); S.last = null; }
+    function setTarget(e){ const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (S.aim){ S.aim.x = x; S.aim.y = y; return; }
+      const p = toCourt(x, y); S.me.tu = p.u; S.me.tz = p.z; S.userAt = performance.now();
+      if (S.mode !== "play"){ S.mode = "play"; startPoint(); S.serveAt = 0; } loop.kick(); }
     cv.addEventListener("pointermove", setTarget);
-    cv.addEventListener("pointerdown", setTarget);
-    cv.addEventListener("pointerleave", () => { S.userAt = performance.now() - 1800; });
+    cv.addEventListener("pointerdown", e => { setTarget(e); if (S.mode === "play" && S.serving){ const r = cv.getBoundingClientRect(); S.aim = {x0:e.clientX - r.left, y0:e.clientY - r.top, x:e.clientX - r.left, y:e.clientY - r.top}; try { cv.setPointerCapture(e.pointerId); } catch(_){} } });
+    cv.addEventListener("pointerup", () => { if (S.aim){ const a = S.aim; S.aim = null; if (S.serving) serve(a); S.userAt = performance.now(); } });
+    cv.addEventListener("pointercancel", () => { S.aim = null; });
+    cv.addEventListener("pointerleave", () => { if (!S.aim) S.userAt = performance.now() - 2000; });
+
     function frame(now, dt){
-      const rk = S.rk, fl = floor();
-      if (!rk.x){ rk.x = W / 2; rk.y = H * .78; }
-      if (!S.sh && now >= S.serveAt && !(reduceM && S.mode === "demo")) serve();
-      if (S.mode === "play" && now - S.userAt > 2500){ S.mode = "demo"; score(); }
-      /* racket follows you, or the autopilot when nobody is playing */
-      let tx = rk.tx, ty = rk.ty;
-      if (S.mode === "demo" && S.sh){ tx = S.sh.x + (S.sh.vx > 0 ? -6 : 6); ty = Math.max(H * .55, Math.min(fl - 40, S.sh.y + 70)); }
-      if (tx != null){ const nx = rk.x + (tx - rk.x) * Math.min(1, dt * (S.mode === "play" ? 22 : 7)); rk.vx = (nx - rk.x) / Math.max(dt, .001); rk.x = nx; rk.y += (ty - rk.y) * Math.min(1, dt * 14); }
-      rk.tilt += ((Math.max(-.5, Math.min(.5, rk.vx / 900))) - rk.tilt) * Math.min(1, dt * 10);
-      /* shuttle: gravity + strong air drag, so it floats down like a real one */
-      const s = S.sh;
+      const me = S.me, ai = S.ai;
+      if (S.mode === "play" && !S.aim && now - S.userAt > 4500){ S.mode = "demo"; S.serveAt = now + 600; score(); }
+      /* where's the shuttle going? both players chase its landing spot */
+      const s = S.shot, t = s ? Math.min(1, (now - s.t0) / 1000 / s.T) : 0, p = s ? at(s, t) : null;
+      if (S.mode === "demo" || S.serving){ if (S.mode === "demo"){ me.tu = s && s.B.z < NET ? s.B.u : .5; me.tz = s && s.B.z < NET ? Math.max(.05, s.B.z - .02) : .16; } }
+      const mk = Math.min(1, dt * (S.mode === "play" ? 20 : 4.5)), oy = proj(me.u, me.z, RH).y;
+      me.u += (me.tu - me.u) * mk; me.z += (me.tz - me.z) * mk;
+      const ny = proj(me.u, me.z, RH).y; me.vy = me.vy * .7 + ((ny - oy) / Math.max(dt, .001) / H) * .3;
+      const goal = s && s.B.z > NET ? {u:s.B.u, z:Math.min(.95, s.B.z + .02)} : {u:.5, z:.82};
+      const sp = (1.15 - Math.min(.5, S.rally * .03)) * dt, dx = goal.u - ai.u, dz = goal.z - ai.z, dd = Math.hypot(dx, dz);
+      if (dd > .001){ const m = Math.min(dd, sp); ai.u += dx / dd * m; ai.z += dz / dd * m; }
+      /* serve */
+      if (S.serving && S.mode === "demo" && now >= S.serveAt && !reduceM) serve(null);
+      /* flight */
       if (s){
-        const g = H * 1.9, k = .0016 * (300 / H), sp = Math.hypot(s.vx, s.vy);
-        s.vx -= k * sp * s.vx * dt * 30; s.vy += g * dt - k * sp * s.vy * dt * 30;
-        s.x += s.vx * dt; s.y += s.vy * dt;
-        if (s.x < 8){ s.x = 8; s.vx = Math.abs(s.vx) * .6; } if (s.x > W - 8){ s.x = W - 8; s.vx = -Math.abs(s.vx) * .6; }
-        S.trail.push({x:s.x, y:s.y}); if (S.trail.length > 14) S.trail.shift();
-        const dx = s.x - rk.x, dy = s.y - (rk.y - 14);
-        if (s.vy > 0 && Math.abs(dx) < 30 && Math.abs(dy) < 24){
-          s.vy = -(H * 1.55 + Math.random() * H * .25); s.vx = dx * 7 + rk.vx * .25 + (Math.random() - .5) * 40; rk.hitT = now;
-          if (S.mode === "play"){ S.rally++; if (S.rally > S.best){ S.best = S.rally; localStorage.setItem("bdBest", S.best); } score();
-            if (S.rally % 10 === 0){ S.msg = {t:S.rally + " in a row!", t0:now}; const r = cv.getBoundingClientRect(); burst(r.left + s.x, r.top + s.y, 18); } }
+        if (S.last && (S.last.z - NET) * (p.z - NET) <= 0 && S.last.z !== p.z){
+          if (p.h < NET_TOP){ /* clipped the tape: the net bulges and the shuttle drops on the hitter's side */
+            ripple(p.u, 260); S.fall = {u:p.u, z:S.last.z < NET ? NET - .03 : NET + .03, h:p.h, vh:0, loser:S.last.z < NET ? "me" : "ai", t0:now}; S.shot = null;
+            S.msg = {t:S.fall.loser === "me" ? "Into the net" : "Net! Your point", t0:now}; }
+          else if (p.h < NET_TOP + .14) ripple(p.u, 70 * (1 - (p.h - NET_TOP) / .14));
         }
-        if (s.y > fl){ S.msg = S.mode === "play" && S.rally ? {t:`Rally ${S.rally}`, t0:now} : null; S.sh = null; S.serveAt = now + 1100; }
+        if (S.shot){
+          const desc = t > .4;
+          if (p.z < NET && desc && p.h < .62 && p.h > .03 && Math.hypot(p.u - me.u, (p.z - me.z) * 1.7) < .14){
+            const smash = S.mode === "play" ? me.vy < -1.4 && p.h > .22 : Math.random() < .15;
+            S.shot = smash ? plan({u:p.u, z:p.z, h:p.h + .18}, {u:rnd(.12, .88), z:rnd(.6, .8), h:0}, .58, .02)
+                           : plan({u:p.u, z:p.z, h:p.h}, {u:rnd(.12, .88), z:rnd(.66, .94), h:0}, rnd(1.15, 1.45), rnd(.5, .8));
+            S.shot.smash = smash; me.hitT = now;
+            if (S.mode === "play"){ S.rally++; if (S.rally > S.best){ S.best = S.rally; localStorage.setItem("bdBest", S.best); } score();
+              if (S.rally % 10 === 0){ S.msg = {t:S.rally + " in a row!", t0:now}; const q = proj(p.u, p.z, p.h), r = cv.getBoundingClientRect(); burst(r.left + q.x, r.top + q.y, 18); } }
+            else if (smash) S.msg = {t:"Smash!", t0:now};
+          }
+          else if (p.z > NET && desc && p.h < .58 && p.h > .03 && Math.hypot(p.u - ai.u, (p.z - ai.z) * 1.7) < .15){
+            const smash = p.h > .3 && Math.random() < .22;
+            S.shot = smash ? plan({u:p.u, z:p.z, h:p.h + .16}, {u:rnd(.12, .88), z:rnd(.12, .32), h:0}, .62, .02)
+                           : plan({u:p.u, z:p.z, h:p.h}, {u:rnd(.1, .9), z:rnd(.06, .38), h:0}, rnd(1.2, 1.5), rnd(.5, .8));
+            S.shot.smash = smash; ai.hitT = now;
+          }
+          else if (t >= 1){ const mine = s.B.z < NET; S.msg = mine ? (S.mode === "play" ? {t:S.rally ? `Rally ${S.rally}` : "Missed it", t0:now} : null) : {t:"Winner!", t0:now};
+            if (!mine && S.mode === "play"){ const q = proj(s.B.u, s.B.z, 0), r = cv.getBoundingClientRect(); burst(r.left + q.x, r.top + q.y, 22); }
+            S.land = {u:s.B.u, z:s.B.z, t0:now}; S.shot = null; startPoint(); S.serveAt = now + 1200; }
+          S.last = S.shot === s ? p : (S.shot ? at(S.shot, 0) : null);
+        }
       }
-      draw(now);
+      if (S.fall){ const f = S.fall; f.vh -= 2.4 * dt; f.h = Math.max(0, f.h + f.vh * dt); if (f.h === 0 && now - f.t0 > 700){ S.fall = null; startPoint(); S.serveAt = now + 900; } }
+      /* the net is a row of springs: a tug on one ripples out to its neighbours */
+      for (let i = 0; i < NW; i++){ const l = S.w[i - 1] ?? 0, r = S.w[i + 1] ?? 0; S.wv[i] += (90 * (l + r - 2 * S.w[i]) - 26 * S.w[i] - 4.5 * S.wv[i]) * dt; }
+      for (let i = 0; i < NW; i++){ S.w[i] += S.wv[i] * dt; S.w[i] = Math.max(-14, Math.min(14, S.w[i])); }
+      draw(now, t);
     }
-    function draw(now){
-      c.clearRect(0, 0, W, H); const fl = floor(), ny = H * .3;
-      c.strokeStyle = T.line; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, fl); c.lineTo(W, fl); c.stroke();
-      /* the net in the background */
-      c.globalAlpha = .55; c.lineWidth = 1;
-      for (let x = 0; x < W; x += 9){ c.beginPath(); c.moveTo(x, ny - 26); c.lineTo(x, ny); c.stroke(); }
-      for (let y = ny - 26; y <= ny; y += 9){ c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
-      c.globalAlpha = 1; c.fillStyle = T.ink; c.fillRect(0, ny - 28, W, 2.5);
-      S.trail.forEach((p, i) => { c.fillStyle = `rgba(240,177,60,${(i / S.trail.length) * .35})`; c.beginPath(); c.arc(p.x, p.y, 1 + i / 5, 0, 7); c.fill(); });
-      /* shuttle: the cork leads, the feathers trail behind */
-      const s = S.sh;
-      if (s){ const a = Math.atan2(s.vy, s.vx); c.save(); c.translate(s.x, s.y); c.rotate(a + Math.PI);
-        c.fillStyle = T.dark ? "rgba(250,238,221,.92)" : "#ffffff"; c.strokeStyle = T.dark ? "rgba(250,238,221,.5)" : "rgba(36,38,79,.35)"; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(3, -4); c.lineTo(20, -9); c.lineTo(20, 9); c.lineTo(3, 4); c.closePath(); c.fill(); c.stroke();
-        c.beginPath(); c.moveTo(8, -5.5); c.lineTo(8, 5.5); c.moveTo(14, -7.3); c.lineTo(14, 7.3); c.stroke();
-        c.fillStyle = T.accent; c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fill(); c.restore();
-        const sh = Math.max(.2, 1 - (fl - s.y) / H); c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.ellipse(s.x, fl + 2, 9 * sh, 2, 0, 0, 7); c.fill(); }
-      /* racket */
-      const rk = S.rk, sw = now - rk.hitT < 160 ? -.5 * Math.sin((now - rk.hitT) / 160 * Math.PI) : 0;
-      c.save(); c.translate(rk.x, rk.y); c.rotate(rk.tilt + sw);
+    function figure(x, y, s, hitT, now, ink){
+      c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = ink; c.fillStyle = ink; c.lineWidth = 3; c.lineCap = "round";
+      c.beginPath(); c.moveTo(0, -26); c.lineTo(-6, 0); c.moveTo(0, -26); c.lineTo(6, 0); c.moveTo(0, -26); c.lineTo(0, -50); c.stroke();
+      c.beginPath(); c.arc(0, -57, 6, 0, 7); c.fill();
+      const sw = now - hitT < 200 ? Math.sin((now - hitT) / 200 * Math.PI) : 0, a = -2.2 + sw * 1.4;
+      c.beginPath(); c.moveTo(0, -46); c.lineTo(Math.cos(a) * 16, -46 + Math.sin(a) * 16); c.stroke();
+      c.lineWidth = 2; c.beginPath(); c.ellipse(Math.cos(a) * 26, -46 + Math.sin(a) * 26, 6, 8, a + Math.PI / 2, 0, 7); c.stroke();
+      c.restore();
+    }
+    function shuttle(p, vx, vy){
+      const q = proj(p.u, p.z, p.h), s = q.s * 1.1, a = Math.atan2(vy, vx);
+      const sh = Math.max(.25, 1 - p.h); c.fillStyle = "rgba(0,0,0,.13)"; c.beginPath(); c.ellipse(q.x, q.gy, 8 * q.s * sh, 2.2 * q.s, 0, 0, 7); c.fill();
+      c.save(); c.translate(q.x, q.y); c.rotate(a + Math.PI); c.scale(s, s);
+      c.fillStyle = T.dark ? "rgba(250,238,221,.92)" : "#ffffff"; c.strokeStyle = T.dark ? "rgba(250,238,221,.5)" : "rgba(36,38,79,.35)"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(3, -4); c.lineTo(20, -9); c.lineTo(20, 9); c.lineTo(3, 4); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(8, -5.5); c.lineTo(8, 5.5); c.moveTo(14, -7.3); c.lineTo(14, 7.3); c.stroke();
+      c.fillStyle = T.accent; c.beginPath(); c.arc(0, 0, 4.5, 0, 7); c.fill(); c.restore();
+    }
+    let prevQ = null;
+    function draw(now, t){
+      c.clearRect(0, 0, W, H);
+      /* court */
+      const cn = [proj(0, 0, 0), proj(1, 0, 0), proj(1, 1, 0), proj(0, 1, 0)];
+      c.fillStyle = T.dark ? "rgba(52,199,118,.06)" : "rgba(52,140,90,.07)"; c.beginPath(); cn.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fill();
+      c.strokeStyle = T.dark ? "rgba(250,238,221,.32)" : "rgba(36,38,79,.25)"; c.lineWidth = 1.5; c.stroke();
+      const line = (u1, z1, u2, z2) => { const a = proj(u1, z1, 0), b = proj(u2, z2, 0); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); };
+      c.lineWidth = 1; line(.5, 0, .5, .35); line(.5, .65, .5, 1); line(0, .35, 1, .35); line(0, .65, 1, .65); line(.07, 0, .07, 1); line(.93, 0, .93, 1);
+      /* landing ring of the last point */
+      if (S.land && now - S.land.t0 < 900){ const q = proj(S.land.u, S.land.z, 0), k = (now - S.land.t0) / 900; c.strokeStyle = T.accent; c.globalAlpha = 1 - k; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(q.x, q.y, (6 + k * 26) * q.s, (2 + k * 8) * q.s, 0, 0, 7); c.stroke(); c.globalAlpha = 1; }
+      const s = S.shot, p = s ? at(s, t) : S.fall ? S.fall : null;
+      const ink2 = T.dark ? "rgba(250,238,221,.75)" : "rgba(36,38,79,.7)";
+      /* their side: opponent, and the shuttle if it's over there */
+      const ap = proj(S.ai.u, S.ai.z, 0); figure(ap.x, ap.y, ap.s * 1.1, S.ai.hitT, now, ink2);
+      /* where it's headed: dotted arc + a ring on the floor */
+      const path = (sh, from) => { const pts = []; for (let k = from; k <= 1.001; k += .045){ const q = at(sh, Math.min(1, k)); const r = proj(q.u, q.z, q.h); pts.push([r.x, r.y]); } return pts; };
+      if (s && !s.smash){ c.globalAlpha = .55; dots(c, path(s, t), T.accent); c.globalAlpha = 1;
+        const lq = proj(s.B.u, s.B.z, 0), pulse = .5 + .5 * Math.sin(now / 140); c.strokeStyle = T.accent; c.lineWidth = 1.5; c.globalAlpha = .35 + pulse * .3;
+        c.beginPath(); c.ellipse(lq.x, lq.y, 10 * lq.s, 3.4 * lq.s, 0, 0, 7); c.stroke(); c.globalAlpha = 1; }
+      if (S.aim && S.serving){ const pv = serveShot(S.aim); dots(c, path(pv, 0), T.accent); const lq = proj(pv.B.u, pv.B.z, 0);
+        c.strokeStyle = T.accent; c.lineWidth = 2; c.beginPath(); c.ellipse(lq.x, lq.y, 12 * lq.s, 4 * lq.s, 0, 0, 7); c.stroke();
+        c.save(); c.setLineDash([3, 4]); c.strokeStyle = T.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(S.aim.x0, S.aim.y0); c.lineTo(S.aim.x, S.aim.y); c.stroke(); c.restore();
+        c.fillStyle = T.muted; c.beginPath(); c.arc(S.aim.x, S.aim.y, 3, 0, 7); c.fill(); }
+      let q = null, vx = 1, vy = 0;
+      if (p){ q = proj(p.u, p.z, p.h); if (prevQ){ vx = q.x - prevQ.x; vy = q.y - prevQ.y; if (Math.hypot(vx, vy) < .2){ vx = 0; vy = 1; } } prevQ = q; } else prevQ = null;
+      if (p && p.z >= NET) shuttle(p, vx, vy);
+      /* the net: posts, mesh and tape, each column displaced by its spring */
+      const L = proj(-.03, NET, 0), R = proj(1.03, NET, 0), topY = u => proj(u, NET, NET_TOP).y, botY = u => proj(u, NET, NET_BOT).y;
+      c.strokeStyle = T.ink; c.lineWidth = 3; c.lineCap = "round";
+      c.beginPath(); c.moveTo(L.x, L.y); c.lineTo(L.x, proj(-.03, NET, NET_TOP + .02).y); c.moveTo(R.x, R.y); c.lineTo(R.x, proj(1.03, NET, NET_TOP + .02).y); c.stroke();
+      const col = i => { const u = i / (NW - 1), x = proj(u, NET, 0).x, d = S.w[i]; return [x, topY(u) + d, botY(u) + d * .55]; };
+      c.strokeStyle = T.dark ? "rgba(250,238,221,.35)" : "rgba(36,38,79,.3)"; c.lineWidth = 1; c.beginPath();
+      for (let i = 0; i < NW; i++){ const [x, a, b] = col(i); c.moveTo(x, a); c.lineTo(x, b); }
+      for (let r = 1; r <= 3; r++){ const f = r / 4; for (let i = 0; i < NW; i++){ const [x, a, b] = col(i), y = a + (b - a) * f; i ? c.lineTo(x, y) : c.moveTo(x, y); } }
+      c.stroke();
+      c.strokeStyle = T.dark ? "#FAEEDD" : "#ffffff"; c.lineWidth = 3; c.beginPath(); for (let i = 0; i < NW; i++){ const [x, a] = col(i); i ? c.lineTo(x, a) : c.moveTo(x, a); } c.stroke();
+      c.strokeStyle = T.dark ? "rgba(250,238,221,.4)" : "rgba(36,38,79,.35)"; c.lineWidth = 1; c.stroke();
+      if (p && p.z < NET) shuttle(p, vx, vy);
+      /* your racket, with a swish fan when it connects */
+      const me = S.me, rp = proj(me.u, me.z, .2);
+      if (S.serving && !p){ shuttle({u:me.u + .03, z:me.z, h:.32}, 0, 1); }
+      const since = now - me.hitT, sw = since < 180 ? Math.sin(since / 180 * Math.PI) : 0, tilt = Math.max(-.5, Math.min(.5, (me.tu - me.u) * 6));
+      c.save(); c.translate(rp.x, rp.y); const k = rp.s * 1.02; c.scale(k, k);
+      if (since < 260 && !reduceM){ c.fillStyle = `rgba(240,177,60,${.3 * (1 - since / 260)})`; c.beginPath(); c.moveTo(0, 30); c.arc(0, 30, 52, -Math.PI * .85, -Math.PI * .15); c.closePath(); c.fill(); }
+      c.rotate(tilt - sw * .6);
       c.strokeStyle = T.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 4); c.lineTo(0, 34); c.stroke();
       c.fillStyle = T.accent; c.fillRect(-3, 24, 6, 14);
       c.beginPath(); c.ellipse(0, -14, 19, 22, 0, 0, 7); c.lineWidth = 3; c.stroke();
@@ -2756,40 +2887,98 @@ body.dark .toran .mg{filter:brightness(.92)}
       for (let x = -18; x <= 18; x += 5){ c.beginPath(); c.moveTo(x, -38); c.lineTo(x, 10); c.stroke(); }
       for (let y = -36; y <= 8; y += 5){ c.beginPath(); c.moveTo(-20, y); c.lineTo(20, y); c.stroke(); } c.restore();
       c.restore();
-      if (S.msg){ const k = (now - S.msg.t0) / 1200; if (k < 1){ c.save(); c.globalAlpha = 1 - Math.max(0, (k - .5) / .5); c.textAlign = "center";
-        c.font = "400 " + Math.round(Math.min(40, W / 8)) + "px 'DM Serif Display', Georgia, serif"; c.fillStyle = T.accent; c.fillText(S.msg.t, W / 2, H * .55); c.restore(); } else S.msg = null; }
+      if (S.mode === "play" && S.serving && !S.aim && !S.fall){ c.font = "500 11px 'DM Mono', monospace"; c.textAlign = "center"; c.fillStyle = T.muted;
+        c.fillText("Press, pull back, let go to serve", W / 2, H * .62); c.textAlign = "start"; }
+      if (S.msg){ const kk = (now - S.msg.t0) / 1200; if (kk < 1){ c.save(); c.globalAlpha = 1 - Math.max(0, (kk - .5) / .5); c.textAlign = "center";
+        c.font = "400 " + Math.round(Math.min(38, W / 8)) + "px 'DM Serif Display', Georgia, serif"; c.fillStyle = T.accent; c.fillText(S.msg.t, W / 2, H * .55); c.restore(); } else S.msg = null; }
     }
     const loop = loopWhileVisible(tile, frame);
-    if (reduceM) requestAnimationFrame(() => { S.rk.x = W / 2; S.rk.y = H * .78; draw(performance.now()); });
+    if (reduceM) requestAnimationFrame(() => draw(performance.now(), 0));
   })();
 
-  /* ================= PROBLEM SOLVING: sorting visualiser + LeetCode ================= */
+  /* ================= PROBLEM SOLVING: draw walls, watch the search find a way ================= */
   (function(){
-    const tile = play.querySelector(".t-code"), box = tile.querySelector("#sortBars"), stat = tile.querySelector("#sortStat"), btn = tile.querySelector("#sortBtn");
-    const N = 18; let arr = [], running = false, algo = 0;
-    const ALGOS = ["Bubble sort", "Insertion sort", "Selection sort", "Quick sort"];
-    box.innerHTML = Array.from({length:N}, () => "<i></i>").join(""); const bars = [...box.children];
-    function shuffle(){ arr = Array.from({length:N}, (_, i) => 12 + Math.round((i + 1) * 88 / N)); for (let i = N - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } paint(); }
-    function paint(cmp, swp){ bars.forEach((b, i) => { b.style.height = arr[i] + "%"; b.className = cmp && cmp.includes(i) ? "cmp" : swp && swp.includes(i) ? "swp" : ""; }); }
-    function* bubble(a){ for (let i = 0; i < a.length; i++) for (let j = 0; j < a.length - i - 1; j++){ yield ["c", j, j + 1]; if (a[j] > a[j + 1]){ [a[j], a[j + 1]] = [a[j + 1], a[j]]; yield ["s", j, j + 1]; } } }
-    function* insertion(a){ for (let i = 1; i < a.length; i++){ let j = i; while (j > 0){ yield ["c", j - 1, j]; if (a[j - 1] > a[j]){ [a[j - 1], a[j]] = [a[j], a[j - 1]]; yield ["s", j - 1, j]; j--; } else break; } } }
-    function* selection(a){ for (let i = 0; i < a.length; i++){ let m = i; for (let j = i + 1; j < a.length; j++){ yield ["c", m, j]; if (a[j] < a[m]) m = j; } if (m !== i){ [a[i], a[m]] = [a[m], a[i]]; yield ["s", i, m]; } } }
-    function* quick(a, lo = 0, hi = a.length - 1){ if (lo >= hi) return; const p = a[hi]; let i = lo;
-      for (let j = lo; j < hi; j++){ yield ["c", j, hi]; if (a[j] < p){ [a[i], a[j]] = [a[j], a[i]]; yield ["s", i, j]; i++; } }
-      [a[i], a[hi]] = [a[hi], a[i]]; yield ["s", i, hi]; yield* quick(a, lo, i - 1); yield* quick(a, i + 1, hi); }
-    const GENS = [bubble, insertion, selection, quick];
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    async function run(){
-      if (running) return; running = true; shuffle(); const name = ALGOS[algo], gen = GENS[algo](arr); algo = (algo + 1) % 4;
-      let cmps = 0, swaps = 0; const delay = reduceM ? 0 : name === "Quick sort" ? 55 : 28;
-      for (const [t, i, j] of gen){ t === "c" ? cmps++ : swaps++;
-        if (delay){ paint(t === "c" ? [i, j] : null, t === "s" ? [i, j] : null); stat.textContent = `${name} · ${swaps} swaps`; await wait(delay); } }
-      paint(); stat.textContent = `${name} · ${swaps} swaps`;
-      for (let i = 0; i < N; i++){ bars[i].className = "ok"; if (delay) await wait(18); }
-      setTimeout(() => bars.forEach(b => b.className = ""), 900); running = false; }
-    shuffle();
-    btn.addEventListener("click", run);
-    let auto = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !auto && !reduceM){ auto = true; setTimeout(run, 600); } }, {threshold:.5}).observe(tile);
+    const tile = play.querySelector(".t-code"), cv = tile.querySelector("#mzCanvas"), stat = tile.querySelector("#sortStat"), btn = tile.querySelector("#sortBtn");
+    let c, W, H, T = theme(tile), cols = 0, rows = 0, cs = 18, ox = 0, oy = 0, wall = null, start = 0, goal = 0, run = null, algo = 1, painting = null, loop = null;
+    const ALGOS = ["BFS", "A*", "DFS", "Greedy"];
+    const idx = (x, y) => y * cols + x, X = i => i % cols, Y = i => Math.floor(i / cols);
+    function nbrs(i){ const x = X(i), y = Y(i), out = [];
+      if (x < cols - 1) out.push(i + 1); if (y < rows - 1) out.push(i + cols); if (y > 0) out.push(i - cols); if (x > 0) out.push(i - 1);
+      return out.filter(j => !wall[j]); }
+    function search(kind){
+      const n = cols * rows, par = new Int32Array(n).fill(-1), seen = new Uint8Array(n), g = new Float32Array(n), order = [];
+      const hman = i => Math.abs(X(i) - X(goal)) + Math.abs(Y(i) - Y(goal));
+      let open = [start]; seen[start] = 1;
+      while (open.length){
+        let k = 0;
+        if (kind === 0) k = 0; else if (kind === 2) k = open.length - 1;
+        else { let best = Infinity; open.forEach((v, j) => { const f = (kind === 1 ? g[v] : 0) + hman(v) * (kind === 1 ? 1 : 1.0001); if (f < best){ best = f; k = j; } }); }
+        const cur = open.splice(k, 1)[0]; order.push(cur);
+        if (cur === goal) break;
+        for (const j of nbrs(cur)) if (!seen[j]){ seen[j] = 1; par[j] = cur; g[j] = g[cur] + 1; open.push(j); }
+      }
+      const path = []; if (order[order.length - 1] === goal){ for (let v = goal; v !== -1; v = par[v]) path.unshift(v); }
+      return {order, path};
+    }
+    function newMaze(){
+      if (!cols) return;
+      wall = new Uint8Array(cols * rows); const my = Math.floor(rows / 2); start = idx(1, my); goal = idx(cols - 2, my);
+      for (let tries = 0, dens = .32; tries < 40; tries++, dens -= .004){
+        for (let i = 0; i < wall.length; i++) wall[i] = Math.random() < dens ? 1 : 0;
+        wall[start] = wall[goal] = 0; if (search(0).path.length) break; }
+    }
+    function solve(animated){
+      if (!wall) return;
+      const r = search(algo); run = {...r, name:ALGOS[algo], vis:animated && !reduceM ? 0 : r.order.length, pathK:animated && !reduceM ? 0 : r.path.length,
+        speed:Math.max(1, r.order.length / (animated ? 75 : 12))};
+      stat.textContent = `${run.name} · searching…`; if (loop) loop.kick();
+    }
+    function size(){ ({c, W, H} = fit(cv)); const nc = Math.max(9, Math.floor(W / 19)), nr = Math.max(7, Math.floor(H / 19));
+      if (nc !== cols || nr !== rows){ cols = nc; rows = nr; newMaze(); solve(false); }
+      cs = Math.min(W / cols, H / rows); ox = (W - cs * cols) / 2; oy = (H - cs * rows) / 2; }
+    new ResizeObserver(size).observe(cv); size();
+    new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
+    btn.addEventListener("click", () => { algo = (algo + 1) % ALGOS.length; newMaze(); solve(true); });
+    /* drag across the grid to build (or knock down) walls; the search re-runs as you draw */
+    const cellAt = e => { const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left - ox) / cs), y = Math.floor((e.clientY - r.top - oy) / cs);
+      return x >= 0 && y >= 0 && x < cols && y < rows ? idx(x, y) : -1; };
+    function paintAt(e){ const i = cellAt(e); if (i < 0 || i === start || i === goal) return; if (painting === null) painting = wall[i] ? 0 : 1;
+      if (wall[i] !== painting){ wall[i] = painting; solve(false); } }
+    cv.addEventListener("pointerdown", e => { painting = null; paintAt(e); try { cv.setPointerCapture(e.pointerId); } catch(_){} });
+    cv.addEventListener("pointermove", e => { if (painting !== null) paintAt(e); });
+    ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => { painting = null; }));
+    function frame(now){
+      if (run){
+        if (run.vis < run.order.length){ run.vis = Math.min(run.order.length, run.vis + run.speed); }
+        else if (run.pathK < run.path.length){ run.pathK = Math.min(run.path.length, run.pathK + .7); }
+        if (run.vis >= run.order.length && !run.said){ run.said = true;
+          stat.textContent = run.path.length ? `${run.name} · ${run.order.length} explored · path ${run.path.length - 1}` : `${run.name} · walled in, no path`; }
+      }
+      draw(now);
+    }
+    function draw(now){
+      c.clearRect(0, 0, W, H); if (!wall) return;
+      const cell = (i, pad) => [ox + X(i) * cs + pad, oy + Y(i) * cs + pad, cs - pad * 2];
+      c.fillStyle = T.line; for (let i = 0; i < wall.length; i++){ const [x, y, s] = cell(i, 0); c.fillRect(x + s / 2 - .75, y + s / 2 - .75, 1.5, 1.5); }
+      if (run){ const n = Math.floor(run.vis), tot = Math.max(1, run.order.length);
+        for (let k = 0; k < n; k++){ const i = run.order[k], f = k / tot, fresh = n - k < 10 && n < run.order.length; const [x, y, s] = cell(i, 1.5);
+          c.fillStyle = fresh ? T.accent : `rgba(${Math.round(219 + 21 * f)},${Math.round(107 + 70 * f)},${Math.round(31 + 29 * f)},${.16 + .2 * (1 - f)})`;
+          rrect(c, x, y, s, s, 3); } }
+      c.fillStyle = T.ink; for (let i = 0; i < wall.length; i++) if (wall[i]){ const [x, y, s] = cell(i, 1); rrect(c, x, y, s, s, 3.5); }
+      const ctr = i => [ox + (X(i) + .5) * cs, oy + (Y(i) + .5) * cs];
+      if (run && run.pathK > 0){ const k = Math.floor(run.pathK), fr = run.pathK - k, P = run.path;
+        c.lineCap = c.lineJoin = "round"; c.strokeStyle = T.accent; c.lineWidth = Math.max(3, cs * .28); c.beginPath();
+        for (let j = 0; j <= Math.min(k, P.length - 1); j++){ const [x, y] = ctr(P[j]); j ? c.lineTo(x, y) : c.moveTo(x, y); }
+        if (k < P.length - 1){ const [a, b] = ctr(P[k]), [d, e] = ctr(P[k + 1]); c.lineTo(a + (d - a) * fr, b + (e - b) * fr); }
+        c.stroke();
+        c.save(); c.setLineDash([2, 7]); c.lineDashOffset = -now / 40; c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2; c.stroke(); c.restore(); }
+      const [sx, sy] = ctr(start), [gx, gy] = ctr(goal);
+      c.fillStyle = T.accent; c.beginPath(); c.arc(sx, sy, cs * .36, 0, 7); c.fill();
+      c.strokeStyle = "#34c776"; c.lineWidth = 2.5; c.beginPath(); c.arc(gx, gy, cs * .34, 0, 7); c.stroke();
+      const pulse = 1 + .25 * Math.sin(now / 260); c.fillStyle = "#34c776"; c.beginPath(); c.arc(gx, gy, cs * .14 * pulse, 0, 7); c.fill();
+    }
+    loop = loopWhileVisible(tile, frame);
+    let auto = false; new IntersectionObserver(es => { if (es[0].isIntersecting && !auto){ auto = true; setTimeout(() => solve(true), 500); } }, {threshold:.5}).observe(tile);
     /* LeetCode stats, read from my auto-synced leetcode-activity repo */
     const lc = tile.querySelector("#lcStat"), REPO = "ommahir7447/leetcode-activity";
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2803,37 +2992,84 @@ body.dark .toran .mg{filter:brightness(.92)}
     }).catch(() => {});
   })();
 
-  /* ================= MUSIC: raag Bhupali keys ================= */
+  /* ================= MUSIC: eight strings in raag Bhupali, swept like a swarmandal ================= */
   (function(){
-    const tile = play.querySelector(".t-music"), keys = tile.querySelector("#keys"), sndBtn = tile.querySelector("#sndBtn"), vinyl = tile.querySelector("#vinyl"), eq = [...tile.querySelectorAll("#eq i")];
+    const tile = play.querySelector(".t-music"), cv = tile.querySelector("#strCanvas"), sndBtn = tile.querySelector("#sndBtn");
+    let c, W, H, T = theme(tile);
+    function size(){ ({c, W, H} = fit(cv)); }
+    new ResizeObserver(size).observe(cv); size();
+    new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
     const NOTES = [["Sa",261.63],["Re",293.66],["Ga",329.63],["Pa",392.00],["Dha",440.00],["Sa'",523.25],["Re'",587.33],["Ga'",659.25]];
-    keys.innerHTML = NOTES.map(([n], i) => `<button type="button" data-i="${i}" aria-label="Play ${n}">${n}</button>`).join("");
-    let ctx = null, on = false; const cache = {};
-    function pluck(f){ /* Karplus-Strong: noise through a tuned, slowly damped delay line sounds like a plucked string */
-      if (cache[f]) return cache[f]; const sr = ctx.sampleRate, len = Math.floor(sr * 1.6), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    const st = NOTES.map(() => ({a:0, t0:-1e9, at:.5})), fx = [];
+    let ctx = null, on = false, idleAt = performance.now(), ghost = null; const cache = {};
+    function pluckBuf(f){ /* Karplus-Strong: noise through a tuned, slowly damped delay line sounds like a plucked string */
+      if (cache[f]) return cache[f]; const sr = ctx.sampleRate, len = Math.floor(sr * 1.8), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
       const p = Math.round(sr / f), ring = new Float32Array(p); for (let i = 0; i < p; i++) ring[i] = Math.random() * 2 - 1;
       for (let i = 0, k = 0; i < len; i++){ const nx = (k + 1) % p, v = ring[k]; d[i] = v; ring[k] = .996 * .5 * (v + ring[nx]); k = nx; }
       return cache[f] = buf; }
     function sound(v){ on = v; sndBtn.setAttribute("aria-pressed", v); sndBtn.textContent = v ? "♪ Sound on" : "♪ Sound off";
       if (v && !ctx){ try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (ctx && v) ctx.resume(); }
     sndBtn.addEventListener("click", () => sound(!on));
-    let spinT;
-    function playNote(i){
-      const k = keys.children[i]; k.classList.add("on"); setTimeout(() => k.classList.remove("on"), 180);
-      if (on && ctx){ const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = pluck(NOTES[i][1]); g.gain.value = .32; s.connect(g).connect(ctx.destination); s.start(); }
-      if (reduceM) return;
-      const n = document.createElement("span"); n.className = "note"; n.textContent = ["♪","♫","♩"][i % 3];
-      const kr = k.getBoundingClientRect(), tr = tile.getBoundingClientRect(); n.style.left = (kr.left - tr.left + kr.width / 2) + "px"; n.style.top = (kr.top - tr.top - 6) + "px";
-      n.style.setProperty("--dx", ((Math.random() - .5) * 40) + "px"); tile.appendChild(n); setTimeout(() => n.remove(), 1250);
-      eq.forEach(b => { b.style.height = (20 + Math.random() * 80) + "%"; }); clearTimeout(spinT); vinyl.style.setProperty("--spd", "1.6s");
-      spinT = setTimeout(() => { eq.forEach(b => b.style.height = "12%"); vinyl.style.setProperty("--spd", "6s"); }, 650);
+    const geom = () => { const top = 12, bot = H - 26, pad = Math.min(36, W * .07); return {top, bot, xs:NOTES.map((_, i) => pad + (W - 2 * pad) * (i + .5) / NOTES.length)}; };
+    function strike(i, power, y, silent){
+      const s = st[i], g = geom(), yy = y == null ? (g.top + g.bot) / 2 : Math.max(g.top + 10, Math.min(g.bot - 10, y)), now = performance.now();
+      if (now - s.t0 < 70) return;
+      s.a = Math.min(15, 4 + power * 11); s.t0 = now; s.at = (yy - g.top) / (g.bot - g.top);
+      if (!reduceM){ fx.push({x:g.xs[i], y:yy, t0:now, i, dx:(Math.random() - .5) * 30, ch:["♪","♫","♩"][i % 3]}); if (fx.length > 40) fx.shift(); }
+      if (on && ctx && !silent){ const src = ctx.createBufferSource(), gn = ctx.createGain(); src.buffer = pluckBuf(NOTES[i][1]); gn.gain.value = .12 + power * .22; src.connect(gn).connect(ctx.destination); src.start(); }
+      if (!silent) idleAt = now; loop.kick();
     }
-    keys.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b && on && !b.contains(e.relatedTarget)) playNote(+b.dataset.i); });
-    /* the first click turns sound on; after that the mouse plays on hover, and keyboard presses (detail 0) play on click */
-    keys.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (!on){ sound(true); playNote(+b.dataset.i); } else if (e.detail === 0) playNote(+b.dataset.i); });
-    /* idle shimmer on the equaliser so the tile feels alive */
-    if (!reduceM){ let vis = false; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(tile);
-      setInterval(() => { if (!vis || keys.querySelector(".on")) return; eq.forEach((b, i) => b.style.height = (10 + Math.abs(Math.sin(Date.now() / 400 + i)) * 26) + "%"); }, 220); }
+    let lx = null, lt = 0;
+    const rel = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener("pointermove", e => { const [x, y] = rel(e), now = performance.now();
+      if (lx != null){ const xs = geom().xs, lo = Math.min(lx, x), hi = Math.max(lx, x), sp = Math.min(1, Math.abs(x - lx) / Math.max(1, now - lt) / 1.6);
+        xs.forEach((sx, i) => { if (sx > lo && sx <= hi) strike(i, .35 + sp * .65, y); }); }
+      lx = x; lt = now; });
+    cv.addEventListener("pointerleave", () => { lx = null; });
+    cv.addEventListener("pointerdown", e => { const [x, y] = rel(e); if (!on) sound(true);
+      const xs = geom().xs; let best = -1, bd = 26; xs.forEach((sx, i) => { const d = Math.abs(sx - x); if (d < bd){ bd = d; best = i; } });
+      if (best >= 0) strike(best, .7, y); lx = x; lt = performance.now(); });
+    cv.addEventListener("keydown", e => { const n = +e.key; if (n >= 1 && n <= 8){ e.preventDefault(); if (!on) sound(true); strike(n - 1, .7); }
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (!on) sound(true); NOTES.forEach((_, i) => setTimeout(() => strike(i, .6), i * 70)); } });
+    const amp = (s, now) => s.a * Math.exp(-(now - s.t0) / 900);
+    function frame(now){
+      /* when nobody's playing for a while, a quiet ghost hand sweeps the strings (no sound) */
+      if (!reduceM && !ghost && now - idleAt > 6500){ ghost = {t0:now, dir:Math.random() < .5 ? 1 : -1}; }
+      if (ghost){ const k = Math.floor((now - ghost.t0) / 85); if (k >= NOTES.length){ ghost = null; idleAt = now; }
+        else { const i = ghost.dir > 0 ? k : NOTES.length - 1 - k; if (now - st[i].t0 > 400) strike(i, .35, null, true); } }
+      draw(now);
+    }
+    function draw(now){
+      c.clearRect(0, 0, W, H); const g = geom(), L = g.bot - g.top;
+      /* the oscilloscope: every ringing string added together, drawn behind them */
+      let live = 0; st.forEach(s => live += amp(s, now));
+      if (live > .1){ c.strokeStyle = T.accent; c.globalAlpha = Math.min(.5, live / 25); c.lineWidth = 1.5; c.beginPath();
+        for (let x = 0; x <= W; x += 3){ let y = 0; st.forEach((s, i) => { const a = amp(s, now); if (a > .05) y += a * Math.sin(x * (.018 + i * .006) - now * (.006 + i * .0012)); });
+          const yy = H * .5 + y * .9; x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); c.globalAlpha = 1; }
+      /* bridges */
+      c.fillStyle = T.dark ? "#e8c98f" : "#c99a5b";
+      rrect(c, g.xs[0] - 14, g.top - 5, g.xs[7] - g.xs[0] + 28, 5, 2); rrect(c, g.xs[0] - 14, g.bot, g.xs[7] - g.xs[0] + 28, 5, 2);
+      /* strings: a blurred envelope where it's vibrating, and the bright string inside it */
+      st.forEach((s, i) => {
+        const x = g.xs[i], a = amp(s, now), ph = Math.sin((now - s.t0) * (.09 + i * .012)), wd = 2.4 - i * .16;
+        const shape = u => u < s.at ? u / s.at : (1 - u) / (1 - s.at);
+        if (a > .15){ c.fillStyle = T.accent; c.globalAlpha = Math.min(.22, a / 40); c.beginPath();
+          for (let k = 0; k <= 24; k++){ const u = k / 24; c.lineTo(x + a * shape(u), g.top + u * L); }
+          for (let k = 24; k >= 0; k--){ const u = k / 24; c.lineTo(x - a * shape(u), g.top + u * L); }
+          c.fill(); c.globalAlpha = 1; }
+        c.strokeStyle = a > .4 ? T.accent : (T.dark ? "rgba(250,238,221,.55)" : "rgba(36,38,79,.45)"); c.lineWidth = wd; c.beginPath();
+        for (let k = 0; k <= 24; k++){ const u = k / 24, xx = x + a * shape(u) * ph; k ? c.lineTo(xx, g.top + u * L) : c.moveTo(xx, g.top + u * L); }
+        c.stroke();
+        c.fillStyle = a > .4 ? T.accent : T.muted; c.font = "600 10.5px 'DM Mono', monospace"; c.textAlign = "center"; c.fillText(NOTES[i][0], x, H - 8);
+      });
+      c.textAlign = "start";
+      /* a ripple where you plucked, and a note floating up */
+      for (let j = fx.length - 1; j >= 0; j--){ const f = fx[j], k = (now - f.t0) / 1100; if (k >= 1){ fx.splice(j, 1); continue; }
+        c.strokeStyle = T.accent; c.globalAlpha = (1 - k) * .6; c.lineWidth = 1.5; c.beginPath(); c.arc(f.x, f.y, 4 + k * 26, 0, 7); c.stroke();
+        c.globalAlpha = 1 - k; c.fillStyle = f.i % 2 ? "#F0B13C" : T.accent; c.font = "16px serif"; c.textAlign = "center"; c.fillText(f.ch, f.x + f.dx * k, f.y - 10 - k * 46); c.textAlign = "start"; c.globalAlpha = 1; }
+    }
+    const loop = loopWhileVisible(tile, frame);
+    if (reduceM) requestAnimationFrame(() => draw(performance.now()));
   })();
 
   if (typeof observe === "function") observe();
