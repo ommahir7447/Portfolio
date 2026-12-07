@@ -2155,27 +2155,59 @@ route();
 body.dark .toran .mg{filter:brightness(.92)}
 #doors > .wrap{position:relative;z-index:2}
 
-.live{margin:44px auto 0;max-width:860px;display:grid;grid-template-columns:1fr 1.3fr;gap:1px;border-radius:18px;overflow:hidden;
-  background:var(--line);border:1px solid var(--line);text-align:left;color:var(--text);box-shadow:0 24px 50px -34px rgba(36,38,79,.45)}
-.live > div{background:var(--panel);padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.live{margin:48px auto 0;max-width:900px;display:grid;grid-template-columns:1fr 1.25fr;border-radius:22px;overflow:hidden;text-align:left;color:var(--text);
+  border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -40px rgba(36,38,79,.5)}
 .live-h{display:flex;align-items:center;gap:8px;font:500 10.5px 'DM Mono',monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
-.live-h i{width:7px;height:7px;border-radius:50%;background:#34c776;box-shadow:0 0 0 0 rgba(52,199,118,.6);animation:livePing 1.8s infinite}
-@keyframes livePing{0%{box-shadow:0 0 0 0 rgba(52,199,118,.55)}80%,100%{box-shadow:0 0 0 9px rgba(52,199,118,0)}}
-.live-time{font:400 34px/1 'DM Serif Display',Georgia,serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
-.live-time small{font:500 12px 'DM Mono',monospace;opacity:.6;margin-left:6px;letter-spacing:1px}
-.live-say{font-size:14px;color:var(--muted)}
-.live-gh b{font:600 15px 'DM Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.live-gh .desc{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.live-gh .meta{font:500 11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.live-gh .lang{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
-.live-gh a{color:var(--accent);font-weight:600;font-size:13px;margin-top:4px;align-self:flex-start}
-.live-gh a:hover{text-decoration:underline}
-.live-gh .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));background-size:200% 100%;animation:skel 1.2s linear infinite}
+.live-h .gh-mark{width:14px;height:14px;fill:currentColor}
+.live-h a{margin-left:auto;color:var(--accent);text-transform:none;letter-spacing:.3px}
+.live-h a:hover{text-decoration:underline}
+/* left: the sky over Gandhinagar */
+.live-now{position:relative;padding:22px 24px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden;color:#FDF4E6;
+  background:linear-gradient(180deg,var(--sky1),var(--sky2));transition:background 1s}
+.live-now[data-p=night]{--sky1:#141634;--sky2:#2b2d62}
+.live-now[data-p=dawn]{--sky1:#3b3c7a;--sky2:#e8875a}
+.live-now[data-p=day]{--sky1:#2f6fb0;--sky2:#8cc4e8}
+.live-now[data-p=dusk]{--sky1:#3a2f6b;--sky2:#DB6B1F}
+.live-now .live-h{color:rgba(253,244,230,.75)}
+.live-now .live-h i{background:var(--dot,#34c776)}
+.live-sky{position:absolute;right:-30px;top:18px;width:220px;height:110px;pointer-events:none;opacity:.95}
+.live-sky path{fill:none;stroke:rgba(253,244,230,.35);stroke-width:1.2;stroke-dasharray:3 5}
+.live-sky .orb{transition:transform 1s}
+.live-stars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s;
+  background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 60%,#fff,transparent),
+    radial-gradient(1px 1px at 85% 55%,#fff,transparent),radial-gradient(1px 1px at 10% 75%,#fff,transparent),radial-gradient(1.2px 1.2px at 60% 85%,#fff,transparent)}
+.live-now[data-p=night] .live-stars{opacity:.7}
+.live-time{position:relative;margin-top:26px;font:400 52px/1 'DM Serif Display',Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.live-time .sec{opacity:.45;font-size:.6em}
+.live-time small{font:500 12px 'DM Mono',monospace;opacity:.75;margin-left:8px;letter-spacing:1px;vertical-align:middle}
+.live-date{position:relative;font:500 12px 'DM Mono',monospace;letter-spacing:1px;opacity:.75;text-transform:uppercase}
+.live-chip{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:7px 12px;border-radius:999px;
+  background:rgba(253,244,230,.14);border:1px solid rgba(253,244,230,.22);backdrop-filter:blur(6px);font-size:13px;font-weight:500}
+.live-chip i{width:8px;height:8px;border-radius:50%;background:var(--dot,#34c776);flex:0 0 auto}
+.live-reply{position:relative;font-size:12.5px;opacity:.8}
+/* right: recent repos */
+.live-gh{padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.live-gh .live-h{padding:2px 6px 8px}
+.repo{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 12px;border-radius:12px;transition:background .2s,transform .2s;min-width:0}
+.repo:hover{background:var(--bg);transform:translateX(3px)}
+.repo b{font:600 15px 'DM Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.repo .when{font:500 11px 'DM Mono',monospace;color:var(--muted);white-space:nowrap}
+.repo .desc{grid-column:1/-1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.repo .lang{grid-column:1/-1;display:flex;align-items:center;gap:6px;font:500 11px 'DM Mono',monospace;color:var(--muted)}
+.repo .lang i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.repo .go{transition:transform .2s;color:var(--accent)}
+.repo:hover .go{transform:translate(2px,-2px)}
+.repo + .repo{border-top:1px dashed var(--line)}
+.repo:hover + .repo,.repo + .repo:hover{border-top-color:transparent}
+.live-foot{margin-top:auto;padding:10px 12px 0;border-top:1px solid var(--line);font:500 11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.5px}
+.live-gh .sk{height:44px;border-radius:12px;margin:4px 0;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));background-size:200% 100%;animation:skel 1.2s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
-@media (max-width:700px){.live{grid-template-columns:1fr}}
+.live-h i{width:7px;height:7px;border-radius:50%;background:#34c776;animation:livePing 1.8s infinite}
+@keyframes livePing{0%{box-shadow:0 0 0 0 rgba(52,199,118,.55)}80%,100%{box-shadow:0 0 0 9px rgba(52,199,118,0)}}
+@media (max-width:760px){.live{grid-template-columns:1fr}.live-time{font-size:44px}}
 
 .petal{position:fixed;left:0;top:0;width:9px;height:13px;border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;pointer-events:none;z-index:400}
-@media (prefers-reduced-motion:reduce){.strand,.live-h i,.live-gh .sk{animation:none}}
+@media (prefers-reduced-motion:reduce){.strand,.live-h i,.live-gh .sk{animation:none}.live-sky .orb,.repo{transition:none}}
 </style>
 <script>
 (function(){
@@ -2212,56 +2244,89 @@ body.dark .toran .mg{filter:brightness(.92)}
     });
   }
 
-  /* ---- live card in Contact: Gandhinagar time + latest GitHub push ---- */
+  /* ---- live card in Contact: the sky over Gandhinagar + recently pushed repos ---- */
   const socials = document.querySelector("#contact .socials");
   if (socials){
+    const USER = "ommahir7447";
     const card = document.createElement("div"); card.className = "live";
-    card.innerHTML = `<div><span class="live-h"><i></i>Live · Gandhinagar, India</span><span class="live-time" id="liveTime">--:--</span><span class="live-say" id="liveSay"></span></div>
-      <div class="live-gh" id="liveGh" aria-live="polite"><span class="live-h"><i></i>Latest on GitHub</span><span class="sk" style="width:55%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:35%"></span></div>`;
+    card.innerHTML = `
+      <div class="live-now" id="liveNow" data-p="night">
+        <span class="live-stars"></span>
+        <svg class="live-sky" viewBox="0 0 220 110" aria-hidden="true"><path d="M10 105 A100 100 0 0 1 210 105"/><g class="orb" id="liveOrb"><circle r="9" id="liveOrbC"/></g></svg>
+        <span class="live-h"><i></i>Right now in Gandhinagar</span>
+        <span class="live-time" id="liveTime">--:--</span>
+        <span class="live-date" id="liveDate"></span>
+        <span class="live-chip"><i></i><span id="liveSay"></span></span>
+        <span class="live-reply" id="liveReply"></span>
+      </div>
+      <div class="live-gh" id="liveGh" aria-live="polite">
+        <span class="live-h"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Recently pushed<a href="https://github.com/${USER}" target="_blank" rel="noopener">@${USER} ↗</a></span>
+        <div id="liveRepos"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+      </div>`;
     socials.after(card);
-    const fmt = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata", hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
-    const hourIST = () => +new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"numeric", hour12:false}).format(new Date());
-    const say = h => h < 6 ? "Probably asleep. I'll reply first thing in the morning."
-      : h < 9 ? "Morning chai and emails. Good time to reach me."
-      : h < 13 ? "In class or coding. I reply within a few hours."
-      : h < 14 ? "Lunch break. Back at the keyboard soon."
-      : h < 19 ? "Building projects right now. I reply the same day."
-      : h < 23 ? "Late-evening coding session. Messages welcome."
-      : "Winding down for the night. I'll reply tomorrow.";
-    const tEl = card.querySelector("#liveTime"), sEl = card.querySelector("#liveSay");
-    function tick(){ const p = fmt.formatToParts(new Date()), g = k => (p.find(x => x.type === k) || {}).value || "";
-      tEl.innerHTML = `${g("hour")}:${g("minute")}<span style="opacity:.45">:${g("second")}</span><small>${g("dayPeriod").toUpperCase()} IST</small>`;
-      sEl.textContent = say(hourIST()); }
+
+    const parts = o => { const p = new Intl.DateTimeFormat("en-IN", Object.assign({timeZone:"Asia/Kolkata"}, o)).formatToParts(new Date());
+      return k => (p.find(x => x.type === k) || {}).value || ""; };
+    const STATES = [
+      [0, 6,  "night", "Asleep",                       "I'll reply first thing in the morning.", "#9aa0c8"],
+      [6, 9,  "dawn",  "Morning chai and emails",      "Good time to reach me.",                  "#34c776"],
+      [9, 13, "day",   "In class or coding",           "I usually reply within a few hours.",     "#34c776"],
+      [13,14, "day",   "Lunch break",                  "Back at the keyboard soon.",              "#F0B13C"],
+      [14,18, "day",   "Building projects",            "I reply the same day.",                   "#34c776"],
+      [18,20, "dusk",  "Wrapping up the day",          "I reply the same day.",                   "#34c776"],
+      [20,23, "night", "Late-night coding session",    "Messages welcome.",                       "#34c776"],
+      [23,24, "night", "Winding down",                 "I'll reply tomorrow.",                    "#9aa0c8"]];
+    const now = card.querySelector("#liveNow"), orb = card.querySelector("#liveOrb"), orbC = card.querySelector("#liveOrbC");
+    const $l = id => card.querySelector("#" + id);
+    function tick(){
+      const g = parts({hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
+      const g24 = parts({hour:"numeric", minute:"numeric", hour12:false});
+      const d = parts({weekday:"short", day:"numeric", month:"short"});
+      const H = (+g24("hour")) % 24, M = +g24("minute");
+      $l("liveTime").innerHTML = `${g("hour")}:${g("minute")}<span class="sec">:${g("second")}</span><small>${g("dayPeriod").toUpperCase()} IST</small>`;
+      $l("liveDate").textContent = `${d("weekday")}, ${d("day")} ${d("month")} · UTC+5:30`;
+      const st = STATES.find(s => H >= s[0] && H < s[1]);
+      now.dataset.p = st[2]; now.style.setProperty("--dot", st[5]);
+      $l("liveSay").textContent = st[3]; $l("liveReply").textContent = st[4];
+      /* sun from 6:00 to 18:00, moon the rest of the night, along the arc */
+      const t = H + M / 60, day = t >= 6 && t < 18, f = day ? (t - 6) / 12 : ((t + 6) % 24) / 12;
+      const ang = Math.PI * (1 - f), x = 110 + 100 * Math.cos(ang), y = 105 - 100 * Math.sin(ang);
+      orb.style.transform = `translate(${x}px,${y}px)`;
+      orbC.setAttribute("fill", day ? "#FCD98C" : "#F4EEDC");
+      orbC.style.filter = day ? "drop-shadow(0 0 10px rgba(252,217,140,.9))" : "drop-shadow(0 0 6px rgba(244,238,220,.7))";
+    }
     tick(); setInterval(tick, 1000);
 
-    const USER = "ommahir7447", gh = card.querySelector("#liveGh");
-    const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
-      for (const [n, u] of [[31536000,"year"],[2592000,"month"],[604800,"week"],[86400,"day"],[3600,"hour"],[60,"minute"]])
-        if (s >= n){ const v = Math.floor(s / n); return `${v} ${u}${v > 1 ? "s" : ""} ago`; }
-      return "just now"; };
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const head = '<span class="live-h"><i></i>Latest on GitHub · working on</span>';
     const LANG = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5",HTML:"#e34c26",CSS:"#563d7c","Jupyter Notebook":"#DA5B0B",Java:"#b07219",C:"#555555","C++":"#f34b7d",Shell:"#89e051"};
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
+      for (const [n, u] of [[31536000,"y"],[2592000,"mo"],[604800,"w"],[86400,"d"],[3600,"h"],[60,"m"]]) if (s >= n) return Math.floor(s / n) + u + " ago";
+      return "just now"; };
+    const pretty = n => n.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    const box = card.querySelector("#liveRepos");
     function show(d){
-      if (!d){ gh.innerHTML = head + `<b>See what I'm building</b><span class="desc">Projects, experiments and coursework.</span><a href="https://github.com/${USER}" target="_blank" rel="noopener">Open my GitHub ↗</a>`; return; }
-      gh.innerHTML = head + `<b>${esc(d.name)}</b><span class="desc">${esc(d.desc || "No description yet.")}</span>`
-        + `<span class="meta">${d.lang ? `<i class="lang" style="background:${LANG[d.lang] || "var(--accent)"}"></i>${esc(d.lang)} · ` : ""}Updated ${ago(d.at)}${d.repos ? ` · ${d.repos} public repos` : ""}</span>`
-        + `<a href="${esc(d.url)}" target="_blank" rel="noopener">View the repo ↗</a>`;
+      if (!d || !d.list.length){ box.innerHTML = `<a class="repo" href="https://github.com/${USER}" target="_blank" rel="noopener"><b>See what I'm building</b><span class="go">↗</span><span class="desc">Projects, experiments and coursework on GitHub.</span></a>`; return; }
+      box.innerHTML = d.list.map(r => `<a class="repo" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.name)}">
+          <b>${esc(pretty(r.name))}</b><span class="when">${ago(r.at)} <span class="go">↗</span></span>
+          ${r.desc ? `<span class="desc">${esc(r.desc)}</span>` : ""}
+          ${r.lang ? `<span class="lang"><i style="background:${LANG[r.lang] || "var(--accent)"}"></i>${esc(r.lang)}${r.stars ? ` · ★ ${r.stars}` : ""}</span>` : ""}
+        </a>`).join("")
+        + `<div class="live-foot">${d.repos ? d.repos + " public repos" : ""}${d.week ? ` · ${d.week} updated this week` : ""}</div>`;
     }
     async function load(){
       try {
-        const c = JSON.parse(sessionStorage.getItem("ghLive2") || "null");
+        const c = JSON.parse(sessionStorage.getItem("ghLive3") || "null");
         if (c && Date.now() - c.t < 600000) return show(c.d);
         const [rs, us] = await Promise.all([
-          fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=10`).then(r => r.ok ? r.json() : []),
+          fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=20`).then(r => r.ok ? r.json() : []),
           fetch(`https://api.github.com/users/${USER}`).then(r => r.ok ? r.json() : {})]);
-        const r = (Array.isArray(rs) ? rs : []).find(x => !x.fork && x.name.toLowerCase() !== USER.toLowerCase());
-        const d = r ? {name:r.name, desc:r.description, lang:r.language, at:r.pushed_at, url:r.html_url, repos:us.public_repos} : null;
-        sessionStorage.setItem("ghLive2", JSON.stringify({t:Date.now(), d}));
+        const all = (Array.isArray(rs) ? rs : []).filter(x => !x.fork && x.name.toLowerCase() !== USER.toLowerCase());
+        const d = {repos:us.public_repos, week:all.filter(x => Date.now() - new Date(x.pushed_at) < 6048e5).length,
+          list:all.slice(0, 3).map(r => ({name:r.name, desc:r.description, lang:r.language, stars:r.stargazers_count, at:r.pushed_at, url:r.html_url}))};
+        sessionStorage.setItem("ghLive3", JSON.stringify({t:Date.now(), d}));
         show(d);
       } catch(err){ show(null); }
     }
-    /* fetch only when the contact section comes near */
     const lio = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)){ lio.disconnect(); load(); } }, {rootMargin:"400px"});
     lio.observe(card);
   }
