@@ -2325,7 +2325,7 @@ body.dark .toran .mg{filter:brightness(.92)}
       const has = r => [r.admin1, r.country, r.country_code].filter(Boolean).map(v => v.toLowerCase());
       const r = list.find(r => rest.length && rest.every(p => has(r).includes(p))) || list.find(r => rest.some(p => has(r).includes(p))) || list[0];
       const home = r.name.toLowerCase() === "gandhinagar" && r.country_code === "IN";
-      return {city:bits[0].replace(/\w/g, c => c.toUpperCase()), region:r.admin1, country:r.country, tz:r.timezone || "UTC", lat:r.latitude, lon:r.longitude, home};
+      return {city:bits[0].replace(/\b\w/g, c => c.toUpperCase()), region:r.admin1, country:r.country, tz:r.timezone || "UTC", lat:r.latitude, lon:r.longitude, home};
     }
     async function weather(p){
       const w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1`).then(r => r.ok ? r.json() : null);
