@@ -2184,7 +2184,8 @@ body.dark .toran .mg{filter:brightness(.92)}
 .live-chip{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:7px 12px;border-radius:999px;
   background:rgba(253,244,230,.14);border:1px solid rgba(253,244,230,.22);backdrop-filter:blur(6px);font-size:13px;font-weight:500}
 .live-chip i{width:8px;height:8px;border-radius:50%;background:var(--dot,#34c776);flex:0 0 auto}
-.live-reply{position:relative;font-size:12.5px;opacity:.8}
+.live-reply{position:relative;font-size:12.5px;opacity:.8;max-width:30ch}
+.live-wx{white-space:nowrap}
 /* right: recent repos */
 .live-gh{padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .live-gh .live-h{padding:2px 6px 8px}
@@ -2244,18 +2245,23 @@ body.dark .toran .mg{filter:brightness(.92)}
     });
   }
 
-  /* ---- live card in Contact: the sky over Gandhinagar + recently pushed repos ---- */
+  /* ---- live card in Contact: where I am right now + recently pushed repos ----
+     The place comes from the Location field of my GitHub profile (github.com/settings/profile),
+     so changing it there moves the card: city, local time, timezone, weather, sunrise and sunset.
+     Empty field = home (Gandhinagar). Preview any city with ?loc=Mumbai,India */
   const socials = document.querySelector("#contact .socials");
   if (socials){
     const USER = "ommahir7447";
+    const HOME = {city:"Gandhinagar", region:"Gujarat", country:"India", tz:"Asia/Kolkata", lat:23.21667, lon:72.68333, home:true};
+    let place = HOME, wx = null;
     const card = document.createElement("div"); card.className = "live";
     card.innerHTML = `
       <div class="live-now" id="liveNow" data-p="night">
         <span class="live-stars"></span>
         <svg class="live-sky" viewBox="0 0 220 110" aria-hidden="true"><path d="M10 105 A100 100 0 0 1 210 105"/><g class="orb" id="liveOrb"><circle r="9" id="liveOrbC"/></g></svg>
-        <span class="live-h"><i></i>Right now in Gandhinagar</span>
+        <span class="live-h"><i></i><span id="livePlace">Right now in Gandhinagar</span></span>
         <span class="live-time" id="liveTime">--:--</span>
-        <span class="live-date" id="liveDate"></span>
+        <span class="live-date"><span id="liveDate"></span><span class="live-wx" id="liveWx"></span></span>
         <span class="live-chip"><i></i><span id="liveSay"></span></span>
         <span class="live-reply" id="liveReply"></span>
       </div>
@@ -2264,32 +2270,38 @@ body.dark .toran .mg{filter:brightness(.92)}
         <div id="liveRepos"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
       </div>`;
     socials.after(card);
+    const $l = id => card.querySelector("#" + id);
 
-    const parts = o => { const p = new Intl.DateTimeFormat("en-IN", Object.assign({timeZone:"Asia/Kolkata"}, o)).formatToParts(new Date());
+    /* clock, status and sky, all in the place's own timezone */
+    const parts = o => { const p = new Intl.DateTimeFormat("en-IN", Object.assign({timeZone:place.tz}, o)).formatToParts(new Date());
       return k => (p.find(x => x.type === k) || {}).value || ""; };
     const STATES = [
-      [0, 6,  "night", "Asleep",                       "I'll reply first thing in the morning.", "#9aa0c8"],
-      [6, 9,  "dawn",  "Morning chai and emails",      "Good time to reach me.",                  "#34c776"],
-      [9, 13, "day",   "In class or coding",           "I usually reply within a few hours.",     "#34c776"],
-      [13,14, "day",   "Lunch break",                  "Back at the keyboard soon.",              "#F0B13C"],
-      [14,18, "day",   "Building projects",            "I reply the same day.",                   "#34c776"],
-      [18,20, "dusk",  "Wrapping up the day",          "I reply the same day.",                   "#34c776"],
-      [20,23, "night", "Late-night coding session",    "Messages welcome.",                       "#34c776"],
-      [23,24, "night", "Winding down",                 "I'll reply tomorrow.",                    "#9aa0c8"]];
-    const now = card.querySelector("#liveNow"), orb = card.querySelector("#liveOrb"), orbC = card.querySelector("#liveOrbC");
-    const $l = id => card.querySelector("#" + id);
+      [0, 6,  "Asleep",                    "I'll reply first thing in the morning.", "#9aa0c8"],
+      [6, 9,  "Morning chai and emails",   "Good time to reach me.",                  "#34c776"],
+      [9, 13, "In class or coding",        "I usually reply within a few hours.",     "#34c776"],
+      [13,14, "Lunch break",               "Back at the keyboard soon.",              "#F0B13C"],
+      [14,18, "Building projects",         "I reply the same day.",                   "#34c776"],
+      [18,20, "Wrapping up the day",       "I reply the same day.",                   "#34c776"],
+      [20,23, "Late-night coding session", "Messages welcome.",                       "#34c776"],
+      [23,24, "Winding down",              "I'll reply tomorrow.",                    "#9aa0c8"]];
+    const now = card.querySelector("#liveNow"), orb = $l("liveOrb"), orbC = $l("liveOrbC");
     function tick(){
       const g = parts({hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
       const g24 = parts({hour:"numeric", minute:"numeric", hour12:false});
       const d = parts({weekday:"short", day:"numeric", month:"short"});
-      const H = (+g24("hour")) % 24, M = +g24("minute");
-      $l("liveTime").innerHTML = `${g("hour")}:${g("minute")}<span class="sec">:${g("second")}</span><small>${g("dayPeriod").toUpperCase()} IST</small>`;
-      $l("liveDate").textContent = `${d("weekday")}, ${d("day")} ${d("month")} · UTC+5:30`;
+      const off = parts({timeZoneName:"shortOffset"})("timeZoneName").replace("GMT", "UTC") || "UTC";
+      const abbr = place.tz === "Asia/Kolkata" ? "IST" : off;
+      const H = (+g24("hour")) % 24, M = +g24("minute"), t = H * 60 + M;
+      $l("liveTime").innerHTML = `${g("hour")}:${g("minute")}<span class="sec">:${g("second")}</span><small>${g("dayPeriod").toUpperCase()} ${abbr}</small>`;
+      $l("liveDate").textContent = `${d("weekday")}, ${d("day")} ${d("month")}${abbr === off ? "" : " · " + off}`;
       const st = STATES.find(s => H >= s[0] && H < s[1]);
-      now.dataset.p = st[2]; now.style.setProperty("--dot", st[5]);
-      $l("liveSay").textContent = st[3]; $l("liveReply").textContent = st[4];
-      /* sun from 6:00 to 18:00, moon the rest of the night, along the arc */
-      const t = H + M / 60, day = t >= 6 && t < 18, f = day ? (t - 6) / 12 : ((t + 6) % 24) / 12;
+      now.style.setProperty("--dot", st[4]);
+      $l("liveSay").textContent = place.home ? st[2] : `Travelling · ${st[2].toLowerCase()}`;
+      $l("liveReply").textContent = place.home ? st[3] : `I'm in ${place.city} right now, so replies may be a little slower.`;
+      /* real sunrise and sunset when the weather has loaded, 6:00 and 18:00 until then */
+      const rise = wx ? wx.rise : 360, set = wx ? wx.set : 1080, day = t >= rise && t < set;
+      now.dataset.p = Math.abs(t - rise) < 50 ? "dawn" : Math.abs(t - set) < 50 ? "dusk" : day ? "day" : "night";
+      const nightLen = 1440 - (set - rise), f = day ? (t - rise) / (set - rise) : (((t - set) + 1440) % 1440) / nightLen;
       const ang = Math.PI * (1 - f), x = 110 + 100 * Math.cos(ang), y = 105 - 100 * Math.sin(ang);
       orb.style.transform = `translate(${x}px,${y}px)`;
       orbC.setAttribute("fill", day ? "#FCD98C" : "#F4EEDC");
@@ -2297,14 +2309,40 @@ body.dark .toran .mg{filter:brightness(.92)}
     }
     tick(); setInterval(tick, 1000);
 
-    const LANG = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5",HTML:"#e34c26",CSS:"#563d7c","Jupyter Notebook":"#DA5B0B",Java:"#b07219",C:"#555555","C++":"#f34b7d",Shell:"#89e051"};
+    const WMO = c => c === 0 ? "Clear" : c <= 2 ? "Partly cloudy" : c === 3 ? "Cloudy" : c <= 48 ? "Fog" : c <= 57 ? "Drizzle"
+      : c <= 67 ? "Rain" : c <= 77 ? "Snow" : c <= 82 ? "Showers" : c <= 86 ? "Snow showers" : "Thunderstorm";
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    function showPlace(){
+      $l("livePlace").textContent = `Right now in ${place.city}${place.country && place.country !== "India" ? ", " + place.country : ""}`;
+      $l("liveWx").textContent = wx ? ` · ${Math.round(wx.temp)}°C ${WMO(wx.code)}` : "";
+      tick();
+    }
+    async function locate(loc){
+      if (!loc) return HOME;
+      const bits = loc.split(/[,·|]/).map(x => x.trim()).filter(Boolean), rest = bits.slice(1).map(x => x.toLowerCase());
+      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(bits[0])}&count=10&language=en`).then(r => r.ok ? r.json() : {});
+      const list = res.results || []; if (!list.length) return HOME;
+      const has = r => [r.admin1, r.country, r.country_code].filter(Boolean).map(v => v.toLowerCase());
+      const r = list.find(r => rest.length && rest.every(p => has(r).includes(p))) || list.find(r => rest.some(p => has(r).includes(p))) || list[0];
+      const home = r.name.toLowerCase() === "gandhinagar" && r.country_code === "IN";
+      return {city:r.name, region:r.admin1, country:r.country, tz:r.timezone || "UTC", lat:r.latitude, lon:r.longitude, home};
+    }
+    async function weather(p){
+      const w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1`).then(r => r.ok ? r.json() : null);
+      if (!w || !w.current) return null;
+      const mins = s => { const m = /T(\d\d):(\d\d)/.exec(s || ""); return m ? +m[1] * 60 + +m[2] : null; };
+      const rise = mins(w.daily.sunrise[0]), set = mins(w.daily.sunset[0]);
+      return {temp:w.current.temperature_2m, code:w.current.weather_code, rise: rise ?? 360, set: set ?? 1080};
+    }
+
+    /* recently pushed repos */
+    const LANG = {JavaScript:"#f1e05a",TypeScript:"#3178c6",Python:"#3572A5",HTML:"#e34c26",CSS:"#563d7c","Jupyter Notebook":"#DA5B0B",Java:"#b07219",C:"#555555","C++":"#f34b7d",Shell:"#89e051"};
     const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
       for (const [n, u] of [[31536000,"y"],[2592000,"mo"],[604800,"w"],[86400,"d"],[3600,"h"],[60,"m"]]) if (s >= n) return Math.floor(s / n) + u + " ago";
       return "just now"; };
     const pretty = n => n.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    const box = card.querySelector("#liveRepos");
-    function show(d){
+    const box = $l("liveRepos");
+    function showRepos(d){
       if (!d || !d.list.length){ box.innerHTML = `<a class="repo" href="https://github.com/${USER}" target="_blank" rel="noopener"><b>See what I'm building</b><span class="go">↗</span><span class="desc">Projects, experiments and coursework on GitHub.</span></a>`; return; }
       box.innerHTML = d.list.map(r => `<a class="repo" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.name)}">
           <b>${esc(pretty(r.name))}</b><span class="when">${ago(r.at)} <span class="go">↗</span></span>
@@ -2313,22 +2351,32 @@ body.dark .toran .mg{filter:brightness(.92)}
         </a>`).join("")
         + `<div class="live-foot">${d.repos ? d.repos + " public repos" : ""}${d.week ? ` · ${d.week} updated this week` : ""}</div>`;
     }
+
     async function load(){
+      const test = new URLSearchParams(location.search).get("loc");
+      const key = "liveData5" + (test ? ":" + test : "");
       try {
-        const c = JSON.parse(sessionStorage.getItem("ghLive3") || "null");
-        if (c && Date.now() - c.t < 600000) return show(c.d);
-        const [rs, us] = await Promise.all([
+        const c = JSON.parse(sessionStorage.getItem(key) || "null");
+        if (c && Date.now() - c.t < 600000){ place = c.place; wx = c.wx; showPlace(); return showRepos(c.repos); }
+      } catch(e){}
+      let repos = null, us = {};
+      try {
+        const [rs, u] = await Promise.all([
           fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=20`).then(r => r.ok ? r.json() : []),
           fetch(`https://api.github.com/users/${USER}`).then(r => r.ok ? r.json() : {})]);
+        us = u || {};
         const all = (Array.isArray(rs) ? rs : []).filter(x => !x.fork && x.name.toLowerCase() !== USER.toLowerCase());
-        const d = {repos:us.public_repos, week:all.filter(x => Date.now() - new Date(x.pushed_at) < 6048e5).length,
+        repos = {repos:us.public_repos, week:all.filter(x => Date.now() - new Date(x.pushed_at) < 6048e5).length,
           list:all.slice(0, 3).map(r => ({name:r.name, desc:r.description, lang:r.language, stars:r.stargazers_count, at:r.pushed_at, url:r.html_url}))};
-        sessionStorage.setItem("ghLive3", JSON.stringify({t:Date.now(), d}));
-        show(d);
-      } catch(err){ show(null); }
+      } catch(e){}
+      showRepos(repos);
+      try { place = await locate(test || us.location); } catch(e){ place = HOME; }
+      showPlace();
+      try { wx = await weather(place); } catch(e){ wx = null; }
+      showPlace();
+      try { sessionStorage.setItem(key, JSON.stringify({t:Date.now(), place, wx, repos})); } catch(e){}
     }
-    const lio = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)){ lio.disconnect(); load(); } }, {rootMargin:"400px"});
-    lio.observe(card);
+    load();
   }
 
   if (reduceM) return;
