@@ -2011,5 +2011,149 @@ route();
   });
 })();
 </script>
+<!-- =================== MOTION LAYER ===================
+     Extra interaction on top of the page: intro curtain, scroll progress, hero headline rise,
+     cursor ring, warm cursor light in the hero, magnetic buttons, 3D tilt with glare.
+     All of it switches off for reduced motion; pointer effects only run with a mouse. -->
+<style>
+.mx-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:130;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--brass))}
+.mx-intro{position:fixed;inset:0;z-index:300;background:var(--ink);color:var(--cream);display:grid;place-items:center;
+  transition:transform .8s cubic-bezier(.76,0,.24,1);will-change:transform}
+.mx-intro.out{transform:translateY(-100%)}
+.mx-intro b{font:700 clamp(28px,5vw,56px)/1 'DM Sans',sans-serif;letter-spacing:.04em;display:flex;overflow:hidden}
+.mx-intro b span{display:inline-block;transform:translateY(110%);animation:mxUp .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms)}
+.mx-intro b span.c{color:var(--accent)}
+.mx-intro i{position:absolute;left:50%;bottom:18%;width:min(220px,50vw);height:1px;background:rgba(253,244,230,.18);transform:translateX(-50%);overflow:hidden}
+.mx-intro i::after{content:"";position:absolute;inset:0;background:var(--brass);transform-origin:0 50%;animation:mxBar .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes mxUp{to{transform:none}}
+@keyframes mxBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero h1 .mx-ch{display:inline-block;opacity:0;transform:translateY(.45em) rotate(6deg);animation:mxRise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0ms) + var(--i)*38ms)}
+.hero h1 .mx-sp{display:inline-block;width:.26em}
+@keyframes mxRise{to{opacity:1;transform:none}}
+.mx-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(520px circle at var(--gx,50%) var(--gy,40%),rgba(240,177,60,.16),transparent 65%)}
+.hero:hover .mx-glow{opacity:1}
+.hero.lights-off .mx-glow{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,40%),rgba(252,217,140,.22),transparent 65%)}
+.mx-ring{position:fixed;left:0;top:0;z-index:250;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;
+  border:1.5px solid #fff;mix-blend-mode:difference;opacity:0;display:grid;place-items:center;
+  transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .3s,background .3s}
+.mx-ring.on{opacity:1}
+.mx-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+.mx-ring.view{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.mx-ring.down{transform:scale(.85)}
+.mx-ring em{font:600 11px 'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:#000;font-style:normal;opacity:0;transition:opacity .2s}
+.mx-ring.view em{opacity:1}
+.mx-tilt{transform-style:preserve-3d}
+.portrait.mx-tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.portrait.mx-tilt.mx-live,.art-item.mx-live,.hire-card.mx-live{transition:transform .12s linear,box-shadow .35s,border-color .25s}
+.art-item.mx-tilt:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important}
+.hire-card.mx-tilt:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.art-item.mx-tilt,.hire-card.mx-tilt{position:relative}
+.mx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;mix-blend-mode:soft-light;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 55%)}
+.mx-tilt:hover > .mx-glare{opacity:1}
+.portrait > .mx-glare{border-radius:22px;bottom:auto;aspect-ratio:4/5}
+.mx-mag{transition:translate .45s cubic-bezier(.2,.8,.2,1)}
+.mx-mag.mx-live{transition:translate .1s linear}
+@media (prefers-reduced-motion:reduce){.mx-intro,.mx-ring,.mx-glow,.mx-glare{display:none!important}.hero h1 .mx-ch{animation:none;opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePtr = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const touring = new URLSearchParams(location.search).has("tour");
+  const lerp = (a,b,t) => a + (b - a) * t;
+
+  /* scroll progress */
+  const bar = document.createElement("div"); bar.className = "mx-progress"; bar.setAttribute("aria-hidden","true");
+  document.body.appendChild(bar);
+  let ticking = false;
+  function progress(){ ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")"; }
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(progress); } }, {passive:true});
+  addEventListener("resize", progress); addEventListener("hashchange", () => setTimeout(progress, 60)); progress();
+
+  if (reduceM) return;
+
+  /* intro curtain: once per visit */
+  let introMs = 0;
+  if (!touring && !sessionStorage.getItem("mxIntro")){
+    sessionStorage.setItem("mxIntro", "1"); introMs = 1150;
+    const cur = document.createElement("div"); cur.className = "mx-intro"; cur.setAttribute("aria-hidden","true");
+    cur.innerHTML = "<b>" + [..."OM.AHIR"].map((c,i) => `<span class="${c==="."?"c":""}" style="--i:${i}">${c}</span>`).join("") + "</b><i></i>";
+    document.body.appendChild(cur);
+    setTimeout(() => cur.classList.add("out"), 950);
+    setTimeout(() => cur.remove(), 1900);
+  }
+
+  /* hero headline: letters rise in */
+  const h1 = document.querySelector(".hero h1");
+  if (h1 && !h1.querySelector(".mx-ch")){
+    const text = h1.textContent; h1.setAttribute("aria-label", text);
+    h1.innerHTML = [...text].map((c,i) => c === " " ? '<span class="mx-sp" aria-hidden="true"></span>'
+      : `<span class="mx-ch" aria-hidden="true" style="--i:${i}">${c.replace("&","&amp;").replace("<","&lt;")}</span>`).join("");
+    h1.style.setProperty("--d", (introMs + 120) + "ms");
+  }
+
+  if (!finePtr) return;
+
+  /* warm cursor light in the hero */
+  const hero = document.querySelector(".hero");
+  if (hero){
+    const g = document.createElement("div"); g.className = "mx-glow"; g.setAttribute("aria-hidden","true"); hero.prepend(g);
+    hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect();
+      g.style.setProperty("--gx", (e.clientX - r.left) + "px"); g.style.setProperty("--gy", (e.clientY - r.top) + "px"); });
+  }
+
+  /* cursor ring */
+  const ring = document.createElement("div"); ring.className = "mx-ring"; ring.setAttribute("aria-hidden","true");
+  ring.innerHTML = "<em>View</em>"; document.body.appendChild(ring);
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; mx = e.clientX; my = e.clientY; ring.classList.add("on"); }, {passive:true});
+  document.addEventListener("pointerleave", () => ring.classList.remove("on"));
+  addEventListener("blur", () => ring.classList.remove("on"));
+  addEventListener("pointerdown", () => ring.classList.add("down")); addEventListener("pointerup", () => ring.classList.remove("down"));
+  document.addEventListener("pointerover", e => {
+    const t = e.target;
+    const view = t.closest(".art-item, .cert-link:not(.soon)");
+    ring.classList.toggle("view", !!view);
+    ring.classList.toggle("big", !view && !!t.closest("a, button, [role=button], .arch, .door-slot, input, textarea, select, label"));
+  });
+  (function follow(){ rx = lerp(rx, mx, .2); ry = lerp(ry, my, .2);
+    ring.style.translate = rx + "px " + ry + "px"; requestAnimationFrame(follow); })();
+
+  /* magnetic buttons */
+  const MAG = ".btn-dark, .btn-light, .btn-ghost, .open-pill, .enter-btn, nav .logo, .room-back";
+  let magEl = null;
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(MAG);
+    if (magEl && magEl !== el){ magEl.classList.remove("mx-live"); magEl.style.translate = ""; magEl = null; }
+    if (!el) return;
+    magEl = el; el.classList.add("mx-mag", "mx-live");
+    const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+    el.style.translate = (dx * .22).toFixed(1) + "px " + (dy * .32).toFixed(1) + "px";
+  }, {passive:true});
+
+  /* 3D tilt with glare: portrait, sketches, hire cards (sketches are drawn later by the router, so delegate) */
+  const TILT = ".portrait, .art-item, .hire-card", MAX = {portrait:7, "art-item":8, "hire-card":5};
+  let tiltEl = null;
+  function prep(el){ if (el.classList.contains("mx-tilt")) return;
+    el.classList.add("mx-tilt"); const gl = document.createElement("span"); gl.className = "mx-glare"; gl.setAttribute("aria-hidden","true"); el.appendChild(gl); }
+  function untilt(el){ el.classList.remove("mx-live"); el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); }
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(TILT);
+    if (tiltEl && tiltEl !== el){ untilt(tiltEl); tiltEl = null; }
+    if (!el) return;
+    prep(el); tiltEl = el; el.classList.add("mx-live");
+    const m = MAX[[...el.classList].find(c => c in MAX)] || 6;
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", ((px - .5) * 2 * m).toFixed(2) + "deg");
+    el.style.setProperty("--rx", ((.5 - py) * 2 * m).toFixed(2) + "deg");
+    el.style.setProperty("--mx", (px * 100) + "%"); el.style.setProperty("--my", (py * 100) + "%");
+  }, {passive:true});
+})();
+</script>
 </body>
 </html>
