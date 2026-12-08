@@ -1283,7 +1283,12 @@ const categories = [
         lead:"Attendance that marks itself when you walk into class. I led the full-stack side and wrote 43 of the team's 59 commits.",
         bullets:["Flask backend with 101 REST endpoints and 14 MySQL tables; React portals for 4 roles","Lecture workflow: faculty face scan opens the lecture, students check in for 15 minutes, a worker marks absentees","JWT + role-based access, camera device key, login rate limiter; 6 Alembic migrations, 153 Pytest tests","Chart.js analytics, defaulter alerts, leave & appeal flows, and a “What If?” attendance planner"],
         tags:["Python","Flask","SQLAlchemy","Alembic","MySQL","React","Vite","Chart.js","Pytest"],
-        links:[["GitHub","https://github.com/ommahir7447/Team-Vision",true]] }
+        links:[["GitHub","https://github.com/ommahir7447/Team-Vision",true]] },
+      { kind:"SAAS WEB APP · SOLO", id:"pixelpeel", name:"PixelPeel", sub:"AI background remover", when:"Apr 2026 — Dec 2026", mock:"bgremove",
+        lead:"Upload a photo and get a clean cut-out in seconds, then drop it on a new background sized for Instagram, LinkedIn or YouTube. Built solo, end to end.",
+        bullets:["React 19 + Vite front end and an Express API with 8 routes, deployed on Vercel","Clerk sign-in with Svix-verified webhooks keeping users in sync with MongoDB","Credit system with Razorpay checkout: 3 plans, payment signature verified on the server before credits are added","Playground editor: solid, gradient or image backgrounds, shadow, position, 8 social-media sizes, PNG export"],
+        tags:["React","Node.js","Express","MongoDB","Clerk","Razorpay","Tailwind CSS","Vercel"],
+        links:[] }
     ]},
   { slug:"data-science", title:"Data Science", color:"var(--sage)", wood:"#804937",
     intro:"Forecasting and analytics that question the data first — then ship the answer as a tool.",
@@ -1592,6 +1597,14 @@ function mock(type){
     <div style="display:flex;gap:8px;margin-bottom:12px">${[["92%","Present"],["14","Lectures"],["3","Flagged"]].map(k=>`<div style="flex:1;border:1px solid #1f232a;border-radius:6px;padding:8px"><b style="color:#e8eaee;font-size:15px;font-family:'DM Sans'">${k[0]}</b><br>${k[1]}</div>`).join("")}</div>
     <svg viewBox="0 0 300 90">${[62,78,70,88,84,92,75,95,89,93].map((h,i)=>`<rect x="${i*30+6}" y="${90-h*.9}" width="18" height="${h*.9}" rx="3" fill="${h<76?'#F0B13C':'#9A96C4'}"/>`).join("")}<line x1="0" x2="300" y1="${90-75*.9}" y2="${90-75*.9}" stroke="#F0B13C" stroke-dasharray="4 4"/></svg>
     <div style="margin-top:8px;color:#6c727d">What if I skip Friday? → 76.4% ✓ above 75%</div></div></div>`;
+  if (type==="bgremove") return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>pixelpeel · result</span></div><div class="body">
+    <svg viewBox="0 0 300 110"><defs><pattern id="ppChk" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#2a2e36"/><rect width="6" height="6" fill="#1f232a"/><rect x="6" y="6" width="6" height="6" fill="#1f232a"/></pattern>
+      <linearGradient id="ppSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7fa8"/><stop offset="1" stop-color="#c9a56b"/></linearGradient><clipPath id="ppL"><rect width="150" height="110"/></clipPath><clipPath id="ppR"><rect x="150" width="150" height="110"/></clipPath></defs>
+      <rect width="150" height="110" rx="6" fill="url(#ppSky)"/><path d="M0 84 L40 62 L70 76 L110 54 L150 72 L150 110 L0 110Z" fill="#4c5a49" clip-path="url(#ppL)"/>
+      <rect x="150" width="150" height="110" rx="6" fill="url(#ppChk)"/>
+      <g fill="#e8eaee"><circle cx="150" cy="40" r="15"/><path d="M118 110 C118 78,132 62,150 62 C168 62,182 78,182 110Z"/></g>
+      <line x1="150" x2="150" y1="0" y2="110" stroke="#F0B13C" stroke-width="2"/><circle cx="150" cy="55" r="7" fill="#F0B13C"/><path d="M147 55 l-2 0 M153 55 l2 0" stroke="#14161f" stroke-width="2"/></svg>
+    <div style="display:flex;justify-content:space-between;margin-top:8px"><span>portrait.jpg · 1920×1080</span><span style="color:#F0B13C">− 1 credit · 4 left</span></div></div></div>`;
   if (type==="terminal") return `<div class="screen"><div class="bar"><i></i><i></i><i></i><span>kali@kali: ~/lyrics_printer</span></div><div class="body" style="font-family:'DM Mono',monospace;line-height:1.65">
     <div><b style="color:#9A96C4">┌──(kali㉿kali)</b> <span style="color:#F0B13C">./lyrics.sh</span></div>
     <div style="color:#e8eaee">🎵 SONG LYRICS PRINTER 🎵</div>
@@ -1707,6 +1720,35 @@ const DETAILS = {
       ["Anyone could send fake check-ins to the API.","The camera sends its own key, and every route checks who you are and what you’re allowed to do."],
       ["People could keep guessing passwords.","After too many wrong tries, logins slow down."]],
     learned:["How to keep a shared codebase working when four people push to it.","Designing a big API and a database that stays easy to change.","Getting permissions right all the way from the database to the buttons.","Writing tests early pays off the first time you refactor."]
+  },
+  "pixelpeel": {
+    facts:[["Type","Solo full-stack project"],["Timeline","Apr to Dec 2026"],["Platform","React + Express web app"],["Hosting","Vercel, client and API"]],
+    tiles:[["8","API routes"],["3","credit plans"],["8","ready-made image sizes"],["31","commits, all mine"]],
+    problem:["Cutting someone out of a photo by hand takes ages, and most free tools leave you with a cut-out and nothing to do with it.",
+      "I wanted to build the whole product, not just call an API: sign-in, a credit balance, real payments, a history of past edits and an editor to finish the image."],
+    overview:["PixelPeel removes the background from any photo. You sign in, upload an image, and get a clean cut-out back in a few seconds. Each removal costs one credit, new users start with five, and you can buy more through Razorpay.",
+      "From the result you can jump into the Playground: put the subject on a solid colour, gradient or your own photo, add a shadow, move and scale it, pick a size for Instagram, LinkedIn or YouTube, and download a PNG. Every edit is saved to your dashboard."],
+    flow:[["Sign in","Clerk handles sign-up and login. A webhook, checked with Svix, creates the user in MongoDB with 5 free credits."],
+      ["Upload","The image goes to the Express API through Multer, along with the user's session token."],
+      ["Check credits","The server looks up the balance. With no credits left, it sends you to the plans page instead."],
+      ["Remove the background","The API sends the image to remove.bg and gets back a transparent PNG."],
+      ["Save and charge","One credit comes off, and a small thumbnail of the before and after is saved to your history with its size and time taken."],
+      ["Finish it","The result page suggests backgrounds that suit the cut-out, and the Playground turns it into a finished image."]],
+    features:[["Before and after","A slider on the home page shows exactly what gets removed."],
+      ["Credits and payments","Three plans (50, 100 and 250 credits). Razorpay takes the payment and the server checks its signature before adding credits."],
+      ["Matching backgrounds","It picks the main colours of your cut-out and suggests solid and gradient backgrounds that go with them."],
+      ["Playground editor","Solid, gradient or photo backgrounds, shadow, position and scale, all drawn on a canvas."],
+      ["Ready-made sizes","Instagram post and story, LinkedIn photo, YouTube thumbnail, Twitter header, Facebook cover, product card and passport photo."],
+      ["History dashboard","Every image you've processed, daily usage and average processing time, with the option to delete entries."],
+      ["Drag and drop","Drop an image anywhere on the upload area to start."],
+      ["Built for serverless","The MongoDB connection is cached between requests so it survives Vercel cold starts."]],
+    stack:[["Frontend",["React 19","Vite","React Router","Tailwind CSS","Axios"]],["Backend",["Node.js","Express","Multer","JSON Web Tokens"]],["Data & services",["MongoDB","Mongoose","Clerk","Svix","Razorpay","remove.bg API"]],["Hosting",["Vercel"]]],
+    findings:["History stores 200px thumbnails, not full images, so the database stays small.","Credits are only added once the server has verified Razorpay's payment signature.","After caching the database connection, the API stopped timing out on cold starts."],
+    challenges:[["Vercel started a fresh copy of the API for many requests, and MongoDB kept timing out.","I cached the connection globally and gave it longer timeouts, and every request waits for it before running."],
+      ["Clerk webhooks need the raw request body to check their signature.","The webhook route reads the raw body before Express turns everything else into JSON."],
+      ["Someone could fake a successful payment from the browser.","Credits are only added after the server checks Razorpay's payment signature with the secret key."],
+      ["Saving every full-size image would fill the database fast.","History keeps small compressed thumbnails with the file size, dimensions and processing time."]],
+    learned:["Building a product end to end: auth, payments, storage and a real editor.","How webhooks work and why you check their signatures.","What changes when an Express app runs as serverless functions.","Keeping secret keys on the server and only public keys in the browser."]
   },
   "care-load": {
     facts:[["Type","Internship project"],["Company","Unified Mentor"],["Role","Data science intern"],["Year","2026"]],
