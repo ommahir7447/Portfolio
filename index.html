@@ -517,10 +517,6 @@ body.dark .hero .tag .tag-text b{color:var(--text)}
 /* shine sweep */
 .open-pill::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
   transform:translateX(-120%);transition:transform .7s ease}
-/* live dot with radar ping */
-.open-pill .dot{position:relative;width:7px;height:7px;flex:0 0 7px;background:rgb(var(--g));box-shadow:0 0 8px rgba(var(--g),.8)}
-.open-pill .dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgb(var(--g));animation:pillPing 1.8s cubic-bezier(0,0,.2,1) infinite}
-@keyframes pillPing{0%{transform:scale(1);opacity:.85}80%,100%{transform:scale(3);opacity:0}}
 /* text swap: "Open to work" -> "Let's talk" */
 .open-pill .op-text{display:inline-grid;overflow:hidden;line-height:1.35}
 .open-pill .op-text > span{grid-area:1/1;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
@@ -529,8 +525,6 @@ body.dark .hero .tag .tag-text b{color:var(--text)}
 .open-pill:hover,.open-pill:focus-visible{transform:translateY(-2px);background:rgb(var(--g));border-color:rgb(var(--g));color:#fff;
   box-shadow:0 10px 24px -10px rgba(var(--g),.75),0 0 0 4px rgba(var(--g),.12)}
 .open-pill:hover::after,.open-pill:focus-visible::after{transform:translateX(120%)}
-.open-pill:hover .dot,.open-pill:focus-visible .dot{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9)}
-.open-pill:hover .dot::after,.open-pill:focus-visible .dot::after{border-color:#fff}
 .open-pill:hover .op-a,.open-pill:focus-visible .op-a{transform:translateY(-110%);opacity:0}
 .open-pill:hover .op-b,.open-pill:focus-visible .op-b{transform:none;opacity:1}
 .open-pill:hover .op-b em{transform:translateX(3px)}
@@ -538,9 +532,20 @@ body.dark .hero .tag .tag-text b{color:var(--text)}
 .open-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 body.dark .open-pill{--g:52,199,118;--gt:#7fd6a2;background:rgba(127,214,162,.08);border-color:rgba(127,214,162,.35)}
 body.dark .open-pill:hover,body.dark .open-pill:focus-visible{background:rgb(var(--g));color:#0F1024;border-color:rgb(var(--g))}
-body.dark .open-pill:hover .dot,body.dark .open-pill:focus-visible .dot{background:#0F1024;box-shadow:none}
-body.dark .open-pill:hover .dot::after,body.dark .open-pill:focus-visible .dot::after{border-color:#0F1024}
-@media (prefers-reduced-motion:reduce){.open-pill .dot::after{animation:none;opacity:0}.open-pill,.open-pill::after,.open-pill .op-text > span{transition:none}}
+/* googly eyes: pupils follow the pointer anywhere on the page, lids blink at random */
+.open-pill{padding:4px 5px 4px 13px;gap:9px}
+.open-pill .op-eyes{display:inline-flex;gap:2px}
+.open-pill .op-eye{--px:0px;--py:0px;position:relative;width:17px;height:17px;border-radius:50%;background:#fff;overflow:hidden;
+  box-shadow:inset 0 -2px 3px rgba(0,0,0,.14),0 0 0 1px rgba(var(--g),.45);display:block}
+.open-pill .op-eye b{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#14161f;
+  transform:translate(var(--px),var(--py));transition:transform .12s ease-out}
+.open-pill .op-eye b::after{content:"";position:absolute;left:1.5px;top:1.5px;width:2.5px;height:2.5px;border-radius:50%;background:#fff}
+/* eyelid: drops from the top on a blink */
+.open-pill .op-eye::after{content:"";position:absolute;inset:0;background:rgb(var(--g));transform:translateY(-101%);transition:transform .07s ease-in}
+.open-pill.blink .op-eye::after{transform:none}
+.open-pill:hover .op-eye b,.open-pill:focus-visible .op-eye b{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+body.dark .open-pill .op-eye{box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){.open-pill,.open-pill::after,.open-pill .op-text > span,.open-pill .op-eye b{transition:none}}
 .hire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:980px;margin:0 auto 40px;text-align:left}
 .hire-card{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel);
   transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -1005,7 +1010,7 @@ body.proj-page .cat{padding-top:96px}
     </button>
     <div class="wrap">
       <div>
-        <div class="tag mono"><span class="tag-text"><b>Final-year CSE</b><i aria-hidden="true"></i>Karnavati University</span><a class="open-pill" href="#/" data-jump="contact" aria-label="Open to work. Get in touch"><span class="dot" aria-hidden="true"></span><span class="op-text"><span class="op-a">Open to work</span><span class="op-b" aria-hidden="true">Let's talk <em>→</em></span></span></a></div>
+        <div class="tag mono"><span class="tag-text"><b>Final-year CSE</b><i aria-hidden="true"></i>Karnavati University</span><a class="open-pill" href="#/" data-jump="contact" aria-label="Open to work. Get in touch"><span class="op-text"><span class="op-a">Open to work</span><span class="op-b" aria-hidden="true">Let's talk <em>→</em></span></span><span class="op-eyes" aria-hidden="true"><i class="op-eye"><b></b></i><i class="op-eye"><b></b></i></span></a></div>
         <h1>Hi, I'm Om.</h1>
         <div class="iam"><span id="iamPre">I know</span>
           <button class="pad" id="pad" aria-label="Flip to the next role" title="Click to flip">
@@ -2121,6 +2126,34 @@ route();
     const g = document.createElement("div"); g.className = "mx-glow"; g.setAttribute("aria-hidden","true"); hero.prepend(g);
     hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect();
       g.style.setProperty("--gx", (e.clientX - r.left) + "px"); g.style.setProperty("--gy", (e.clientY - r.top) + "px"); });
+  }
+
+  /* open-to-work pill: googly eyes follow the pointer anywhere on the page and blink at random */
+  const pill = document.querySelector(".open-pill");
+  if (pill){
+    const eyes = [...pill.querySelectorAll(".op-eye")];
+    let px = innerWidth / 2, py = innerHeight / 2, queued = false;
+    const look = () => { queued = false;
+      for (const eye of eyes){
+        const r = eye.getBoundingClientRect(), dx = px - (r.left + r.width/2), dy = py - (r.top + r.height/2);
+        const d = Math.hypot(dx, dy) || 1, reach = Math.min(4, d / 18);   // pupil travels up to 4px, less when the pointer is close
+        eye.style.setProperty("--px", (dx / d * reach).toFixed(2) + "px");
+        eye.style.setProperty("--py", (dy / d * reach).toFixed(2) + "px");
+      }
+    };
+    document.addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!queued){ queued = true; requestAnimationFrame(look); } }, {passive:true});
+    addEventListener("scroll", () => { if (!queued){ queued = true; requestAnimationFrame(look); } }, {passive:true});
+    if (!reduceM){
+      const blink = () => {
+        pill.classList.add("blink");
+        setTimeout(() => {
+          pill.classList.remove("blink");
+          if (Math.random() < .25) setTimeout(() => { pill.classList.add("blink"); setTimeout(() => pill.classList.remove("blink"), 110); }, 160); // the odd double blink
+        }, 110);
+        setTimeout(blink, 1800 + Math.random() * 4200);
+      };
+      setTimeout(blink, 1500 + Math.random() * 2000);
+    }
   }
 
   /* magnetic buttons */
