@@ -3211,6 +3211,10 @@ body.dark .belt-rule{background:linear-gradient(90deg,transparent,rgba(250,238,2
   #doors .slot-cap{height:auto}
   #doors .slot-cap b{font-size:15px;text-wrap:balance}
 
+  /* rooms: back button sits at the bottom so it never covers the heading */
+  .room .room-back{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;font-size:11px;padding:10px 14px}
+  .room .room-in{padding-top:40px;padding-bottom:96px}
+
   /* more air between sections and cards */
   #story{padding-top:80px}
   section.dark{padding:80px 0}
