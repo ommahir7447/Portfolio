@@ -240,9 +240,10 @@ section.dark{padding:120px 0;position:relative}
 .door-slot{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .35s,filter .35s}
 .arch-row.has-active .door-slot:not(.active){opacity:.55;filter:saturate(.7)}
 .arch{position:relative;display:block;width:100%;max-width:200px;aspect-ratio:.5;border-radius:999px 999px 0 0;background:var(--espresso);cursor:pointer;
-  perspective:1500px;box-shadow:0 40px 60px -34px rgba(36,38,79,.7);padding:0}
-.arch-light{position:absolute;inset:9px 9px 0;border-radius:999px 999px 0 0;background:radial-gradient(ellipse at 35% 55%,#fff6dd,#ffc475 40%,#8a4517 100%)}
-.arch-leaf{position:absolute;inset:9px 9px 0;border-radius:999px 999px 0 0;background:var(--c,#24264F);transform-origin:left center;
+  box-shadow:0 40px 60px -34px rgba(36,38,79,.7);padding:0}
+.arch-recess{position:absolute;inset:9px 9px 0;border-radius:999px 999px 0 0;overflow:hidden;perspective:1500px}
+.arch-light{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 55%,#fff6dd,#ffc475 40%,#8a4517 100%)}
+.arch-leaf{position:absolute;inset:0;border-radius:999px 999px 0 0;background:var(--c,#24264F);transform-origin:left center;
   transition:transform .8s cubic-bezier(.2,.7,.2,1);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset -12px 0 24px rgba(0,0,0,.28),inset 6px 0 12px rgba(255,255,255,.06)}
 .arch-leaf::before{content:"";position:absolute;inset:7% 11% 2.5%;border-radius:999px 999px 2px 2px;
@@ -251,9 +252,9 @@ section.dark{padding:120px 0;position:relative}
 .arch-leaf.paper{--c:#FFFAF1}
 .arch-leaf.paper::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 1px,transparent 1px 3px,rgba(36,38,79,.05) 3px 5px,rgba(36,38,79,.16) 5px 6px);
   box-shadow:inset 0 0 0 1px rgba(36,38,79,.25),inset 0 10px 14px rgba(36,38,79,.08)}
-.arch:hover .arch-leaf,.arch:focus-visible .arch-leaf{transform:rotateY(-18deg)}
-.door-slot.active .arch-leaf{transform:rotateY(-34deg)}
-.arch.opening .arch-leaf{transform:rotateY(-84deg)!important}
+.arch:hover .arch-leaf,.arch:focus-visible .arch-leaf{transform:rotateY(18deg)}
+.door-slot.active .arch-leaf{transform:rotateY(34deg)}
+.arch.opening .arch-leaf{transform:rotateY(84deg)!important}
 #doors .arch .plate{top:40%;width:66%;font-size:clamp(7px,.75vw,10px);padding:6px 3px;letter-spacing:.5px}
 #doors .arch .knob{top:57%;right:13%}
 #doors .arch .keyhole{top:calc(57% + 22px);right:calc(13% + 3px)}
@@ -347,9 +348,9 @@ section.dark{padding:120px 0;position:relative}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .room-door{display:flex;justify-content:center}
 .room .arch{max-width:230px;cursor:default}
-.room .arch .arch-leaf{transform:rotateY(-62deg)}
+.room .arch .arch-leaf{transform:rotateY(62deg)}
 .room.show .arch .arch-leaf{animation:swingShut 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes swingShut{from{transform:rotateY(-84deg)}to{transform:rotateY(-62deg)}}
+@keyframes swingShut{from{transform:rotateY(84deg)}to{transform:rotateY(62deg)}}
 .room .plate{top:40%;width:66%;font-size:10px;padding:6px 3px;letter-spacing:.5px;border-radius:2px;background:linear-gradient(160deg,#FCD98C,#c9993a 55%,#DB6B1F)}
 .room .knob{right:13%;top:57%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe3a0,#e3872b 70%)}
 .room .knob::after{left:auto;right:5px;top:3px;width:32px;height:7px;border-radius:4px;background:linear-gradient(#FCD98C,#DB6B1F)}
@@ -500,7 +501,7 @@ body.dark .room{background:#0F1024}
 
 /* stepping back out: the room's door swings wide open so you can walk back through it (it closes only once you are outside) */
 .room .sc-door{cursor:pointer}
-.room.closing .sc-door .arch-leaf{animation:none!important;transform:rotateY(-86deg)!important;transition:transform .5s cubic-bezier(.4,0,.2,1)!important}
+.room.closing .sc-door .arch-leaf{animation:none!important;transform:rotateY(86deg)!important;transition:transform .5s cubic-bezier(.4,0,.2,1)!important}
 .room.closing .sc-rays{opacity:.9!important}
 
 /* availability: internships, full-time and freelance */
@@ -608,7 +609,8 @@ body.dark .open-pill .op-eye{box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
 .sc-sill{display:none!important}
 /* frame trim stops at the floor: nothing shows below the door */
 
-.room .sc-door .arch{perspective:1100px;transform-style:preserve-3d;box-shadow:inset 0 0 18px rgba(0,0,0,.5)}
+.room .sc-door .arch{box-shadow:inset 0 0 18px rgba(0,0,0,.5)}
+.room .sc-door .arch-recess{perspective:1100px}
 .sc-casing{position:absolute;left:-11px;right:-11px;top:-11px;bottom:0;border-radius:999px 999px 0 0;z-index:0;
   background:#E2DBC8;box-shadow:inset 0 0 0 2px #BFB59B,inset 0 0 0 8px #E2DBC8,inset 0 0 0 10px #CFC6AE,0 30px 40px -24px rgba(0,0,0,.45);
   clip-path:inset(0 0 3px 0)}
@@ -653,12 +655,12 @@ body.dark .open-pill .op-eye{box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
 .sc-bulb{animation:flicker 5s infinite}
 @keyframes flicker{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.75}50%{opacity:1}72%{opacity:.9}74%{opacity:1}}
 .room.show .sc-door .arch-leaf{animation:swingShut 1.1s .2s cubic-bezier(.2,.7,.2,1) both,breathe 5s 1.4s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:rotateY(-62deg)}to{transform:rotateY(-55deg)}}
+@keyframes breathe{from{transform:rotateY(62deg)}to{transform:rotateY(55deg)}}
 body.dark .room .sc-door .arch{box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
 body.dark .sc-casing{background:#1A1B3A;box-shadow:inset 0 0 0 2px #2E3060,inset 0 0 0 8px #1A1B3A,inset 0 0 0 10px #212349,0 30px 40px -24px rgba(0,0,0,.7)}
 body.dark .sc-key{background:linear-gradient(#2E3060,#1A1B3A)}
 body.dark .sc-rays{opacity:.8;mix-blend-mode:screen}
-@media (prefers-reduced-motion:reduce){.sc-dust i,.sc-rays,.sc-bulb,.room .sc-door .arch-light::after{animation:none}.room.show .sc-door .arch-leaf{animation:none;transform:rotateY(-62deg)}}
+@media (prefers-reduced-motion:reduce){.sc-dust i,.sc-rays,.sc-bulb,.room .sc-door .arch-light::after{animation:none}.room.show .sc-door .arch-leaf{animation:none;transform:rotateY(62deg)}}
 /* gallery */
 .gallery{columns:3 280px;column-gap:22px;margin-top:56px}
 .art-item{break-inside:avoid;margin-bottom:22px;background:#ece7db;padding:14px 14px 0;border-radius:6px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;
@@ -1255,9 +1257,11 @@ body.proj-page .cat{padding-top:96px}
         <span class="sc-casing"></span>
         <span class="sc-key"></span>
         <div class="arch">
-          <span class="arch-light"><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="arch-recess">
+            <span class="arch-light"><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="arch-leaf" id="rLeaf"><span class="leaf-edge"></span><span class="leaf-sheen"></span><span class="plate" id="rPlate"></span><span class="knob"></span><span class="keyhole"></span></span>
+          </span>
           <span class="hinge" style="top:32%"></span><span class="hinge" style="top:56%"></span><span class="hinge" style="top:80%"></span>
-          <span class="arch-leaf" id="rLeaf"><span class="leaf-edge"></span><span class="leaf-sheen"></span><span class="plate" id="rPlate"></span><span class="knob"></span><span class="keyhole"></span></span>
         </div>
         <span class="sc-sill"></span>
       </div>
@@ -1436,12 +1440,14 @@ const SKETCH = `<svg class="sketch" viewBox="0 0 100 60" fill="none" stroke="#2a
 $("#archRow").innerHTML = categories.map((c,i) => `
   <div class="door-slot${c.passion?' passion':''}" data-i="${i}">
     <button class="arch" data-door="${i}" aria-expanded="false" aria-controls="pane" aria-label="Step inside ${c.title}">
-      <span class="arch-light" aria-hidden="true"></span>
-      <span class="arch-leaf${c.paper && !c.wood?' paper':''}" style="--c:${c.wood||c.color}">
-        <span class="plate">${doorInfo[c.slug].plate}</span>
-        <span class="enter-tag mono">Click to enter</span>
-        <span class="knob"></span><span class="keyhole"></span>
-        ${c.paper ? SKETCH : ""}
+      <span class="arch-recess">
+        <span class="arch-light" aria-hidden="true"></span>
+        <span class="arch-leaf${c.paper && !c.wood?' paper':''}" style="--c:${c.wood||c.color}">
+          <span class="plate">${doorInfo[c.slug].plate}</span>
+          <span class="enter-tag mono">Click to enter</span>
+          <span class="knob"></span><span class="keyhole"></span>
+          ${c.paper ? SKETCH : ""}
+        </span>
       </span>
     </button>
     <div class="slot-cap mono"><b>${c.title}</b>${c.passion ? "<span>♥ PASSION</span>" : ""}</div>
