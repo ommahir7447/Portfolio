@@ -25,6 +25,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
 .view{position:relative;z-index:1}
+/* Keep fixed back links above the footer's stacking context. */
+body.cat-page #catView{z-index:2}
 .hidden{display:none!important}
 
 /* ---------- NAV ---------- */
@@ -1109,7 +1111,7 @@ body.proj-page .cat{padding-top:96px}
           const box=document.getElementById("certs"), cap=document.getElementById("certCap"), def=cap.textContent;
           box.innerHTML = CERTS.map(c=>{
             const live = !!c.url;
-            const attrs = live ? `href="${c.url}" target="_blank" rel="noopener"` : `href="#" aria-disabled="true"`;
+            const attrs = live ? `href="${c.url}" target="_blank" rel="noopener noreferrer"` : `href="#" aria-disabled="true"`;
             return `<a class="say cert-link${live?"":" soon"}" ${attrs} data-i="${CERTS.indexOf(c)}" aria-label="${c.title}, ${c.issuer}${live?". View certificate":". Link coming soon"}"><span>${c.title}</span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><g class="arr"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></g></svg></a>`;
           }).join("");
           box.querySelectorAll(".cert-link").forEach(a=>{
@@ -1219,9 +1221,9 @@ body.proj-page .cat{padding-top:96px}
         </div>
         <div class="contact-btns"><a class="btn-light" href="mailto:ommahir7447@gmail.com?subject=Let's%20work%20together">ommahir7447@gmail.com <i>→</i></a><a class="btn-ghost" href="Om_Ahir_Resume.pdf" download="Om_Ahir_Resume.pdf">Download Resume <i>↓</i></a></div>
         <div class="socials mono">
-          <a href="https://linkedin.com/in/omahir747" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/ommahir7447" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://kaggle.com/dfty576" target="_blank" rel="noopener">Kaggle ↗</a>
+          <a href="https://linkedin.com/in/omahir747" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/ommahir7447" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://kaggle.com/dfty576" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>
         </div>
       </div>
     </section>
@@ -1619,7 +1621,7 @@ $("#tl").innerHTML = story.map(s => `
   <li><small class="mono">${s.range} · ${s.tag}</small>
     <h4>${s.title}</h4><div class="org">${s.org}</div><p>${s.text}</p>
     ${s.steps ? `<ul class="tl-steps">${s.steps.map(x=>`<li${/average|Overall/.test(x[0])?' class="avg"':""}><span>${x[0]}</span><b>${x[1]}</b></li>`).join("")}</ul>` : ""}
-    ${s.links ? `<div class="tl-links">${s.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("")}</div>` : ""}
+    ${s.links ? `<div class="tl-links">${s.links.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[0]} ↗</a>`).join("")}</div>` : ""}
   </li>`).join("");
 let cur = -1;
 function updateStory(){
@@ -1907,7 +1909,7 @@ function renderProject(c, p){
         <div class="kind mono">${p.kind}</div><h1>${p.name}</h1><div class="psub">${p.sub||""}</div>
         <p class="plead">${p.lead}</p>
         ${d.facts ? `<dl class="pfacts">${d.facts.map(f=>`<div><dt class="mono">${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>` : ""}
-        <div class="actions">${p.links.map(l=>`<a class="pill${l[2]?' solid':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>
+        <div class="actions">${p.links.map(l=>`<a class="pill${l[2]?' solid':''}" href="${l[1]}" target="_blank" rel="noopener noreferrer">${l[0]} ↗</a>`).join("")}</div>
       </div>
       <div class="mock" style="--c:${c.wood||c.color}"><div class="monitor"><div class="bezel">${mock(p.mock)}</div><div class="neck"></div><div class="foot"></div></div></div>
     </header>
@@ -1984,6 +1986,8 @@ function route(){
   const [slug, pid] = location.hash.replace(/^#\/?/,"").split("/");
   const isCat = categories.some(c => c.slug === slug);
   const cat = categories.find(c => c.slug === slug), proj = isCat && pid && cat.cases ? cat.cases.find(x => x.id === pid) : null;
+  const canonical = "#/" + (isCat ? slug + (proj ? "/" + pid : "") : "");
+  if (location.hash && location.hash !== canonical) history.replaceState(history.state, "", canonical);
   document.body.classList.toggle("proj-page", !!proj);
   $("#home").classList.toggle("hidden", isCat);
   $("#catView").classList.toggle("hidden", !isCat);
@@ -2195,8 +2199,13 @@ route();
 
   /* intro curtain: once per visit */
   let introMs = 0;
-  if (!touring && !sessionStorage.getItem("mxIntro")){
-    sessionStorage.setItem("mxIntro", "1"); introMs = 1150;
+  let showIntro = false;
+  try {
+    showIntro = !touring && !sessionStorage.getItem("mxIntro");
+    if (showIntro) sessionStorage.setItem("mxIntro", "1");
+  } catch { showIntro = false; }
+  if (showIntro){
+    introMs = 1150;
     const cur = document.createElement("div"); cur.className = "mx-intro"; cur.setAttribute("aria-hidden","true");
     cur.innerHTML = "<b>" + [..."OM.AHIR"].map((c,i) => `<span class="${c==="."?"c":""}" style="--i:${i}">${c}</span>`).join("") + "</b><i></i>";
     document.body.appendChild(cur);
@@ -2478,7 +2487,7 @@ body.dark .toran svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) brightness(.9
         <span class="live-reply" id="liveReply"></span>
       </div>
       <div class="live-gh" id="liveGh" aria-live="polite">
-        <span class="live-h"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Recently pushed<a href="https://github.com/${USER}" target="_blank" rel="noopener">@${USER} ↗</a></span>
+        <span class="live-h"><svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Recently pushed<a href="https://github.com/${USER}" target="_blank" rel="noopener noreferrer">@${USER} ↗</a></span>
         <div id="liveRepos"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
       </div>`;
     socials.after(card);
@@ -2555,8 +2564,8 @@ body.dark .toran svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) brightness(.9
     const pretty = n => n.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
     const box = $l("liveRepos");
     function showRepos(d){
-      if (!d || !d.list.length){ box.innerHTML = `<a class="repo" href="https://github.com/${USER}" target="_blank" rel="noopener"><b>See what I'm building</b><span class="go">↗</span><span class="desc">Projects, experiments and coursework on GitHub.</span></a>`; return; }
-      box.innerHTML = d.list.map(r => `<a class="repo" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.name)}">
+      if (!d || !d.list.length){ box.innerHTML = `<a class="repo" href="https://github.com/${USER}" target="_blank" rel="noopener noreferrer"><b>See what I'm building</b><span class="go">↗</span><span class="desc">Projects, experiments and coursework on GitHub.</span></a>`; return; }
+      box.innerHTML = d.list.map(r => `<a class="repo" href="https://github.com/${USER}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener noreferrer" title="${esc(r.name)}">
           <b>${esc(pretty(r.name))}</b><span class="when">${ago(r.at)} <span class="go">↗</span></span>
           ${r.desc ? `<span class="desc">${esc(r.desc)}</span>` : ""}
           ${r.lang ? `<span class="lang"><i style="background:${LANG[r.lang] || "var(--accent)"}"></i>${esc(r.lang)}${r.stars ? ` · ★ ${r.stars}` : ""}</span>` : ""}
@@ -3247,7 +3256,12 @@ body.dark .toran svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) brightness(.9
     new ResizeObserver(size).observe(cv); size();
     new MutationObserver(() => T = theme(tile)).observe(document.body, {attributes:true, attributeFilter:["class"]});
     const NET = .5, NET_TOP = .24, NET_BOT = .11, RH = .32, NW = 26;
-    const S = {mode:"demo", rally:0, best:+(localStorage.getItem("bdBest") || 0), shot:null, fall:null, serving:true, serveAt:performance.now() + 900,
+    const S = {mode:"demo", rally:0, best:(() => {
+    try {
+      const value = Number(localStorage.getItem("bdBest"));
+      return Number.isSafeInteger(value) && value > 0 ? value : 0;
+    } catch { return 0; }
+  })(), shot:null, fall:null, serving:true, serveAt:performance.now() + 900,
       me:{u:.5, z:.16, tu:.5, tz:.16, vy:0, hitT:0, py:0}, ai:{u:.5, z:.84, hitT:0}, aim:null, msg:null, userAt:0, last:null,
       w:new Float32Array(NW), wv:new Float32Array(NW)};
     function score(){ scoreEl.textContent = (S.mode === "play" ? `Rally ${S.rally}` : "Take the racket") + ` · Best ${S.best}`; }
@@ -3307,7 +3321,7 @@ body.dark .toran svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) brightness(.9
             S.shot = smash ? plan({u:p.u, z:p.z, h:p.h + .18}, {u:rnd(.12, .88), z:rnd(.6, .8), h:0}, .58, .02)
                            : plan({u:p.u, z:p.z, h:p.h}, {u:rnd(.12, .88), z:rnd(.66, .94), h:0}, rnd(1.15, 1.45), rnd(.5, .8));
             S.shot.smash = smash; me.hitT = now;
-            if (S.mode === "play"){ S.rally++; if (S.rally > S.best){ S.best = S.rally; localStorage.setItem("bdBest", S.best); } score();
+            if (S.mode === "play"){ S.rally++; if (S.rally > S.best){ S.best = S.rally; try { localStorage.setItem("bdBest", String(S.best)); } catch { /* Keep the in-memory score. */ } } score();
               if (S.rally % 10 === 0){ S.msg = {t:S.rally + " in a row!", t0:now}; const q = proj(p.u, p.z, p.h), r = cv.getBoundingClientRect(); burst(r.left + q.x, r.top + q.y, 18); } }
             else if (smash) S.msg = {t:"Smash!", t0:now};
           }
