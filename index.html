@@ -427,11 +427,19 @@ body.dark .room .checks li::before,body.dark #doors .checks li::before{backgroun
 body.dark .enter-btn{background:#FAEEDD;color:#0F1024}
 body.dark .room-back{background:rgba(23,24,51,.9);color:var(--text);border-color:var(--line)}
 body.dark .tl .org{color:#bcb1a8}
-body.dark .chips i{color:#bcb1a8;background:rgba(255,255,255,.04)}
+body.dark{--chip-text:#ECE6F6;--chip-bg:#292B4A}
 body.dark .case p.lead{color:#e2d4bf}
 body.dark #catBody .case{background:#171833;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
 body.dark .back-float{background:rgba(23,24,51,.92);color:var(--text)}
-body.dark .back,body.dark .pill{color:var(--text)}
+body.dark .back{color:var(--text)}
+body.dark .pill:not(.solid){color:var(--text);border-color:#8785A2}
+body.dark .pill:not(.solid):is(:hover,:focus-visible){color:var(--accent);border-color:var(--accent)}
+body.dark :is(.pill,.back,.btn-dark,.btn-ghost,.enter-btn):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+/* Light project cards keep their own foreground even in night mode. */
+body.dark :is(.psc,.stk-card).tone-light{--acc:#24264F!important;--fg2:#383451}
+body.dark .stk-card.tone-light :is(.w,p){color:#383451}
+body.dark .psc.tone-light .chips i,body.dark .stk-card.tone-light .chips i{background:#FFF6E8;color:#202247;border-color:#766342}
+body.dark .psc.tone-dark .chips i,body.dark .stk-card.tone-dark .chips i{background:#353864;color:#FFF6E8;border-color:#9595AD}
 body.dark .skill{background:var(--panel)}
 body.dark .art-item{background:#f4e7d3}
 body.dark .lamp .cord{background:#a09bb0}
@@ -737,7 +745,7 @@ body.dark .sc-rays{opacity:.8;mix-blend-mode:screen}
 .skill{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
 .skill h4{font-size:15px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips i{font-style:normal;font-size:11.5px;border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:#403f5f;background:rgba(252,251,246,.6);font-family:'DM Sans',sans-serif}
+.chips i{font-style:normal;font-size:11.5px;border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:var(--chip-text,#403f5f);background:var(--chip-bg,rgba(252,251,246,.6));font-family:'DM Sans',sans-serif}
 
 /* contact */
 .contact{text-align:center;padding:150px 0 120px}
