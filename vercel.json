@@ -1,0 +1,29 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'sha256-0WdCTDSMiQY8UUcPMNpdwdSBmVreAY4a0NPYzN9fP98=' 'sha256-Nl7K8S5tFd2pR6zwTMzi0F3HB2EJXtEZS9HaKlBSScE=' 'sha256-Ert6ZVDxEeh2xnZ5ulC5cFT0vjWSYlrmx+TOchv54p0=' 'sha256-b9GVhUpNs7Y8EtOX1gSVhnHExIJGJUZ/9Xb9bDaz0f8=' 'sha256-FJTkRzozgTcadghhDuHlxR6H/Ynw5AHLNhIV8aa9Fgc=' 'sha256-tVQzSbdKcp0zCoDFtGcIOjb9y0sscy+yjmmNtZXeQ6Y=' 'sha256-vv1UE9w53aq7SuKLeuV422a5uU+bDIXxsDCxolEFibo=' 'sha256-50fz3OwCECyOdEBCoNu5JGnHnhIhvZ3s5WLQquajveg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
